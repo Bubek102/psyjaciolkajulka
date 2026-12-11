@@ -905,3 +905,14 @@ body.menu-open { overflow: hidden; }
   .mobile-menu { transform: none !important; }
     @keyframes fadeOnly { from { opacity: 0; } }
 }
+
+/* ---------- Zgoda na statystyki (zgoda.js) ---------- */
+.zgoda { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; background: var(--paper); color: var(--ink); border-top: 2px solid var(--forest); box-shadow: 0 -12px 32px -16px rgba(29,42,36,.35); padding: 16px 0 calc(16px + env(safe-area-inset-bottom)); }
+.zgoda__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.zgoda p { margin: 0; flex: 1 1 28rem; font-size: 0.9375rem; line-height: 1.5; }
+.zgoda a { color: var(--accent-deep); }
+.zgoda__btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.footer__links .link-btn { background: none; border: 0; padding: 0; color: var(--cream); font: inherit; font-weight: 650; font-size: 0.9375rem; opacity: .85; cursor: pointer; }
+.footer__links .link-btn:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+.link-inline { background: none; border: 0; padding: 0; color: var(--accent-deep); font: inherit; text-decoration: underline; cursor: pointer; }
+.link-inline { background: none; border: 0; padding: 0; color: var(--accent-deep); font: inherit; text-decoration: underline; cursor: pointer; }
