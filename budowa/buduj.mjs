@@ -92,14 +92,16 @@ const listaUslug = () => `<div class="menu-list" data-leash>
     </div>`;
 const panelOferty = (id, menu = false) => `<div class="drop__panel${menu ? " drop__panel--menu" : ""}" id="${id}"><div class="drop__inner">${listaUslug()}</div></div>`;
 
+/* Telefony z bardzo gęstym ekranem (3 piksele na punkt) dostają zdjęcie dwukrotnej gęstości: różnicy nie widać, a waży połowę mniej. */
+const rozmiary = (s) => s.replace(/^(\([^)]+\)) ([^,]+)/, (caly, warunek, szer) => `${warunek} and (min-resolution: 2.5dppx) calc(${szer} * .67), ${caly}`);
 const obraz = (plik, alt, { sizes, eager = false, w = 800, h = 1000, klasa = "" }) => {
   const s = [480, 800, 1100].map((n) => `/assets/zdjecia/${plik}-${n}.webp ${n}w`).join(", ");
-  return `<img${klasa ? ` class="${klasa}"` : ""} src="/assets/zdjecia/${plik}-800.webp" srcset="${s}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
+  return `<img${klasa ? ` class="${klasa}"` : ""} src="/assets/zdjecia/${plik}-800.webp" srcset="${s}" sizes="${rozmiary(sizes)}" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
 };
 const JULKA = "Julia Przewoźna stoi w lesie, przed nią siedzą dwa psy i patrzą na nią z uwagą";
 /* Pierwszy ekran: Julka i psy wycięte z tego samego zdjęcia, żeby „wychodziły” ponad łuk. */
 const WYCIETA = [360, 540, 720].map((n) => `/assets/zdjecia/julka-wycieta-${n}.webp ${n}w`).join(", ");
-const WYCIETA_ROZMIAR = "(max-width: 860px) 180px, 300px";
+const WYCIETA_ROZMIAR = rozmiary("(max-width: 860px) 180px, 300px");
 const laptop = (opis) => `<div class="laptop"${opis ? ` role="img" aria-label="${esc(opis)}"` : ' aria-hidden="true"'}>
         <div class="laptop__screen">${PIES.replace('viewBox="0 0 400 420"', 'viewBox="62 52 256 192"')}<img src="/assets/logo-112.webp" width="112" height="112" alt=""></div>
         <div class="laptop__keys"></div>
@@ -262,8 +264,8 @@ ${noindex ? '  <meta name="robots" content="noindex, follow">\n' : `  <meta name
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="preload" href="/assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fraunces-normal-latin-2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope-normal-latin-2.woff2" as="font" type="font/woff2" crossorigin>
 ${preload ? `  ${preload}\n` : ""}  <link rel="stylesheet" href="/styles.css">
 ${zPsem ? '  <link rel="stylesheet" href="/pies.css">\n' : ""}${dane.length ? `  <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": dane })}</script>\n` : ""}</head>
 <body${klasa ? ` class="${klasa}"` : ""}>
@@ -273,6 +275,7 @@ ${typografia(tresc)}
 ${fab ? `<a class="fab" href="${ZAPISY.konsultacja}" ${zewn} aria-label="Umów się na konsultację w kalendarzu online">${ik("cal")}<span>Umów się</span></a>\n` : ""}</main>
 ${typografia(stopka())}
 ${IKONY}
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
 <script src="/app.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 ${skrypty.map((s) => `<script src="${s}" defer></script>\n`).join("")}<script src="/zgoda.js" defer></script>
 </body>
@@ -421,7 +424,7 @@ strona({
     <div class="hero__art" data-glebia>
       <div class="hero__blob" aria-hidden="true"></div>
       <figure class="hero__photo"${przejscie("julka")}>
-        <div class="hero__arch"><img src="/assets/zdjecia/las-520.webp" srcset="/assets/zdjecia/las-520.webp 520w, /assets/zdjecia/las-1040.webp 1040w" sizes="(max-width: 860px) 250px, 420px" width="1040" height="1320" alt=""></div>
+        <div class="hero__arch"><img src="/assets/zdjecia/las-520.webp" srcset="/assets/zdjecia/las-520.webp 520w, /assets/zdjecia/las-1040.webp 1040w" sizes="${rozmiary("(max-width: 860px) 250px, 420px")}" width="1040" height="1320" alt=""></div>
         <img class="hero__julka" src="/assets/zdjecia/julka-wycieta-540.webp" srcset="${WYCIETA}" sizes="${WYCIETA_ROZMIAR}" width="720" height="1530" alt="${esc(JULKA)}" fetchpriority="high">
       </figure>
       <div class="hero__dog pies-scena">
