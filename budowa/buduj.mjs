@@ -407,7 +407,7 @@ strona({
       <div class="drop drop--hero" data-drop>
         <div class="hero__actions">
           <a class="btn btn--accent btn--big drop__btn" href="/oferta" data-drop-btn="hero-oferta">Oferta i cennik ${ik("dol")}</a>
-          <a class="btn btn--ghost btn--big" href="${ZAPISY.konsultacja}" ${zewn}>${ik("cal")} Umów konsultację</a>
+          <a class="btn btn--ghost btn--big" ${zapis(usluga("konsultacja-behawioralna"))}>${ik("cal")} Umów konsultację</a>
         </div>
         ${panelOferty("hero-oferta")}
       </div>
@@ -491,6 +491,10 @@ strona({
         ["Masz plan i wsparcie", "W ciągu 3 dni dostajesz pisemne podsumowanie i zalecenia, a na kolejnych spotkaniach sprawdzamy postępy."],
       ].map(([t, o], i) => `<li class="step reveal"><span class="step__num" aria-hidden="true">${i + 1}</span><h3>${t}</h3><p>${o}</p></li>`).join("\n      ")}
     </ol>
+    <div class="process__cta reveal">
+      <a class="btn btn--accent btn--big" ${zapis(usluga("konsultacja-behawioralna"))}>${ik("cal")} Umów pierwszą konsultację</a>
+      <p><b>${esc(usluga("konsultacja-behawioralna").ceny[0].kwota)}</b> z dojazdem na terenie Warszawy. Mieszkasz dalej? <a class="link" href="/oferta/konsultacja-online">Konsultacja online</a></p>
+    </div>
   </div>
 </section>
 

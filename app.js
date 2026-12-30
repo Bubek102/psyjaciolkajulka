@@ -360,6 +360,9 @@
     if (!a || typeof window.gtag !== "function") return;
     var h = a.getAttribute("href");
     var kind = /cal\.com|docs\.google\.com\/forms/.test(h) ? "zapis_klik" : h.indexOf("tel:") === 0 ? "telefon_klik" : h.indexOf("mailto:") === 0 ? "email_klik" : null;
-    if (kind) window.gtag("event", kind, { strona: location.pathname, cel: h.split("?")[0], transport_type: "beacon" });
+    if (!kind) return;
+    // „miejsce” mówi, który przycisk działa: pierwszy ekran, menu, sekcja współpracy, pasek na telefonie…
+    var where = a.closest("section, header, footer, .bar") || a;
+    window.gtag("event", kind, { strona: location.pathname, cel: h.split("?")[0], miejsce: where.id || where.className.split(" ")[0] || "strona", transport_type: "beacon" });
   });
 })();

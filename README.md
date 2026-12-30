@@ -57,6 +57,8 @@ Podgląd na komputerze: `npx serve .` (bez wolnych terminów, bo te liczy funkcj
 - Cal.com (`cal.com/psyjaciolka-julka`): konsultacje, trening indywidualny, spacery grupowe.
 - Formularze Google: kursy (szczeniak na chacie, psie przedszkole, posłuszeństwo podstawowe).
 
+Statystyki (Google Analytics, tylko po zgodzie) liczą zdarzenia `zapis_klik`, `telefon_klik` i `email_klik` z polami `strona`, `miejsce` i `cel`.
+
 Liczby z TikToka na stronie głównej (`LICZBY` w `dane.mjs`) są wpisane ręcznie, stan na 30.12.2026.
 
 Strona co 5 minut sprawdza wolne terminy w Cal.com (`api/terminy.mjs`) i pokazuje trzy najbliższe. Gdy kalendarz jest pusty,
