@@ -261,6 +261,7 @@
         p.textContent = "W kalendarzu nie ma teraz wolnych terminów. Napisz albo zadzwoń i zapytaj o najbliższy.";
         slotBox.append(p); slotBox.classList.add("slots--brak");
         var steps = $(".booking__steps"); if (steps) steps.hidden = true;
+        var alt = $(".booking__alt"); if (alt) alt.firstChild.textContent = "Zadzwoń: ";
         var title = $(".booking__cta h3"); if (title) title.textContent = "Zapytaj o termin";
       }
       slotBox.hidden = false;

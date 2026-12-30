@@ -110,7 +110,7 @@ export const USLUGI = [
     cenaUwaga: "Poza Warszawą dojazd jest dodatkowo płatny: 2 zł/km.",
     cta: "Umów konsultację",
     zapis: ZAPISY.konsultacja,
-    poZapisie: "Wybierz dogodny termin. W ciągu 24 godzin dostaniesz ode mnie e-mail z potwierdzeniem i wszystkimi najważniejszymi informacjami. Sprawdź też folder ze spamem.",
+    krok3: "W ciągu 24 godzin dostajesz ode mnie e-mail z potwierdzeniem i wszystkimi najważniejszymi informacjami. Sprawdź też folder ze spamem.",
     bloki: [
       { tytul: "Co obejmuje pierwsza konsultacja", lista: ["szczegółowy wywiad", "analizę zachowania psa", "omówienie możliwych przyczyn problemów", "indywidualne zalecenia i plan dalszej pracy", "pisemne podsumowanie po spotkaniu"] },
       { tytul: "Najpierw przyczyna, potem zachowanie", akapity: ["Nie skupiam się wyłącznie na tym, jak „wyeliminować” dane zachowanie, ale przede wszystkim skąd ono się bierze. Dopiero zrozumienie jego przyczyny pozwala dobrać odpowiedni plan działania i skutecznie pracować z psem."] },
@@ -155,6 +155,7 @@ export const USLUGI = [
     fakty: [{ t: "ok. 1,5 godziny", o: "zależnie od problemu i potrzeb" }, { t: "Google Meet", o: "link dostajesz mailem" }],
     cta: "Umów konsultację online",
     zapis: ZAPISY.online,
+    krok3: "W ciągu 24 godzin dostajesz ode mnie e-mail z potwierdzeniem i linkiem do Google Meet. Sprawdź też folder ze spamem.",
     bloki: [
       { tytul: "Przed spotkaniem", lista: ["link do spotkania wysyłam mailem", "proszę o dokładny opis problemu w formularzu zgłoszeniowym", "proszę o konkretne nagrania sytuacji lub zachowań psa, żeby lepiej je przeanalizować"] },
       { tytul: "Dlaczego nagrania są ważne", akapity: ["W konsultacji online mocno wspieramy się nagraniami. Wymagają zaangażowania ze strony opiekunów, ale są niezbędne, by dobrze zrozumieć problem. Ja również w razie potrzeby przygotowuję dla Was nagrania dopasowane do Waszej sytuacji."] },
@@ -200,7 +201,7 @@ export const USLUGI = [
     ],
     cta: "Zapisz się na kurs",
     zapis: ZAPISY.szczeniak,
-    poZapisie: "Kurs jest dla opiekunów szczeniąt, które w chwili zapisu nie skończyły 5. miesiąca życia. Największą wartość daje regularna, zaplanowana współpraca, ale możesz też skorzystać z pojedynczych spotkań.",
+    poZapisie: "Największą wartość daje regularna, zaplanowana współpraca, ale możesz też skorzystać z pojedynczych spotkań.",
     bloki: [
       { tytul: "Czego się nauczysz", lista: ["rozumienia mowy ciała i potrzeb psa: snu, odpoczynku, zabawy", "nauki czystości i zostawania samemu", "radzenia sobie z podgryzaniem i innymi szczenięcymi zachowaniami", "socjalizacji, habituacji i pierwszych spacerów", "przywołania, luźnej smyczy, rezygnacji i oddawania skarbów", "psich sztuczek i kontroli emocji"] },
       { tytul: "Jak wygląda współpraca", kroki: [
@@ -246,7 +247,7 @@ export const USLUGI = [
     fakty: [{ t: "maksymalnie 3 psy", o: "kameralna grupa" }, { t: "co miesiąc", o: "nowa grupa, trwa nabór" }],
     cta: "Zapisz się na edycję",
     zapis: ZAPISY.przedszkole,
-    poZapisie: "Kurs jest dla opiekunów szczeniąt, które w chwili zapisu nie skończyły 5. miesiąca życia. Nowe grupy tworzę raz w miesiącu. Zadbajmy o dobry start od pierwszych wspólnych tygodni!",
+    poZapisie: "Nowe grupy tworzę raz w miesiącu. Zadbajmy o dobry start od pierwszych wspólnych tygodni!",
     bloki: [
       { tytul: "Czego się nauczymy", lista: ["skupienia na opiekunie i przywołania", "luźnej smyczy, rezygnacji i oddawania przedmiotów", "siadu, waruj, czekania i wysyłania na miejsce", "zabawy, wyciszania i targetowania", "spokojnej obecności innych psów i nowych bodźców"] },
       { tytul: "Jak wygląda kurs", kroki: [
@@ -290,11 +291,11 @@ export const USLUGI = [
     ceny: [
       { kwota: "100 zł", nazwa: "Spotkanie zapoznawcze, 30 minut" },
       { kwota: "180 zł", nazwa: "Pojedynczy trening, 60 minut" },
-      { kwota: "900 zł", nazwa: "Pakiet 6 treningów", wyroznij: "150 zł za trening" },
+      { kwota: "900 zł", nazwa: "Pakiet 6 treningów", wyroznij: "150 zł za trening", opis: "Na koniec egzamin i dyplom." },
     ],
     cta: "Umów trening",
     zapis: ZAPISY.trening,
-    poZapisie: "Po wybraniu terminu w ciągu 24 godzin dostaniesz e-mail z potwierdzeniem, informacjami organizacyjnymi i pinezką miejsca. Sprawdź też spam. Pakiet kończy się egzaminem i dyplomem.",
+    krok3: "W ciągu 24 godzin dostajesz ode mnie e-mail z potwierdzeniem, informacjami organizacyjnymi i pinezką miejsca. Sprawdź też folder ze spamem.",
     bloki: [
       { tytul: "Czego nauczysz psa", lista: ["skupienia uwagi", "pozostawania w pozycji", "przywołania", "rezygnacji", "oddawania zdobyczy", "chodzenia przy nodze", "zatrzymania w ruchu", "…i czego dusza zapragnie ;)"] },
       { tytul: "Jak wyglądają zajęcia", akapity: ["Spotykamy się w parku na Mokotowie, więc od razu pracujecie wśród bodźców i rozproszeń. Możliwe są też treningi u Was w domu. Najlepiej spotykać się 1–2 razy w tygodniu, bo kluczowa jest systematyczność.", "Pierwsze spotkanie (30 minut) jest zapoznawcze: poznaję Was, Wasz poziom i potrzeby, tłumaczę, jak uczy się pies, i wprowadzamy pierwsze ćwiczenia."] },
@@ -380,7 +381,7 @@ export const USLUGI = [
     fakty: [{ t: "6 miejsc", o: "w każdą niedzielę" }],
     cta: "Zapisz się na spacer",
     zapis: ZAPISY.spacery,
-    poZapisie: "Po zapisie w ciągu 48 godzin dostaniesz ode mnie e-mail ze szczegółami organizacyjnymi. Do zobaczenia na spacerze!",
+    krok3: "W ciągu 48 godzin dostajesz ode mnie e-mail ze szczegółami organizacyjnymi. Do zobaczenia na spacerze!",
     bloki: [
       { tytul: "Jak wyglądają spacery", lista: ["grupa 3–6 psów, spokojne tempo, duże otwarte przestrzenie", "psy głównie na smyczach, bez przypadkowych kontaktów", "mijanie innych psów, obserwacja komunikacji, kontrolowane interakcje w dobranych parach", "ok. 1,5 godziny, Wał Zawadowski"] },
       { tytul: "Jak dołączyć", akapity: ["Zapraszam wyłącznie psy, które znam. Pierwszy krok to spotkanie zapoznawcze: porozmawiamy i ocenimy, czy grupa będzie dla psa dobra. Grupy i psie interakcje dobieram świadomie.", "To nie miejsce na pracę z silną agresją czy lękiem. Wtedy serdecznie zapraszam na [konsultację behawioralną](/oferta/konsultacja-behawioralna)."] },

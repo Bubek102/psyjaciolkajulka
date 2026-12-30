@@ -345,15 +345,17 @@ const sygnaly = () => `<div class="signals reveal" data-signals>
       </div>
     </div>`;
 
-const kontakt = () => `<section class="contact" id="kontakt">
+/* Na stronie usługi pierwszy przycisk zapisuje właśnie na nią, a e-mail zostaje na liście obok. */
+const kontakt = (u) => `<section class="contact" id="kontakt">
   <div class="wrap">
     <div class="contact__card reveal">
       <div class="contact__copy">
         <h2 class="h2">Twój pies zasługuje na to, <em>żeby go usłyszeć</em>.</h2>
-        <p>Porozmawiajmy o Twoim psie. Umów się już dziś: wybierz <a class="link" href="/oferta">termin zajęć</a> albo napisz do mnie, z czym się mierzycie.</p>
+        <p>${u ? "Porozmawiajmy o Twoim psie. Umów się już dziś albo zadzwoń i opowiedz, z czym się mierzycie." : 'Porozmawiajmy o Twoim psie. Umów się już dziś: wybierz <a class="link" href="/oferta">termin zajęć</a> albo napisz do mnie, z czym się mierzycie.'}</p>
         <div class="contact__actions">
-          <a class="btn btn--accent btn--big" href="${KONTAKT.telefonLink}">${ik("phone")} ${KONTAKT.telefon}</a>
-          <a class="btn btn--ghost-light btn--big" href="${LIST}">${ik("mail")} Napisz do mnie</a>
+          ${u ? `<a class="btn btn--accent btn--big" ${zapis(u)}>${ik("cal")} ${esc(u.cta)}</a>
+          <a class="btn btn--ghost-light btn--big" href="${KONTAKT.telefonLink}">${ik("phone")} ${KONTAKT.telefon}</a>` : `<a class="btn btn--accent btn--big" href="${KONTAKT.telefonLink}">${ik("phone")} ${KONTAKT.telefon}</a>
+          <a class="btn btn--ghost-light btn--big" href="${LIST}">${ik("mail")} Napisz do mnie</a>`}
         </div>
       </div>
       <ul class="socials">
@@ -663,8 +665,9 @@ const wiek = (u) => `<section class="age">
 </section>
 `;
 
-const krokiZapisu = (u) => (new URL(u.zapis).hostname === "cal.com"
-  ? ["Klikasz przycisk poniżej i widzisz wolne terminy w moim kalendarzu.", "Wybierasz termin i podajesz imię oraz e-mail.", "Dostajesz ode mnie e-mail z potwierdzeniem i szczegółami."]
+const zKalendarzem = (u) => new URL(u.zapis).hostname === "cal.com";
+const krokiZapisu = (u) => (zKalendarzem(u)
+  ? ["Klikasz przycisk poniżej i widzisz wolne terminy w moim kalendarzu.", "Wybierasz termin i podajesz imię oraz e-mail.", u.krok3]
   : ["Klikasz przycisk poniżej i otwiera się formularz zapisu.", "Wpisujesz informacje o sobie i swoim psie.", "Odzywam się do Ciebie i ustalamy szczegóły."]);
 
 for (const u of USLUGI) {
@@ -720,6 +723,7 @@ ${u.doPieciuMiesiecy ? wiek(u) : ""}
           ${c.lista ? `<ul>${c.lista.map((x) => `<li>${ik("check")}<span>${esc(x)}</span></li>`).join("")}</ul>` : ""}
         </div>`).join("\n        ")}
         ${u.fakty ? `<div class="fee fee--facts">${u.fakty.map((f) => `<div><b>${esc(f.t)}</b><span>${esc(f.o)}</span></div>`).join("")}</div>` : ""}
+        ${[u.cenaUwaga, u.poZapisie].filter(Boolean).map((t) => `<p class="fees__note">${esc(t)}</p>`).join("\n        ")}
       </div>
       <div class="booking__cta">
         <h3>Zapis w trzech krokach</h3>
@@ -728,8 +732,7 @@ ${u.doPieciuMiesiecy ? wiek(u) : ""}
         </ol>
         ${kalendarz(u) ? `<div class="slots" data-terminy="${kalendarz(u)}" data-link="${u.zapis}" hidden></div>
         ` : ""}<a class="btn btn--accent btn--big booking__go" ${zapis(u)}>${ik("cal")} ${esc(u.cta)}</a>
-        <p class="booking__alt">Nie widzisz terminu dla siebie? Zadzwoń: <a href="${KONTAKT.telefonLink}">${KONTAKT.telefon}</a> lub <a href="${listDo(u)}">napisz do mnie</a>.</p>
-        ${[u.poZapisie, u.cenaUwaga].filter(Boolean).map((t) => `<p class="booking__note">${esc(t)}</p>`).join("\n        ")}
+        <p class="booking__alt">${zKalendarzem(u) ? "Nie widzisz terminu dla siebie?" : "Wolisz najpierw zapytać?"} Zadzwoń: <a href="${KONTAKT.telefonLink}">${KONTAKT.telefon}</a> lub <a href="${listDo(u)}">napisz do mnie</a>.</p>
       </div>
     </div>
   </div>
@@ -765,7 +768,7 @@ ${pytania(u.pytania)}
   </div>
 </section>
 
-${kontakt()}
+${kontakt(u)}
 
 <div class="bar">
   <b>${esc(u.cenaMenu)}</b>

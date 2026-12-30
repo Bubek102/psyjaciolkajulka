@@ -39,7 +39,7 @@ Cena zmieniona w `dane.mjs` trafia naraz do menu „Oferta”, strony głównej,
 | `budowa/mapa.svg` | zarys Warszawy, Mokotowa i Wisły na `/oferta` (dane OpenStreetMap, podpis pod mapką jest wymagany) |
 | `zgoda.js` | pytanie o zgodę i Google Analytics 4 (działa tylko na właściwej domenie i dopiero po zgodzie) |
 | `assets/zdjecia/julka-wycieta-*`, `las-*` | dwie warstwy pierwszego ekranu: Julka z psami i las z tego samego zdjęcia |
-| `assets/` | zdjęcia, logo, ikony, certyfikaty, fonty (Fraunces i Manrope, hostowane lokalnie) |
+| `assets/` | zdjęcia, logo, ikony, certyfikaty, fonty (Fraunces i Manrope, hostowane lokalnie; kursywne „ł” w `fraunces-italic-latin-ext-3.woff2` jest przerobione, bo oryginalne wygląda jak „f”) |
 | `assets/og/` | obrazki widoczne po wysłaniu linku w wiadomości, po jednym na usługę. Zawierają nazwę usługi, więc po jej zmianie trzeba je zrobić od nowa |
 | `llms.txt`, `sitemap.xml`, `robots.txt` | powstają same przy budowaniu: opis oferty dla asystentów AI, mapa witryny |
 

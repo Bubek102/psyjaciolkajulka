@@ -5,7 +5,7 @@
   font-style: italic;
   font-weight: 400 700;
   font-display: swap;
-  src: url('/assets/fonts/fraunces-italic-latin-ext-2.woff2') format('woff2');
+  src: url('/assets/fonts/fraunces-italic-latin-ext-3.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -772,6 +772,7 @@ html:not(.js) .leash { display: none; }
 .fee--facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .fee--facts b { display: block; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.2; }
 .fee--facts span { font-size: .9375rem; color: rgba(251,246,238,.8); }
+.fees__note { margin: 4px 0 0; padding: 0 24px; font-size: 1rem; line-height: 1.6; color: rgba(251,246,238,.84); }
 .booking__cta {
   display: flex; flex-direction: column; background: var(--paper); color: var(--ink);
   border-radius: var(--radius); padding: clamp(24px, 3.4vw, 40px); box-shadow: var(--shadow-lg);
@@ -784,10 +785,8 @@ html:not(.js) .leash { display: none; }
   background: var(--sage); color: var(--forest-deep); font-weight: 800; font-size: 0.875rem; margin-top: -2px;
 }
 .booking__go { align-self: stretch; margin-bottom: 10px; white-space: normal; text-align: center; }
-.booking__trust { margin: 14px 0 6px; font-size: 0.875rem; color: var(--ink-soft); text-align: center; }
-.booking__alt { margin: 0; font-size: 0.875rem; color: var(--ink-soft); text-align: center; }
-.booking__alt a { color: var(--accent-deep); font-weight: 700; }
-.booking__cta .booking__note { margin: 20px 0 0; padding-top: 18px; border-top: 1px dashed var(--line); font-size: .9375rem; color: var(--ink-soft); }
+.booking__alt { margin: 0; font-size: 0.875rem; color: var(--ink-soft); text-align: center; text-wrap: balance; }
+.booking__alt a { color: var(--accent-deep); font-weight: 700; white-space: nowrap; }
 
 /* najbliższe wolne terminy (dane: api/terminy.mjs) */
 .slots { margin: 0 0 18px; }
@@ -1155,6 +1154,7 @@ html:not(.js) .leash { display: none; }
 }
 
 @media (max-width: 370px) {
+  .btn--big { max-width: 100%; padding-inline: 20px; white-space: normal; text-align: center; }
   .hero__pair { flex-wrap: wrap; white-space: normal; }
   .logo { font-size: 1.125rem; gap: 8px; }
   .service__title { font-size: 1.25rem; overflow-wrap: anywhere; }
