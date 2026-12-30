@@ -111,8 +111,15 @@
   var reveals = $$(".reveal");
   if (hasIO && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
+      var last = -1;
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add("is-in"); io.unobserve(entry.target); }
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in"); io.unobserve(entry.target);
+        last = Math.max(last, reveals.indexOf(entry.target));
+      });
+      // po skoku do kotwicy albo szybkim przewinięciu odsłaniamy też to, co zostało ominięte po drodze
+      reveals.slice(0, Math.max(last, 0)).forEach(function (el) {
+        if (!el.classList.contains("is-in")) { el.classList.add("is-in"); io.unobserve(el); }
       });
     }, { rootMargin: "0px 0px -8% 0px" });
     reveals.forEach(function (el, i) {

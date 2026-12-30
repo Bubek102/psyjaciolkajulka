@@ -461,9 +461,11 @@ html:not(.js) .leash { display: none; }
 .card__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--kadr, 50%); transition: transform 500ms var(--ease-out); }
 .card__list { list-style: none; margin: 10px 0 0; padding: 0; align-self: end; }
 .card__list a { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 52px; padding: 8px; border-top: 1px dashed var(--line); font-weight: 700; line-height: 1.3; text-decoration: none; border-radius: 0; }
+.card__list span { text-wrap: balance; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: .22em; }
 .card__list b { font-family: var(--font-display); font-weight: 700; font-size: 1.1875rem; white-space: nowrap; color: var(--forest); }
 .card--featured .card__list a { border-color: rgba(251,246,238,.25); }
 .card--featured .card__list b { color: var(--butter); }
+.offer__all { margin: 28px 0 0; }
 
 /* matcher */
 .matcher {
@@ -581,7 +583,7 @@ html:not(.js) .leash { display: none; }
 .tip h3 { letter-spacing: -.01em; font-family: var(--font-display); font-size: 1.3125rem; line-height: 1.2; margin-bottom: 10px; }
 .tip p { font-size: 0.9375rem; color: var(--ink-soft); }
 .tip__more { font-weight: 800; font-size: 0.875rem; color: var(--accent-deep); align-self: end; }
-.tip h3 { align-self: end; }
+.tip h3 { align-self: start; }
 /* ---------- Instagram ---------- */
 .social { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 24px; align-items: stretch; }
 .profile {
@@ -1069,7 +1071,8 @@ html:not(.js) .leash { display: none; }
   .menu-list a:hover { background: var(--cream-2); }
   .menu-list .menu-list__all:hover { background: none; text-decoration: underline; text-underline-offset: 4px; }
   .card:hover .card__photo img, .shot:hover img { transform: scale(1.05); }
-  .card__list a:hover span, .service:hover .service__title a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+  .card__list a:hover span { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
+  .service:hover .service__title a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
   .quote--note:hover { transform: rotate(0) translateY(-4px); }
   .diploma:hover { transform: rotate(0); }
   .cert-list a:hover { transform: translateX(6px); box-shadow: var(--shadow); }

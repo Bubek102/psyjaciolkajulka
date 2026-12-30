@@ -39,9 +39,15 @@ const nbsp = (s) => {
     .replace(/\b(ok|min|np)\.\s+/g, "$1.\u00a0")
     .replace(/(\S)\s+([–×])\s/g, "$1\u00a0$2 ");
 };
+/* Układ rozsuwa sąsiednie elementy na ekranie, ale wyszukiwarki i asystenci AI czytają sam tekst.
+   Bez spacji widzą „Konsultacja behawioralna350 zł”. W logo „PSYjaciółka” zostaje sklejona celowo. */
+const rozdziel = (html) => html
+  .replace(/(<\/(?:span|b|a)>)(?=<(?:span|b|a)\b)/g, "$1 ")
+  .replace(/(?<!<b>PSY)<\/b>(?=[\p{L}\d])/gu, "</b> ")
+  .replace(/<\/span>(?=\p{Lu})/gu, "</span> ");
 const typografia = (html) => {
   let surowe = 0;
-  return html.split(/(<[^>]+>)/).map((c) => {
+  return rozdziel(html).split(/(<[^>]+>)/).map((c) => {
     if (c.startsWith("<")) {
       if (/^<(script|style|svg)\b/i.test(c)) surowe++;
       if (/^<\/(script|style|svg)>/i.test(c)) surowe--;
@@ -436,7 +442,7 @@ strona({
       <p class="eyebrow">Julia Przewoźna · behawiorystka i trenerka psów, Warszawa</p>
       <h1 class="hero__title">
         Rozwiązuję problemy na linii
-        <span class="hero__pair"><span class="chip chip--dog">pies</span><svg class="hero__link" viewBox="0 0 80 20" aria-hidden="true"><path d="M2 10 C 20 -2, 60 22, 78 10"/></svg><span class="chip chip--human">człowiek</span></span>
+        <span class="hero__pair"><span class="chip chip--dog">pies</span><svg class="hero__link" viewBox="0 0 80 20" aria-hidden="true"><path d="M2 10 C 20 -2, 60 22, 78 10"/></svg><i class="sr">–</i><span class="chip chip--human">człowiek</span></span>
       </h1>
       <p class="hero__lead"><strong>Spokojny pies, szczęśliwy opiekun.</strong> Pomagam psom i ich opiekunom zrozumieć się nawzajem: bez krzyku, bez przemocy, za to z cierpliwością i konkretnym planem.</p>
       <div class="drop drop--hero" data-drop>
@@ -473,7 +479,7 @@ strona({
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track">
-    ${[0, 1].map(() => HASLA.map((h) => `<span>${esc(h)}</span><i></i>`).join("")).join("\n    ")}
+    ${[0, 1].map(() => HASLA.map((h) => `<span>${esc(h)}</span> <i></i> `).join("")).join("\n    ")}
   </div>
 </div>
 
@@ -489,6 +495,7 @@ strona({
         <ul class="card__list">${g.uslugi.map(usluga).map((u) => `<li><a href="${adresUslugi(u)}"><span>${esc(u.nazwa)}</span><b>${esc(u.cenaMenu)}</b></a></li>`).join("")}</ul>
       </article>`).join("\n      ")}
     </div>
+    <p class="offer__all reveal"><a class="btn btn--ghost" href="/oferta">Cały cennik i porównanie zajęć</a></p>
     ${dobor()}
   </div>
 </section>
@@ -621,7 +628,7 @@ const IKONA_GRUPY = { zachowanie: "heart", szczeniak: "sprout", nauka: "paw" };
 
 strona({
   url: "/oferta", plik: "oferta/index.html", aktywna: "oferta",
-  tytul: zMarka("Oferta i cennik: behawiorysta i szkolenie psów"),
+  tytul: "Behawiorysta i szkolenie psów Warszawa: oferta i cennik",
   opis: "Wszystkie usługi i ceny w jednym miejscu: konsultacja behawioralna 350 zł, online 200 zł, trening od 100 zł, psie przedszkole 750 zł, spacery grupowe 90 zł.",
   zdjecia: USLUGI.filter((u) => u.zdjecie.plik).map((u) => u.zdjecie.plik),
   dane: [{ ...FIRMA, hasOfferCatalog: katalog(oferty) }, OSOBA, okruszki(["Strona główna", "/"], ["Oferta i cennik", "/oferta"]),
