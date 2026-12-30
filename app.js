@@ -10,7 +10,7 @@
   /* ---------- Nawigacja ---------- */
   var nav = $(".nav"), burger = $(".nav__burger"), menu = $("#mobile-menu");
   var onScroll = function () { nav.classList.toggle("is-scrolled", !menu.hidden || window.scrollY > 20); };
-  onScroll();
+  requestAnimationFrame(onScroll); // odczyt scrollY od razu wymuszałby układanie strony przed wczytaniem fontów
   window.addEventListener("scroll", onScroll, { passive: true });
   var setMenu = function (open) {
     burger.setAttribute("aria-expanded", String(open));

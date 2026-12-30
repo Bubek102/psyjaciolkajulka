@@ -1,11 +1,11 @@
 {
  "/": {
-  "odcisk": "008206f4705c",
-  "data": "2026-12-30"
+  "odcisk": "df214bdcd4b1",
+  "data": "2026-12-31"
  },
  "/oferta": {
-  "odcisk": "85283552d0ee",
-  "data": "2026-12-30"
+  "odcisk": "4cd01a0bb5b3",
+  "data": "2026-12-31"
  },
  "/oferta/konsultacja-behawioralna": {
   "odcisk": "dca370f65b68",
@@ -36,16 +36,16 @@
   "data": "2026-12-30"
  },
  "/o-mnie": {
-  "odcisk": "f8fd364d6870",
-  "data": "2026-12-30"
+  "odcisk": "873472ba5d51",
+  "data": "2026-12-31"
  },
  "/opinie": {
-  "odcisk": "8512cdef5180",
-  "data": "2026-12-30"
+  "odcisk": "f07722b01ad7",
+  "data": "2026-12-31"
  },
  "/psia-wiedza": {
-  "odcisk": "ef9e50f20688",
-  "data": "2026-12-30"
+  "odcisk": "4320ea46ddbf",
+  "data": "2026-12-31"
  },
  "/polityka-prywatnosci": {
   "odcisk": "97a7ac910546",
@@ -73,6 +73,10 @@
  },
  "/psia-wiedza/drugi-pies-w-domu": {
   "odcisk": "4a084f235584",
+  "data": "2026-12-30"
+ },
+ "dane oferty": {
+  "odcisk": "36c23ed1e104",
   "data": "2026-12-30"
  }
 }
