@@ -41,8 +41,9 @@ Cena zmieniona w `dane.mjs` trafia naraz do menu „Oferta”, strony głównej,
 | `budowa/mapa.svg` | zarys Warszawy, Mokotowa i Wisły na `/oferta` (dane OpenStreetMap, podpis pod mapką jest wymagany) |
 | `zgoda.js` | pytanie o zgodę i Google Analytics 4 (działa tylko na właściwej domenie i dopiero po zgodzie) |
 | `assets/zdjecia/julka-wycieta-*`, `las-*` | dwie warstwy pierwszego ekranu: Julka z psami i las z tego samego zdjęcia |
-| `assets/` | zdjęcia, logo, ikony, certyfikaty, fonty (Fraunces i Manrope, hostowane lokalnie) |
+| `assets/` | zdjęcia, logo, ikony, certyfikaty, fonty (Fraunces i Manrope, hostowane lokalnie; kursywne „ł” w `fraunces-italic-latin-ext-3.woff2` jest przerobione, bo oryginalne wygląda jak „f”) |
 | `assets/og/` | obrazki widoczne po wysłaniu linku w wiadomości, po jednym na usługę. Zawierają nazwę usługi, więc po jej zmianie trzeba je zrobić od nowa |
+| `budowa/daty.json` | data ostatniej zmiany treści każdej strony, prowadzona sama przy budowaniu; trafia do mapy witryny. Zapisywać razem ze zmianami |
 | `llms.txt`, `sitemap.xml`, `robots.txt` | powstają same przy budowaniu: opis oferty dla asystentów AI, mapa witryny |
 
 ## Publikacja
@@ -58,6 +59,8 @@ Podgląd na komputerze: `npx serve .` (bez wolnych terminów, bo te liczy funkcj
 
 - Cal.com (`cal.com/psyjaciolka-julka`): konsultacje, trening indywidualny, spacery grupowe.
 - Formularze Google: kursy (szczeniak na chacie, psie przedszkole, posłuszeństwo podstawowe).
+
+Statystyki (Google Analytics, tylko po zgodzie) liczą zdarzenia `zapis_klik`, `telefon_klik` i `email_klik` z polami `strona`, `miejsce` i `cel`.
 
 Liczby z TikToka na stronie głównej (`LICZBY` w `dane.mjs`) są wpisane ręcznie, stan na 30.12.2026.
 

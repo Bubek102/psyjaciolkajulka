@@ -261,6 +261,7 @@
         p.textContent = "W kalendarzu nie ma teraz wolnych terminów. Napisz albo zadzwoń i zapytaj o najbliższy.";
         slotBox.append(p); slotBox.classList.add("slots--brak");
         var steps = $(".booking__steps"); if (steps) steps.hidden = true;
+        var alt = $(".booking__alt"); if (alt) alt.firstChild.textContent = "Zadzwoń: ";
         var title = $(".booking__cta h3"); if (title) title.textContent = "Zapytaj o termin";
       }
       slotBox.hidden = false;
@@ -324,6 +325,17 @@
     });
   }
 
+  /* ---------- Telefon: zwinięte listy i opinie ---------- */
+  $$(".more").forEach(function (b) {
+    var box = document.getElementById(b.getAttribute("aria-controls")), label = $("span", b), more = label.textContent;
+    b.addEventListener("click", function () {
+      var open = box.classList.toggle("is-open");
+      b.setAttribute("aria-expanded", open);
+      label.textContent = open ? b.getAttribute("data-mniej") : more;
+      if (!open) b.scrollIntoView({ block: "nearest" });
+    });
+  });
+
   /* ---------- Certyfikaty: powiększenie ---------- */
   var zoom = $(".zoom");
   if (zoom && zoom.showModal) {
@@ -360,6 +372,9 @@
     if (!a || typeof window.gtag !== "function") return;
     var h = a.getAttribute("href");
     var kind = /cal\.com|docs\.google\.com\/forms/.test(h) ? "zapis_klik" : h.indexOf("tel:") === 0 ? "telefon_klik" : h.indexOf("mailto:") === 0 ? "email_klik" : null;
-    if (kind) window.gtag("event", kind, { strona: location.pathname, cel: h.split("?")[0], transport_type: "beacon" });
+    if (!kind) return;
+    // „miejsce” mówi, który przycisk działa: pierwszy ekran, menu, sekcja współpracy, pasek na telefonie…
+    var where = a.closest("section, header, footer, .bar") || a;
+    window.gtag("event", kind, { strona: location.pathname, cel: h.split("?")[0], miejsce: where.id || where.className.split(" ")[0] || "strona", transport_type: "beacon" });
   });
 })();

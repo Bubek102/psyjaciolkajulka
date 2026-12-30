@@ -5,7 +5,7 @@
   font-style: italic;
   font-weight: 400 700;
   font-display: swap;
-  src: url('/assets/fonts/fraunces-italic-latin-ext.woff2') format('woff2');
+  src: url('/assets/fonts/fraunces-italic-latin-ext-3.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -15,7 +15,7 @@
   font-style: italic;
   font-weight: 400 700;
   font-display: swap;
-  src: url('/assets/fonts/fraunces-italic-latin.woff2') format('woff2');
+  src: url('/assets/fonts/fraunces-italic-latin-2.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -25,7 +25,7 @@
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
-  src: url('/assets/fonts/fraunces-normal-latin-ext.woff2') format('woff2');
+  src: url('/assets/fonts/fraunces-normal-latin-ext-2.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -35,7 +35,7 @@
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
-  src: url('/assets/fonts/fraunces-normal-latin.woff2') format('woff2');
+  src: url('/assets/fonts/fraunces-normal-latin-2.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -45,7 +45,7 @@
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
-  src: url('/assets/fonts/manrope-normal-latin-ext.woff2') format('woff2');
+  src: url('/assets/fonts/manrope-normal-latin-ext-2.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -55,7 +55,7 @@
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
-  src: url('/assets/fonts/manrope-normal-latin.woff2') format('woff2');
+  src: url('/assets/fonts/manrope-normal-latin-2.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 :root {
@@ -509,6 +509,9 @@ html:not(.js) .leash { display: none; }
 @keyframes pop { from { transform: scale(.94); opacity: .4; } to { transform: scale(1); opacity: 1; } }
 /* ---------- Process ---------- */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; position: relative; }
+.process__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 44px; }
+.process__cta p { margin: 0; color: var(--ink-soft); }
+.process__cta p b { font-family: var(--font-display); font-size: 1.25rem; color: var(--ink); }
 .steps svg { width: 30px; height: 30px; fill: currentColor; }
 .step:not(:last-child)::after {
   content: ""; position: absolute; left: 92px; right: -6px; top: 37px; height: 2px;
@@ -638,10 +641,16 @@ html:not(.js) .leash { display: none; }
 .stories__wall .story { transition-property: opacity, transform; }
 .story blockquote { margin: 0; }
 .story p { margin: 0 0 .8em; line-height: 1.6; color: var(--ink-soft); }
-.story p:first-child { font-family: var(--font-display); font-variation-settings: "SOFT" 100; font-size: 1.1875rem; line-height: 1.45; color: var(--ink); }
+.story .story__lead { font-family: var(--font-display); font-variation-settings: "SOFT" 100; font-size: 1.1875rem; line-height: 1.45; color: var(--ink); }
 .story figcaption { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-weight: 800; color: var(--forest); }
 .story figcaption svg { width: 20px; height: 20px; fill: var(--accent-bright); }
-.stories__next { margin: 14px 0 0; font-size: 1.1875rem; }
+.stories__next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; margin: 14px 0 0; padding: 20px 26px; border-radius: var(--radius); background: #dcead6; }
+.stories__next p { margin: 0; font-size: 1.125rem; }
+.stories__next b { font-family: var(--font-display); font-size: 1.375rem; margin-right: 6px; }
+.more { display: none; align-items: center; gap: 8px; min-height: 48px; padding: 8px 0; border: 0; background: none; color: var(--accent-deep); font: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.more .ik { width: 18px; height: 18px; transition: transform 200ms var(--ease-out); }
+.more[aria-expanded="true"] .ik { transform: rotate(180deg); }
+.after-certs .also { margin-top: 32px; }
 .stories__note { margin-bottom: clamp(40px, 5vw, 64px); font-size: .9375rem; color: var(--ink-soft); }
 
 /* ---------- Podstrony: pierwszy ekran ---------- */
@@ -769,6 +778,7 @@ html:not(.js) .leash { display: none; }
 .fee--facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .fee--facts b { display: block; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.2; }
 .fee--facts span { font-size: .9375rem; color: rgba(251,246,238,.8); }
+.fees__note { margin: 4px 0 0; padding: 0 24px; font-size: 1rem; line-height: 1.6; color: rgba(251,246,238,.84); }
 .booking__cta {
   display: flex; flex-direction: column; background: var(--paper); color: var(--ink);
   border-radius: var(--radius); padding: clamp(24px, 3.4vw, 40px); box-shadow: var(--shadow-lg);
@@ -781,10 +791,8 @@ html:not(.js) .leash { display: none; }
   background: var(--sage); color: var(--forest-deep); font-weight: 800; font-size: 0.875rem; margin-top: -2px;
 }
 .booking__go { align-self: stretch; margin-bottom: 10px; white-space: normal; text-align: center; }
-.booking__trust { margin: 14px 0 6px; font-size: 0.875rem; color: var(--ink-soft); text-align: center; }
-.booking__alt { margin: 0; font-size: 0.875rem; color: var(--ink-soft); text-align: center; }
-.booking__alt a { color: var(--accent-deep); font-weight: 700; }
-.booking__cta .booking__note { margin: 20px 0 0; padding-top: 18px; border-top: 1px dashed var(--line); font-size: .9375rem; color: var(--ink-soft); }
+.booking__alt { margin: 0; font-size: 0.875rem; color: var(--ink-soft); text-align: center; text-wrap: balance; }
+.booking__alt a { color: var(--accent-deep); font-weight: 700; white-space: nowrap; }
 
 /* najbliższe wolne terminy (dane: api/terminy.mjs) */
 .slots { margin: 0 0 18px; }
@@ -796,7 +804,7 @@ html:not(.js) .leash { display: none; }
 .slots--brak { padding: 16px 18px; border-radius: 16px; background: var(--cream-2); }
 .slots--brak p { margin: 0; font-weight: 500; }
 .hero__slot { min-height: 1.6em; margin: 16px 0 0; font-size: .9688rem; line-height: 1.6; color: var(--ink-soft); }
-.hero__slot a { font-weight: 700; color: var(--forest); text-underline-offset: .2em; }
+.hero__slot a { display: inline-block; font-weight: 700; color: var(--forest); text-underline-offset: .2em; }
 .hero__slot::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 50%; background: #4c9a62; opacity: 0; box-shadow: 0 0 0 4px rgba(76,154,98,.2); }
 .hero__slot.is-on::before { opacity: 1; }
 .hero__slot > * { animation: fadeOnly 300ms ease both; }
@@ -1108,6 +1116,12 @@ html:not(.js) .leash { display: none; }
   .photo--arch::before { right: -4%; }
   .phero__art { justify-self: center; max-width: 300px; margin: 12px 0 14px; }
   .phero--offer .phero__grid { grid-template-columns: minmax(0, 1fr); }
+  /* „O mnie”: zdjęcie Julki zaraz pod powitaniem, a nie pod całym tekstem */
+  .phero--ja .phero__grid { gap: 0; }
+  .phero--ja .phero__copy { display: contents; }
+  .phero--ja .phero__copy > * { order: 2; }
+  .phero--ja .phero__copy > .eyebrow, .phero--ja .phero__title { order: 0; }
+  .phero--ja .phero__art { order: 1; margin: 6px 0 34px; }
   .phero__logo { display: none; }
   .phero__art .sticker--a { left: -6%; }
   .phero__art .sticker--b { right: -8%; }
@@ -1175,6 +1189,9 @@ html:not(.js) .leash { display: none; }
   .service__text { align-self: center; }
   .service__text > p:not(.service__kind):not(.also__price) { grid-column: 1 / -1; }
   .fee--facts { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .js .more { display: inline-flex; }
+  .js .cert-list:not(.is-open) li:nth-child(n+5), .js .story__rest:not(.is-open) { display: none; }
+  .stories__next .btn { width: 100%; }
   .hero__slot { font-size: .9375rem; }
   .slots ul { grid-template-columns: minmax(0, 1fr); }
   .slots a { grid-template-columns: 1fr auto; align-items: center; min-height: 52px; padding: 8px 18px; text-align: left; }
@@ -1202,6 +1219,7 @@ html:not(.js) .leash { display: none; }
 }
 
 @media (max-width: 370px) {
+  .btn--big { max-width: 100%; padding-inline: 20px; white-space: normal; text-align: center; }
   .hero__pair { flex-wrap: wrap; white-space: normal; }
   .logo { font-size: 1.125rem; gap: 8px; }
   .service__title { font-size: 1.25rem; overflow-wrap: anywhere; }
