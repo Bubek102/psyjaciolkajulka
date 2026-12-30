@@ -484,6 +484,7 @@ strona({
         <ul class="card__list">${g.uslugi.map(usluga).map((u) => `<li><a href="${adresUslugi(u)}"><span>${esc(u.nazwa)}</span><b>${esc(u.cenaMenu)}</b></a></li>`).join("")}</ul>
       </article>`).join("\n      ")}
     </div>
+    <p class="offer__all reveal"><a class="btn btn--ghost" href="/oferta">Cały cennik i porównanie zajęć</a></p>
     ${dobor()}
   </div>
 </section>
