@@ -192,7 +192,7 @@ const stopka = () => `<footer class="footer">
   </div>
   <div class="wrap">
     <div class="footer__bottom">
-      <p>© ${new Date().getFullYear()} PSYjaciółka Julka</p>
+      <p>© PSYjaciółka Julka</p>
       <p><a href="/polityka-prywatnosci">Polityka prywatności</a> <button type="button" class="jak-link" data-zgoda-otworz>Ustawienia cookies</button></p>
     </div>
   </div>
@@ -377,11 +377,10 @@ const kontakt = (u) => `<section class="contact" id="kontakt">
     <div class="contact__card reveal">
       <div class="contact__copy">
         <h2 class="h2">Twój pies zasługuje na to, <em>żeby go usłyszeć</em>.</h2>
-        <p>${u ? "Porozmawiajmy o Twoim psie. Umów się już dziś albo zadzwoń i opowiedz, z czym się mierzycie." : 'Porozmawiajmy o Twoim psie. Umów się już dziś: wybierz <a class="link" href="/oferta">termin zajęć</a> albo napisz do mnie, z czym się mierzycie.'}</p>
+        <p>${u ? "Porozmawiajmy o Twoim psie. Umów się już dziś albo zadzwoń i opowiedz, z czym się mierzycie." : `Porozmawiajmy o Twoim psie. Umów się już dziś: wybierz <a class="link" href="/oferta">termin zajęć</a> albo <a class="link" href="${LIST}">napisz do mnie</a>, z czym się mierzycie.`}</p>
         <div class="contact__actions">
-          ${u ? `<a class="btn btn--accent btn--big" ${zapis(u)}>${ik("cal")} ${esc(u.cta)}</a>
-          <a class="btn btn--ghost-light btn--big" href="${KONTAKT.telefonLink}">${ik("phone")} ${KONTAKT.telefon}</a>` : `<a class="btn btn--accent btn--big" href="${KONTAKT.telefonLink}">${ik("phone")} ${KONTAKT.telefon}</a>
-          <a class="btn btn--ghost-light btn--big" href="${LIST}">${ik("mail")} Napisz do mnie</a>`}
+          <a class="btn btn--accent btn--big" ${zapis(u || usluga("konsultacja-behawioralna"))}>${ik("cal")} ${u ? esc(u.cta) : "Umów konsultację"}</a>
+          <a class="btn btn--ghost-light btn--big" href="${KONTAKT.telefonLink}">${ik("phone")} ${KONTAKT.telefon}</a>
         </div>
       </div>
       <ul class="socials">
@@ -544,7 +543,7 @@ strona({
 
 <section class="section knowledge" id="wiedza">
   <div class="wrap">
-    ${naglowek("Psia wiedza", "Czy Twój pies właśnie <em>mówi „jest mi źle”</em>?", "Psy komunikują stres na długo, zanim warkną. Kliknij sygnał, żeby zobaczyć, co oznacza i co możesz zrobić.")}
+    ${naglowek("Psia wiedza", "Czy Twój pies właśnie <em>mówi „jest mi źle”?</em>", "Psy komunikują stres na długo, zanim warkną. Kliknij sygnał, żeby zobaczyć, co oznacza i co możesz zrobić.")}
     ${sygnaly()}
     <p class="section__more reveal"><a class="btn btn--ghost" href="/psia-wiedza">Zobacz też porady wideo</a></p>
   </div>
@@ -943,7 +942,7 @@ strona({
   <div class="hero__trail" aria-hidden="true"></div>
   <div class="wrap">
     <p class="eyebrow">Psia wiedza</p>
-    <h1 class="phero__title">Czy Twój pies właśnie <em>mówi „jest mi źle”</em>?</h1>
+    <h1 class="phero__title">Czy Twój pies właśnie <em>mówi „jest mi źle”?</em></h1>
     <p class="phero__lead">Psy komunikują stres na długo, zanim warkną. Poznaj sześć sygnałów stresu u psa i sprawdź, co możesz wtedy zrobić.</p>
   </div>
 </section>
@@ -988,6 +987,7 @@ strona({
 });
 
 /* ---------- Mapa witryny, robots.txt, llms.txt ---------- */
+const zmianaOferty = dataZmiany("dane oferty", JSON.stringify([GRUPY, USLUGI])); // same ceny i opisy, bez wyglądu strony
 writeFileSync(DATY_PLIK, JSON.stringify(DATY, null, 1) + "\n", "utf8");
 writeFileSync(join(CEL, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
@@ -1005,7 +1005,7 @@ writeFileSync(join(CEL, "llms.txt"), `# PSYjaciółka Julka
 - Telefon: ${KONTAKT.telefon}
 - E-mail: ${KONTAKT.email}
 - Kwalifikacje: ${glowny.t} (${glowny.o}) Łącznie ${CERTYFIKATY.length} certyfikatów i dyplomów z lat 2023–2026, lista: ${ADRES}/o-mnie#kwalifikacje
-- Ostatnia zmiana oferty i cen: ${strony.filter((s) => s.url.startsWith("/oferta")).map((s) => s.zmiana).sort().at(-1)}
+- Ostatnia zmiana oferty i cen: ${zmianaOferty}
 
 ## Oferta i cennik
 

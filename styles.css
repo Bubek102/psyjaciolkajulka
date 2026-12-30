@@ -1081,8 +1081,9 @@ html:not(.js) .leash { display: none; }
   .card { grid-row: auto; grid-template-rows: none; }
   .card__photo { aspect-ratio: 1 / .8; }
   .signals { grid-template-columns: minmax(0, 1fr); }
-  .signals__list { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; }
-  .signals__list a { white-space: nowrap; flex: none; scroll-snap-align: start; min-height: 48px; }
+  /* wszystkie sześć sygnałów widać od razu, bez przewijania w bok */
+  .signals__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .signals__list a { min-height: 52px; padding: 8px 14px; line-height: 1.25; background: var(--cream-2); color: var(--ink); }
   .signals__list a::after { display: none; }
   .faq__grid { grid-template-columns: minmax(0, 1fr); }
   .faq__grid > div:first-child { position: static; }
@@ -1107,6 +1108,7 @@ html:not(.js) .leash { display: none; }
 
 @media (max-width: 600px) {
   body { font-size: 1rem; }
+  .signals__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav__cta { display: none; }
   .nav__burger { margin-left: auto; }
   .logo { font-size: 1.3125rem; }
@@ -1180,6 +1182,10 @@ html:not(.js) .leash { display: none; }
 }
 
 @media (max-width: 370px) {
+  .contact__card { padding-inline: 18px; }
+  .socials a { padding-inline: 14px; }
+  .socials span { font-size: .84375rem; }
+  .signals__list a { padding-inline: 10px; font-size: .9375rem; }
   .btn--big { max-width: 100%; padding-inline: 20px; white-space: normal; text-align: center; }
   .hero__pair { flex-wrap: wrap; white-space: normal; }
   .logo { font-size: 1.125rem; gap: 8px; }
