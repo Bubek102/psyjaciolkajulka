@@ -51,8 +51,8 @@
       "<p>Chcę liczyć odwiedziny strony narzędziem Google Analytics. Włączę je tylko, jeśli się zgodzisz: wtedy przeglądarka zapisze pliki cookies Google. " +
       '<a href="/polityka-prywatnosci#cookies">Więcej w polityce prywatności</a>.</p>' +
       '<div class="zgoda__btns">' +
-        '<button type="button" class="btn btn--limonka" data-zgoda="tak">Zgadzam się</button>' +
-        '<button type="button" class="btn btn--obrys" data-zgoda="nie">Nie zgadzam się</button>' +
+        '<button type="button" class="btn btn--accent" data-zgoda="tak">Zgadzam się</button>' +
+        '<button type="button" class="btn btn--ghost" data-zgoda="nie">Nie zgadzam się</button>' +
       "</div>" +
     "</div>";
   document.body.appendChild(pudlo);

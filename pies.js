@@ -214,6 +214,19 @@
       excitedTimer = setTimeout(function () { art.classList.remove("is-excited"); }, 1800);
     });
 
+    // app.js: piesek komentuje usługę wskazaną na liście „Oferta i cennik”
+    window.psyMow = function (text) {
+      if (!text || !visible) return;
+      wake();
+      bark.textContent = text;
+      bark.classList.add("is-on");
+      clearTimeout(barkTimer);
+      barkTimer = setTimeout(function () { bark.classList.remove("is-on"); }, 1800);
+      setHappy(900);
+      tilt.t = tilt.t > 0 ? -5 : 5; kick();
+      setTimeout(function () { tilt.t = 0; kick(); }, 700);
+    };
+
     // poza ekranem lub w ukrytej karcie piesek odpoczywa (bez zbędnej pracy procesora)
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {

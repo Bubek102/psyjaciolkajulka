@@ -17,7 +17,7 @@ Cena zmieniona w `dane.mjs` trafia naraz do menu „Oferta”, strony głównej,
 
 | Adres | Co zawiera |
 |---|---|
-| `/` | logo, hasło, rozwijana oferta, trzy ścieżki wyboru, opinie, kontakt |
+| `/` | piesek i logo, rozwijana oferta, karty zajęć z cenami, dobór w dwóch pytaniach, o mnie, współpraca, opinie, psia wiedza, pytania, kontakt |
 | `/oferta` | wszystkie zajęcia i ceny, dobór w dwóch pytaniach, najczęstsze pytania. **Link do wysyłania klientom** |
 | `/oferta/konsultacja-behawioralna` i 6 kolejnych | opis usługi, cena, zapisy |
 | `/o-mnie` | historia, kwalifikacje, certyfikaty |
@@ -31,11 +31,13 @@ Cena zmieniona w `dane.mjs` trafia naraz do menu „Oferta”, strony głównej,
 | Plik | Rola |
 |---|---|
 | `budowa/dane.mjs` | treści i ceny |
-| `budowa/buduj.mjs` | szablony stron, mapa witryny, dane dla Google |
-| `styles.css`, `app.js` | wygląd i zachowanie: rozwijana oferta, menu, dobór zajęć |
-| `pies.css`, `pies.js`, `budowa/pies.svg` | rysunkowy pies w sekcji kontaktu |
+| `budowa/buduj.mjs` | szablony stron, mapa witryny, dane dla Google i asystentów AI |
+| `styles.css`, `app.js` | wygląd i zachowanie: rozwijana oferta ze smyczą, menu, dobór zajęć, animacje |
+| `pies.css`, `pies.js`, `budowa/pies.svg` | rysunkowy pies na pierwszym ekranie i w rysunku konsultacji online; komentuje usługi wskazane na liście (pole `szczek` w `dane.mjs`) |
 | `zgoda.js` | pytanie o zgodę i Google Analytics 4 (działa tylko na właściwej domenie i dopiero po zgodzie) |
-| `assets/` | zdjęcia, logo, ikony, certyfikaty, fonty (Gabarito i DM Sans, hostowane lokalnie) |
+| `assets/` | zdjęcia, logo, ikony, certyfikaty, fonty (Fraunces i Manrope, hostowane lokalnie) |
+| `assets/og/` | obrazki widoczne po wysłaniu linku w wiadomości, po jednym na usługę. Zawierają nazwę usługi, więc po jej zmianie trzeba je zrobić od nowa |
+| `llms.txt`, `sitemap.xml`, `robots.txt` | powstają same przy budowaniu: opis oferty dla asystentów AI, mapa witryny |
 
 ## Publikacja
 
@@ -50,5 +52,7 @@ Podgląd na komputerze: `npx serve .`
 
 - Cal.com (`cal.com/psyjaciolka-julka`): konsultacje, trening indywidualny, spacery grupowe.
 - Formularze Google: kursy (szczeniak na chacie, psie przedszkole, posłuszeństwo podstawowe).
+
+Liczby z TikToka na stronie głównej (`LICZBY` w `dane.mjs`) są wpisane ręcznie, stan na 30.12.2026.
 
 Ceny i opisy w Cal.com oraz w formularzach zmienia się osobno, tam. Strona ich nie pobiera.

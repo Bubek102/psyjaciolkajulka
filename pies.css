@@ -1,9 +1,5 @@
-/* Piesek: ilustrowana maskotka (sekcja kontaktu, rysunek konsultacji online). Ruch: pies.js */
-.pies-scena, .online {
-  --ink: var(--atrament); --cream: #fff; --accent: var(--smycz); --accent-deep: #b86a10; --peach: var(--limonka);
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-pop: cubic-bezier(.3, 1.5, .5, 1);
-}
-.pies-scena { position: relative; aspect-ratio: 1 / 1.02; width: 100%; max-width: 440px; }
+/* Piesek: ilustrowana maskotka (pierwszy ekran, rysunek konsultacji online). Ruch: pies.js */
+.pies-scena { position: relative; aspect-ratio: 1 / 1.02; width: 100%; }
 
 /* the dog – biszkoptowy labrador z linii użytkowej */
 .dog { --coat: #efd49c; --coat-2: #e8c886; --muzzle: #f6e5bf; --paw: #f3dfb0; --dark: #c49553; --nose: #2a201b; --eye: #2f1d12; }
@@ -36,7 +32,7 @@
 .dog { transition: transform 160ms var(--ease-out); }
 .bark {
   position: absolute; left: 3%; top: 36%; z-index: 3;
-  background: var(--ink); color: var(--cream); font-family: var(--f-naglowek); font-style: italic; font-weight: 600;
+  background: var(--ink); color: var(--cream); font-family: var(--font-display); font-style: italic; font-weight: 600;
   font-size: 1.375rem; padding: 10px 18px; border-radius: 20px 20px 4px 20px; box-shadow: var(--shadow);
   opacity: 0; transform: translateY(6px) scale(.92); transform-origin: bottom right; transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-pop);
   pointer-events: none; white-space: nowrap;
@@ -75,7 +71,7 @@
 .pies-scena.is-sleepy .dog__pupils { opacity: 0; }
 .pies-scena.is-sleepy .dog__lids { opacity: 1; }
 .pies-scena.is-sleepy .dog__tongue path { opacity: 0; }
-.dog__zzz text { font-family: var(--f-naglowek); font-weight: 700; font-size: 26px; fill: var(--cream); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.dog__zzz text { font-family: var(--font-display); font-weight: 700; font-size: 26px; fill: var(--cream); opacity: 0; transform-box: fill-box; transform-origin: center; }
 .dog__zzz text:nth-child(2) { font-size: 32px; }
 .dog__zzz text:nth-child(3) { font-size: 40px; }
 .pies-scena.is-sleepy .dog__zzz text { animation: zzz 3s var(--ease-out) infinite; }
