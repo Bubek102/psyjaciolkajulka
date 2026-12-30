@@ -290,6 +290,8 @@ ${noindex ? '  <meta name="robots" content="noindex, follow">\n' : `  <meta name
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="/assets/fonts/fraunces-normal-latin-2.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/manrope-normal-latin-2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fraunces-normal-latin-ext-2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope-normal-latin-ext-2.woff2" as="font" type="font/woff2" crossorigin>
 ${preload ? `  ${preload}\n` : ""}  <link rel="stylesheet" href="/styles.css">
 ${zPsem ? '  <link rel="stylesheet" href="/pies.css">\n' : ""}${dane.length ? `  <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": dane })}</script>\n` : ""}</head>
 <body${klasa ? ` class="${klasa}"` : ""}>
@@ -450,7 +452,7 @@ strona({
     <div class="hero__art" data-glebia>
       <div class="hero__blob" aria-hidden="true"></div>
       <figure class="hero__photo"${przejscie("julka")}>
-        <div class="hero__arch"><img src="/assets/zdjecia/las-520.webp" srcset="/assets/zdjecia/las-520.webp 520w, /assets/zdjecia/las-1040.webp 1040w" sizes="${rozmiary("(max-width: 860px) 250px, 420px")}" width="1040" height="1320" alt=""></div>
+        <div class="hero__arch"><img src="/assets/zdjecia/las-520.webp" srcset="/assets/zdjecia/las-520.webp 520w, /assets/zdjecia/las-1040.webp 1040w" sizes="${rozmiary("(max-width: 860px) 250px, 420px")}" width="1040" height="1320" alt="" fetchpriority="high"></div>
         <img class="hero__julka" src="/assets/zdjecia/julka-wycieta-540.webp" srcset="${WYCIETA}" sizes="${WYCIETA_ROZMIAR}" width="720" height="1530" alt="${esc(JULKA)}" fetchpriority="high">
       </figure>
       <div class="hero__dog pies-scena">

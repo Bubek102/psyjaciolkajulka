@@ -1168,6 +1168,17 @@ html:not(.js) .leash { display: none; }
   .footer__bottom .jak-link { margin-left: 14px; }
 }
 
+@media (max-width: 411px) {
+  /* przycisk i „Zobacz opis” w jednym rzędzie także przy najdłuższym napisie */
+  .service__actions { column-gap: 12px; }
+  .service__actions .btn { padding-inline: 14px; }
+}
+
+@media (max-width: 389px) {
+  /* na węższych telefonach w każdej karcie tak samo: przycisk na całą szerokość, link pod nim */
+  .service__actions { flex-direction: column; align-items: stretch; text-align: center; }
+}
+
 @media (max-width: 370px) {
   .btn--big { max-width: 100%; padding-inline: 20px; white-space: normal; text-align: center; }
   .hero__pair { flex-wrap: wrap; white-space: normal; }
