@@ -22,7 +22,8 @@ Cena zmieniona w `dane.mjs` trafia naraz do menu „Oferta”, strony głównej,
 | `/oferta/konsultacja-behawioralna` i 6 kolejnych | opis usługi, cena, wolne terminy, zapisy; przy kursach dla szczeniąt sprawdzenie wieku |
 | `/o-mnie` | historia, kwalifikacje, certyfikaty |
 | `/opinie` | 14 pełnych rekomendacji z Facebooka (`OPINIE_PELNE` w `dane.mjs`) |
-| `/psia-wiedza` | sygnały stresu i porady z TikToka |
+| `/psia-wiedza` | sygnały stresu, lista poradników i porady z TikToka |
+| `/psia-wiedza/…` | 5 poradników z `budowa/poradniki.mjs`. Z polem `szkic: true` są ukryte przed Google i podpisane jako szkic; po akceptacji Julki usuń to pole i zbuduj stronę |
 | `/polityka-prywatnosci` | treść w `budowa/polityka.html` |
 
 `/cennik` i `/uslugi` przekierowują na `/oferta`.
@@ -32,6 +33,7 @@ Cena zmieniona w `dane.mjs` trafia naraz do menu „Oferta”, strony głównej,
 | Plik | Rola |
 |---|---|
 | `budowa/dane.mjs` | treści i ceny |
+| `budowa/poradniki.mjs` | teksty poradników ze źródłami |
 | `budowa/buduj.mjs` | szablony stron, mapa witryny, dane dla Google i asystentów AI |
 | `styles.css`, `app.js` | wygląd i zachowanie: rozwijana oferta ze smyczą, menu, dobór zajęć, animacje |
 | `pies.css`, `pies.js`, `budowa/pies.svg` | rysunkowy pies na pierwszym ekranie i w rysunku konsultacji online; komentuje usługi wskazane na liście (pole `szczek` w `dane.mjs`) |

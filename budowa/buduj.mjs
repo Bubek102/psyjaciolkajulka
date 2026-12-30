@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import {
   ADRES, KONTAKT, LICZBY, HASLA, ZAPISY, GRUPY, USLUGI, POROWNANIA, MIEJSCA, OPINIE, OPINIE_PELNE, OPINIE_GLOWNA, CERTYFIKATY, FAQ_GLOWNA, FAQ, SYGNALY, PORADY, DOBOR,
 } from "./dane.mjs";
+import { PORADNIKI } from "./poradniki.mjs";
 
 const TU = dirname(fileURLToPath(import.meta.url));
 const CEL = join(TU, "..");
@@ -22,7 +23,7 @@ const adresUslugi = (u) => `/oferta/${u.id}`;
 /* ---------- Tekst ---------- */
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
-const zLinkami = (s) => esc(s).replace(LINK, '<a class="link" href="$2">$1</a>');
+const zLinkami = (s) => esc(s).replace(LINK, (_, t, a) => `<a class="link" href="${a}"${a.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`);
 const bezLinkow = (s) => s.replace(LINK, "$1");
 
 /* Polska typografia: spójniki, liczby z jednostką i myślniki nie zostają same na końcu linii. */
@@ -58,6 +59,7 @@ const SYMBOLE = {
   paw: '<ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="28" rx="6.5" ry="8.5" transform="rotate(-20 14 28)"/><ellipse cx="25" cy="16" rx="6.5" ry="9"/><ellipse cx="39" cy="16" rx="6.5" ry="9"/><ellipse cx="50" cy="28" rx="6.5" ry="8.5" transform="rotate(20 50 28)"/>',
   dol: `<path ${rysik(2.6)} d="M6 9.5l6 6 6-6"/>`,
   check: `<path ${rysik(2.6)} d="M4.5 12.5l4.5 4.5L19.5 7"/>`,
+  nie: `<path ${rysik(2.6)} d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>`,
   cal: `<g ${kreska}><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><circle cx="12" cy="15.5" r="1.5" fill="currentColor"/></g>`,
   heart: `<path ${kreska} d="M12 20s-7.5-4.6-9-9.4C1.9 7 4.2 4 7.4 4c2 0 3.5 1.1 4.6 2.7C13.1 5.1 14.6 4 16.6 4c3.2 0 5.5 3 4.4 6.6C19.5 15.4 12 20 12 20z"/>`,
   home: `<g ${kreska}><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></g>`,
@@ -236,8 +238,11 @@ const pytaniaDane = (lista) => ({
 const zMarka = (t) => (t.length + 20 <= 62 ? `${t} | PSYjaciółka Julka` : t);
 
 const strony = [];
-function strona({ url, plik, tytul, opis, aktywna, tresc, dane = [], skrypty = [], klasa = "", noindex = false, preload = "", fab = true, og = "/assets/og-julka.jpg", zdjecia = [] }) {
+function strona({ url, plik, tytul, opis, aktywna, tresc, dane = [], skrypty = [], klasa = "", noindex = false, preload = "", fab = true, og = "/assets/og-julka.jpg", zdjecia = [], typ = "website" }) {
   const kanon = ADRES + url;
+  // Drugi piesek na tej samej stronie korzysta z gradientów pierwszego, inaczej identyfikatory by się powtarzały.
+  let pieski = 0;
+  tresc = tresc.replace(/(<svg class="dog"[^>]*>)\s*<defs>[\s\S]*?<\/defs>/g, (calosc, poczatek) => (pieski++ ? poczatek : calosc));
   const zPsem = tresc.includes('class="dog"');
   const html = `<!DOCTYPE html>
 <html lang="pl">
@@ -251,7 +256,7 @@ ${noindex ? '  <meta name="robots" content="noindex, follow">\n' : `  <meta name
   <link rel="icon" href="/assets/ikona-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/assets/ikona-apple.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${typ}">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:site_name" content="PSYjaciółka Julka">
   <meta property="og:url" content="${kanon}">
@@ -511,7 +516,7 @@ strona({
   <div class="wrap">
     ${naglowek("Psia wiedza", "Czy Twój pies właśnie <em>mówi „jest mi źle”</em>?", "Psy komunikują stres na długo, zanim warkną. Kliknij sygnał, żeby zobaczyć, co oznacza i co możesz zrobić.")}
     ${sygnaly()}
-    <p class="section__more reveal"><a class="btn btn--ghost" href="/psia-wiedza">Zobacz też porady wideo</a></p>
+    <p class="section__more reveal"><a class="btn btn--ghost" href="/psia-wiedza">Zobacz poradniki i filmy</a></p>
   </div>
 </section>
 
@@ -552,19 +557,21 @@ ${kontakt()}`,
 /* ---------- Oferta i cennik ---------- */
 const cennik = (u) => `<dl class="tariff">${u.ceny.map((c) => `<div><dt>${esc(c.nazwa)}</dt><dd>${esc(c.kwota)}</dd></div>`).join("")}</dl>`;
 /* Tabela na telefonie układa się w karty, dlatego role są wpisane wprost (CSS „display” kasuje je w przeglądarkach). */
+const tabela = (kolumny, wiersze, naglowki = kolumny.map(esc)) => `<table role="table">
+          <thead role="rowgroup"><tr role="row"><td role="cell"></td>${naglowki.map((n) => `<th role="columnheader" scope="col">${n}</th>`).join("")}</tr></thead>
+          <tbody role="rowgroup">${wiersze.map(([w, ...k]) => {
+    if (k.length !== kolumny.length) throw new Error(`Tabela „${kolumny.join(" / ")}”, wiersz „${w}”: zła liczba kolumn`);
+    return `<tr role="row"><th role="rowheader" scope="row">${esc(w)}</th>${k.map((x, i) => `<td role="cell" data-k="${esc(kolumny[i])}">${esc(x)}</td>`).join("")}</tr>`;
+  }).join("")}</tbody>
+        </table>`;
 const porownanie = (id) => {
   const p = POROWNANIA[id], uu = p.uslugi.map(usluga);
   return `<details class="compare reveal">
         <summary>${esc(p.tytul)} <span>Porównaj</span></summary>
-        <table role="table">
-          <thead role="rowgroup"><tr role="row"><td role="cell"></td>${uu.map((u) => `<th role="columnheader" scope="col"><a href="${adresUslugi(u)}">${esc(u.nazwa)}</a></th>`).join("")}</tr></thead>
-          <tbody role="rowgroup">${p.wiersze.map(([w, ...k]) => {
-    if (k.length !== uu.length) throw new Error(`Porównanie „${p.tytul}”, wiersz „${w}”: zła liczba kolumn`);
-    return `<tr role="row"><th role="rowheader" scope="row">${esc(w)}</th>${k.map((x, i) => `<td role="cell" data-k="${esc(uu[i].nazwa)}">${esc(x)}</td>`).join("")}</tr>`;
-  }).join("")}</tbody>
-        </table>
+        ${tabela(uu.map((u) => u.nazwa), p.wiersze, uu.map((u) => `<a href="${adresUslugi(u)}">${esc(u.nazwa)}</a>`))}
       </details>`;
 };
+
 const miejsca = () => `<section class="places reveal" id="gdzie" aria-labelledby="g-gdzie">
       <div class="places__map">${MAPA.replace("</svg>", `  <text class="mapa__napis" dy="-12"><textPath href="#mapa-wisla" startOffset="33%">Wisła</textPath></text>
 ${MIEJSCA.map((m) => m.punkty.map(([x, y]) => `  <g class="pin pin--${m.id}" transform="translate(${x} ${y})"><circle r="${m.punkty.length > 1 ? 15 : 21}"/><use href="#i-${m.ikona}" ${m.punkty.length > 1 ? 'x="-8" y="-8" width="16" height="16"' : 'x="-12" y="-12" width="24" height="24"'}/></g>`).join("\n")).filter(Boolean).join("\n")}
@@ -628,15 +635,32 @@ ${kontakt()}`,
 });
 
 /* ---------- Podstrony usług ---------- */
-const blok = (b) => `<section class="blok reveal">
+const blok = (b) => `<section class="blok reveal"${b.id ? ` id="${b.id}"` : ""}>
       <h2 class="h3">${esc(b.tytul)}</h2>
       <div class="blok__body">
         ${(b.akapity || []).map((a) => `<p>${zLinkami(a)}</p>`).join("")}
-        ${b.lista ? `<ul class="checks">${b.lista.map((x) => `<li>${ik("check")}<span>${esc(x)}</span></li>`).join("")}</ul>` : ""}
-        ${b.kroki ? `<ol class="path">${b.kroki.map((k) => `<li><h3>${esc(k.t)}</h3><p>${esc(k.o)}</p></li>`).join("")}</ol>` : ""}
-        ${b.po ? `<p>${esc(b.po)}</p>` : ""}
+        ${b.tabela ? `<div class="compare compare--open">${tabela(b.tabela.kolumny, b.tabela.wiersze)}</div>` : ""}
+        ${b.lista ? `<ul class="checks${b.nie ? " checks--nie" : ""}">${b.lista.map((x) => `<li>${ik(b.nie ? "nie" : b.id ? "paw" : "check")}<span>${zLinkami(x)}</span></li>`).join("")}</ul>` : ""}
+        ${b.kroki ? `<ol class="path">${b.kroki.map((k) => `<li><h3>${esc(k.t)}</h3><p>${zLinkami(k.o)}</p></li>`).join("")}</ol>` : ""}
+        ${b.po ? `<p>${zLinkami(b.po)}</p>` : ""}
       </div>
     </section>`;
+
+/* Lista poradników: na /psia-wiedza, przy usługach i pod każdym poradnikiem. */
+const adresPoradnika = (p) => `/psia-wiedza/${p.id}`;
+const listaPoradnikow = (lista) => `<ul class="guides">
+      ${lista.map((p) => `<li class="guide reveal"><p class="guide__tag">${esc(p.tag)}</p><h3><a href="${adresPoradnika(p)}">${esc(p.tytul)}</a></h3><p>${esc(p.skrot)}</p></li>`).join("\n      ")}
+    </ul>`;
+const kartyUslug = (ids) => `<div class="also">
+      ${ids.map(usluga).map((v) => `<article class="service reveal">
+        <div class="service__photo"${przejscie(v.id)}>${zdjecieUslugi(v, { sizes: "120px" })}</div>
+        <div class="service__text">
+          <h3 class="service__title"><a href="${adresUslugi(v)}">${esc(v.nazwa)}</a></h3>
+          <p>${esc(v.skrot)}</p>
+          <p class="also__price">${esc(v.cenaMenu)}</p>
+        </div>
+      </article>`).join("\n      ")}
+    </div>`;
 
 /* Kursy dla szczeniąt mają granicę wieku, więc opiekun może od razu sprawdzić, ile zostało czasu. */
 const wiek = (u) => `<section class="age">
@@ -659,6 +683,8 @@ const wiek = (u) => `<section class="age">
 const krokiZapisu = (u) => (new URL(u.zapis).hostname === "cal.com"
   ? ["Klikasz przycisk poniżej i widzisz wolne terminy w moim kalendarzu.", "Wybierasz termin i podajesz imię oraz e-mail.", "Dostajesz ode mnie e-mail z potwierdzeniem i szczegółami."]
   : ["Klikasz przycisk poniżej i otwiera się formularz zapisu.", "Wpisujesz informacje o sobie i swoim psie.", "Odzywam się do Ciebie i ustalamy szczegóły."]);
+
+const poradnikiUslugi = (u) => PORADNIKI.filter((p) => p.uslugi.includes(u.id)).slice(0, 3);
 
 for (const u of USLUGI) {
   strona({
@@ -744,20 +770,18 @@ ${pytania(u.pytania)}
 <section class="section offer">
   <div class="wrap">
     <div class="section__head"><h2 class="h2 reveal">Zobacz <em>też</em></h2></div>
-    <div class="also">
-      ${u.zobaczTez.map(usluga).map((v) => `<article class="service reveal">
-        <div class="service__photo"${przejscie(v.id)}>${zdjecieUslugi(v, { sizes: "120px" })}</div>
-        <div class="service__text">
-          <h3 class="service__title"><a href="${adresUslugi(v)}">${esc(v.nazwa)}</a></h3>
-          <p>${esc(v.skrot)}</p>
-          <p class="also__price">${esc(v.cenaMenu)}</p>
-        </div>
-      </article>`).join("\n      ")}
-    </div>
+    ${kartyUslug(u.zobaczTez)}
     <p class="section__more reveal"><a class="btn btn--ink" href="/oferta">Cała oferta i cennik</a></p>
   </div>
 </section>
-
+${poradnikiUslugi(u).length ? `
+<section class="section guides-box">
+  <div class="wrap">
+    <div class="section__head"><h2 class="h2 reveal">Warto <em>przeczytać</em></h2></div>
+    ${listaPoradnikow(poradnikiUslugi(u))}
+  </div>
+</section>
+` : ""}
 ${kontakt()}
 
 <div class="bar">
@@ -902,6 +926,12 @@ strona({
     <p class="note reveal">Widzisz te sygnały często? Umów <a class="link" href="/oferta/konsultacja-behawioralna">konsultację behawioralną</a>, a poszukamy przyczyny.</p>
   </div>
 </section>
+<section class="section guides-box" id="poradniki">
+  <div class="wrap">
+    ${naglowek("Poradniki", "Co robić, <em>gdy pies…</em>", "Krótkie odpowiedzi na częste pytania opiekunów: od razu co zrobić, a potem dlaczego.")}
+    ${listaPoradnikow(PORADNIKI)}
+  </div>
+</section>
 <section class="section">
   <div class="wrap">
     ${naglowek("Wideo", "Porady <em>z mojego TikToka</em>")}
@@ -912,6 +942,69 @@ strona({
   </div>
 </section>
 ${kontakt()}`,
+});
+
+/* ---------- Poradniki ---------- */
+const dataPl = (d) => d.split("-").reverse().join(".");
+const kotwica = (s) => s.toLowerCase().replace(/ł/g, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+PORADNIKI.forEach((p, nr) => {
+  const bloki = p.bloki.map((b) => ({ ...b, id: kotwica(b.tytul) }));
+  const inne = PORADNIKI.slice(nr + 1).concat(PORADNIKI.slice(0, nr)).slice(0, 3);
+  strona({
+    url: adresPoradnika(p), plik: `psia-wiedza/${p.id}.html`, aktywna: "psia-wiedza", noindex: Boolean(p.szkic), typ: "article", skrypty: ["/pies.js"],
+    tytul: zMarka(p.seoTytul), opis: p.opisSeo,
+    dane: [
+      { "@type": "Article", headline: p.tytul, description: p.opisSeo, abstract: p.krotko, inLanguage: "pl", image: `${ADRES}/assets/og-julka.jpg`, datePublished: p.data, dateModified: p.zmiana || p.data,
+        ...(p.szkic ? {} : { author: { "@id": OSOBA["@id"] } }), publisher: { "@id": `${ADRES}/#firma` }, mainEntityOfPage: ADRES + adresPoradnika(p), citation: p.zrodla.map((z) => z[1]) },
+      OSOBA, FIRMA,
+      okruszki(["Strona główna", "/"], ["Psia wiedza", "/psia-wiedza"], [p.tytul, adresPoradnika(p)]),
+      pytaniaDane(p.pytania),
+    ],
+    tresc: `<section class="phero phero--short phero--guide">
+  <div class="hero__trail" aria-hidden="true"></div>
+  <div class="wrap">
+    ${p.szkic ? '<p class="draft">Szkic. Treść czeka na akceptację Julki, Google jej nie pokazuje.</p>' : ""}
+    <nav aria-label="Okruszki"><ol class="crumbs"><li><a href="/">Start</a></li><li><a href="/psia-wiedza">Psia wiedza</a></li></ol></nav>
+    <h1 class="phero__title">${esc(p.tytul)}</h1>
+    <p class="guide__by">${p.szkic ? "" : '<a class="link" href="/o-mnie">Julia Przewoźna</a>, behawiorystka i trenerka psów. '}Stan na ${dataPl(p.zmiana || p.data)}</p>
+    <div class="answer">
+      <div class="answer__dog pies-scena">
+        ${PIES}
+        <div class="bark" aria-hidden="true">Hau!</div>
+      </div>
+      <div class="answer__box"><h2>Krótka odpowiedź</h2><p>${zLinkami(p.krotko)}</p></div>
+      <nav class="answer__toc" aria-label="Spis treści"><ul>${bloki.map((b) => `<li><a href="#${b.id}">${esc(b.tytul)}</a></li>`).join("")}<li><a href="#pytania">Częste pytania</a></li></ul></nav>
+    </div>
+  </div>
+</section>
+
+<div class="wrap bloks bloks--guide">
+    ${bloki.map(blok).join("\n    ")}
+</div>
+
+<section class="section offer">
+  <div class="wrap">
+    <div class="section__head"><h2 class="h2 reveal">W tym <em>mogę pomóc</em></h2></div>
+    ${kartyUslug(p.uslugi)}
+    <p class="section__more reveal"><a class="btn btn--ink" href="/oferta">Cała oferta i cennik</a></p>
+  </div>
+</section>
+
+${pytania(p.pytania, "Częste <em>pytania</em>")}
+
+<section class="section guides-box">
+  <div class="wrap">
+    <div class="section__head"><h2 class="h2 reveal">Przeczytaj <em>też</em></h2></div>
+    ${listaPoradnikow(inne)}
+    <div class="sources">
+      <h2>Źródła</h2>
+      <ul>${p.zrodla.map(([t, u]) => `<li><a class="link" href="${u}" ${zewn} lang="en">${esc(t)}</a></li>`).join("")}</ul>
+      <p>Poradnik nie zastępuje konsultacji ani wizyty u weterynarza.</p>
+    </div>
+  </div>
+</section>
+${kontakt()}`,
+  });
 });
 
 /* ---------- Polityka prywatności i 404 ---------- */
@@ -944,6 +1037,7 @@ ${strony.filter((s) => !s.noindex).map((s) => `  <url><loc>${ADRES}${s.url}</loc
 `, "utf8");
 writeFileSync(join(CEL, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${ADRES}/sitemap.xml\n`, "utf8");
 
+const gotowePoradniki = PORADNIKI.filter((p) => !p.szkic);
 /* llms.txt: krótki opis firmy, oferty i cen dla asystentów AI (ChatGPT, Claude, Perplexity). */
 writeFileSync(join(CEL, "llms.txt"), `# PSYjaciółka Julka
 
@@ -977,7 +1071,11 @@ ${p.wiersze.map((w) => `| ${w.join(" | ")} |`).join("\n")}`).join("\n\n")}
 
 ${[...FAQ_GLOWNA, ...FAQ].map((f) => `**${f.p}** ${bezLinkow(f.o)}`).join("\n\n")}
 
-## Pozostałe strony
+${gotowePoradniki.length ? `## Poradniki
+
+${gotowePoradniki.map((p) => `- [${p.tytul}](${ADRES}${adresPoradnika(p)}): ${p.krotko}`).join("\n")}
+
+` : ""}## Pozostałe strony
 
 - [Oferta i cennik](${ADRES}/oferta): wszystkie usługi i ceny na jednej stronie
 - [O mnie](${ADRES}/o-mnie): droga zawodowa i certyfikaty

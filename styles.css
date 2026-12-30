@@ -812,6 +812,48 @@ html:not(.js) .leash { display: none; }
 .age__out b { font-family: var(--font-display); font-size: 1.1875rem; }
 
 /* ---------- Treść usługi ---------- */
+/* ---------- Poradniki ---------- */
+.phero--guide { padding-bottom: 24px; background: radial-gradient(52% 74% at 92% 20%, rgba(246,195,166,.55), transparent 70%); }
+.phero--guide .phero__title { max-width: 17ch; }
+.guide__by { margin: 0; font-size: .9688rem; color: var(--ink-soft); }
+.draft { display: inline-block; margin: 0 0 18px; padding: 8px 18px; border: 1.5px dashed var(--accent-deep); border-radius: 999px; font-weight: 700; color: var(--accent-deep); }
+.answer { position: relative; display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 28px clamp(28px, 5vw, 72px); align-items: start; margin-top: clamp(28px, 3.6vw, 44px); }
+.answer__box { position: relative; padding: clamp(24px, 3.2vw, 40px) clamp(22px, 3.4vw, 44px); border-radius: var(--radius); background: var(--forest); color: var(--cream); }
+.answer__box::after { content: ""; position: absolute; right: -19px; top: 44px; border: solid transparent; border-width: 0 0 22px 20px; border-left-color: var(--forest); }
+.answer__dog.pies-scena { position: absolute; z-index: 2; right: 3%; bottom: calc(100% - 8px); width: 270px; }
+.answer__dog .bark { z-index: 3; }
+.answer__toc { padding-top: 6px; border-top: 2px solid var(--forest); }
+.answer__box h2 { margin: 0 0 10px; font-family: var(--font-body); font-size: 1rem; font-weight: 750; letter-spacing: 0; color: var(--butter); }
+.answer__box p { margin: 0; font-family: var(--font-display); font-variation-settings: "SOFT" 100; font-weight: 500; font-size: clamp(1.1875rem, 1.75vw, 1.375rem); line-height: 1.5; text-wrap: pretty; }
+.answer__toc ul { list-style: none; margin: 0; padding: 0; }
+.answer__toc li + li { border-top: 1px dashed rgba(47,93,80,.3); }
+.answer__toc a { display: flex; align-items: center; min-height: 44px; font-weight: 650; color: var(--forest-deep); text-decoration: none; }
+.answer__toc a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.bloks--guide .checks { grid-template-columns: minmax(0, 1fr); }
+.bloks--guide .blok__body > p + .checks { margin-top: 18px; }
+.path + p { margin-top: 26px; }
+.checks.checks--nie svg { background: var(--peach); color: #8f381c; }
+.compare--open { margin: 0; }
+.compare--open + p { margin-top: 20px; }
+
+.guides { list-style: none; margin: 0; padding: 0; }
+.guide { position: relative; display: grid; grid-template-columns: 170px minmax(0, 1.15fr) minmax(0, 1fr); gap: 6px clamp(20px, 3vw, 44px); align-items: baseline; padding: 24px 0; border-top: 1.5px dashed rgba(47,93,80,.3); }
+.guide:last-child { border-bottom: 1.5px dashed rgba(47,93,80,.3); }
+.guide p { margin: 0; color: var(--ink-soft); }
+.guide .guide__tag { font-weight: 700; color: var(--accent-deep); }
+.guide h3 { margin: 0; font-family: var(--font-display); font-size: clamp(1.3125rem, 2vw, 1.5625rem); line-height: 1.22; letter-spacing: -.01em; }
+.guide h3 a { color: inherit; text-decoration: none; }
+.guide h3 a::after { content: ""; position: absolute; inset: 0; }
+.guide h3 a:focus-visible { outline: none; }
+.guide:has(a:focus-visible) { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+.guides-box { background: var(--cream-2); }
+.guides-box + .contact { margin-top: 0; }
+.sources { margin-top: clamp(40px, 5vw, 64px); font-size: .9688rem; color: var(--ink-soft); }
+.sources h2 { margin: 0 0 8px; font-family: var(--font-body); font-size: 1rem; font-weight: 750; letter-spacing: 0; color: var(--ink); }
+.sources ul { margin: 0 0 14px; padding-left: 1.1em; }
+.sources li { padding: 3px 0; }
+.sources p { margin: 0; }
+
 .bloks { padding-block: clamp(24px, 4vw, 48px) clamp(56px, 7vw, 96px); }
 .blok { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 18px clamp(28px, 5vw, 72px); padding: clamp(32px, 4.4vw, 52px) 0; }
 .blok + .blok { border-top: 1px solid var(--line); }
@@ -995,6 +1037,8 @@ html:not(.js) .leash { display: none; }
 
 /* ---------- Hover tylko dla myszy (na dotyku hover „przykleja się”) ---------- */
 @media (hover: hover) and (pointer: fine) {
+  .guide h3 a { transition: color 180ms ease; }
+  .guide:hover h3 a { color: var(--accent-deep); }
   .slots a:hover { background: var(--sage); border-color: var(--forest); }
   .places:has([data-m="dom"]:hover) .pin--dom, .places:has([data-m="mokotow"]:hover) .pin--mokotow, .places:has([data-m="wal"]:hover) .pin--wal { scale: 1.22; }
   .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -10px rgba(29,42,36,.55); }
@@ -1047,6 +1091,11 @@ html:not(.js) .leash { display: none; }
 }
 
 @media (max-width: 860px) {
+  .answer { grid-template-columns: minmax(0, 1fr); gap: 34px; margin-top: 90px; }
+  .answer__box::after { display: none; }
+  .answer__dog.pies-scena { width: 118px; right: 8px; bottom: calc(100% - 5px); }
+  .answer__toc { border-top-width: 0; padding-top: 0; }
+  .guide { grid-template-columns: minmax(0, 1fr); padding: 22px 0; }
   .hero, .phero { padding-top: 96px; }
   .hero { min-height: 0; padding-bottom: 60px; }
   .hero__grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
@@ -1136,6 +1185,7 @@ html:not(.js) .leash { display: none; }
   .compare table, .compare tbody, .compare tr, .compare th, .compare td { display: block; }
   .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .compare tbody tr { padding: 14px 18px; }
+  .compare--open tbody tr:first-child { border-top: 0; }
   .compare tbody th { padding: 0 0 6px; font-family: var(--font-display); font-size: 1.125rem; }
   .compare tbody td, .compare tbody tr:first-child td { padding: 4px 0; font-weight: 450; }
   .compare tbody tr:last-child > * { padding-bottom: 4px; }
