@@ -1,5 +1,6 @@
 /* Buduje całą stronę z budowa/dane.mjs.  Użycie:  node budowa/buduj.mjs  (bez żadnych zależności) */
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -27,9 +28,8 @@ const bezLinkow = (s) => s.replace(LINK, "$1");
 
 /* Polska typografia: spójniki, liczby z jednostką i myślniki nie zostają same na końcu linii. */
 const nbsp = (s) => {
-  let p;
-  do { p = s; s = s.replace(/(^|[\s\u00a0(„])([aiouwzAIOUWZ])\s+/g, "$1$2\u00a0"); } while (s !== p);
   return s
+    .replace(/(?<=^|[\s\u00a0(„])([aiouwzAIOUWZ])\s+/g, "$1\u00a0")
     .replace(/(\d)\s+(zł|tys|minut|godzin|psów|psy|spotkań|treningów|spacerów|konsultacji|miesi|tygodni|miejsc|m\b)/g, "$1\u00a0$2")
     .replace(/(\d\.)\s+(miesi)/g, "$1\u00a0$2")
     .replace(/(\d{3}) (\d{3}) (\d{3})/g, "$1\u00a0$2\u00a0$3")
@@ -220,13 +220,23 @@ const FIRMA = {
   priceRange: "90–1080 zł",
   currenciesAccepted: "PLN",
   knowsLanguage: "pl",
+  address: { "@type": "PostalAddress", addressLocality: "Warszawa", addressCountry: "PL" },
   areaServed: { "@type": "City", name: "Warszawa" },
   founder: { "@id": `${ADRES}/o-mnie#julia` },
   sameAs: [KONTAKT.instagram, KONTAKT.tiktok, KONTAKT.facebook],
 };
+/* Pełny opis firmy i certyfikatów jest na stronie głównej, /oferta i /o-mnie. Gdzie indziej wystarczy skrót z tym samym @id. */
+const skrot = (o, pola) => Object.fromEntries(["@type", "@id", "name", "url", ...pola].map((k) => [k, o[k]]));
+const FIRMA_SKROT = skrot(FIRMA, ["telephone", "image", "priceRange", "address", "areaServed", "founder"]);
+const OSOBA_SKROT = skrot(OSOBA, ["jobTitle", "image", "worksFor"]);
 const oferty = (u) => u.ceny.map((c) => ({
-  "@type": "Offer", name: c.nazwa, price: c.kwota.replace(/\D/g, ""), priceCurrency: "PLN", url: ADRES + adresUslugi(u),
+  "@type": "Offer", name: c.nazwa, ...(c.opis ? { description: c.opis } : {}), price: c.kwota.replace(/\D/g, ""), priceCurrency: "PLN", url: ADRES + adresUslugi(u),
 }));
+/* Strona główna pokazuje po jednej cenie na usługę, a /oferta wszystkie. Dane mówią dokładnie to samo co ekran. */
+const katalog = (ceny) => ({
+  "@type": "OfferCatalog", name: "Oferta i cennik",
+  itemListElement: USLUGI.map((u) => ({ "@type": "OfferCatalog", name: u.nazwa, url: ADRES + adresUslugi(u), itemListElement: ceny(u) })),
+});
 const okruszki = (...p) => ({
   "@type": "BreadcrumbList",
   itemListElement: p.map(([name, url], i) => ({ "@type": "ListItem", position: i + 1, name, item: ADRES + url })),
@@ -237,9 +247,22 @@ const pytaniaDane = (lista) => ({
 
 const zMarka = (t) => (t.length + 20 <= 62 ? `${t} | PSYjaciółka Julka` : t);
 
+/* Data zmiany strony idzie do mapy witryny i opisu artykułu. Zmienia się tylko wtedy, gdy zmieni się treść,
+   a nie przy każdym budowaniu, bo Google pomija daty, które nic nie znaczą. */
+const dzis = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Warsaw" });
+const DATY_PLIK = join(TU, "daty.json");
+const DATY = existsSync(DATY_PLIK) ? JSON.parse(readFileSync(DATY_PLIK, "utf8")) : {};
+const dataZmiany = (url, tekst) => {
+  const odcisk = createHash("sha1").update(tekst).digest("hex").slice(0, 12);
+  if (DATY[url]?.odcisk !== odcisk) DATY[url] = { odcisk, data: dzis };
+  return DATY[url].data;
+};
+
 const strony = [];
 function strona({ url, plik, tytul, opis, aktywna, tresc, dane = [], skrypty = [], klasa = "", noindex = false, preload = "", fab = true, og = "/assets/og-julka.jpg", zdjecia = [] }) {
   const kanon = ADRES + url;
+  const zmiana = dataZmiany(url, tytul + opis + tresc);
+  dane.filter((d) => d["@type"] === "Article").forEach((d) => { d.dateModified ??= zmiana; });
   const zPsem = tresc.includes('class="dog"');
   const html = `<!DOCTYPE html>
 <html lang="pl">
@@ -284,7 +307,7 @@ ${skrypty.map((s) => `<script src="${s}" defer></script>\n`).join("")}<script sr
   const cel = join(CEL, plik);
   mkdirSync(dirname(cel), { recursive: true });
   writeFileSync(cel, html, "utf8");
-  strony.push({ url, plik, noindex, tytul, opis, zdjecia });
+  strony.push({ url, plik, noindex, tytul, opis, zdjecia, zmiana });
 }
 
 /* ---------- Klocki treści ---------- */
@@ -394,9 +417,9 @@ strona({
   preload: `<link rel="preload" as="image" href="/assets/zdjecia/julka-wycieta-540.webp" imagesrcset="${WYCIETA}" imagesizes="${WYCIETA_ROZMIAR}" fetchpriority="high">`,
   zdjecia: ["julka-z-psami", "konsultacja", "szczeniak", "posluszenstwo", "spacery", "trening", "przedszkole"],
   dane: [
-    { ...FIRMA, hasOfferCatalog: { "@type": "OfferCatalog", name: "Oferta i cennik", itemListElement: USLUGI.map((u) => ({ "@type": "OfferCatalog", name: u.nazwa, url: ADRES + adresUslugi(u), itemListElement: oferty(u) })) } },
+    { ...FIRMA, hasOfferCatalog: katalog((u) => oferty(u).slice(0, 1)) },
     OSOBA,
-    { "@type": "WebSite", "@id": `${ADRES}/#strona`, url: `${ADRES}/`, name: "PSYjaciółka Julka", inLanguage: "pl", publisher: { "@id": `${ADRES}/#firma` } },
+    { "@type": "WebSite", "@id": `${ADRES}/#strona`, url: `${ADRES}/`, name: "PSYjaciółka Julka", alternateName: ["Psyjaciółka Julka", "psyjaciolkajulka.pl"], inLanguage: "pl", publisher: { "@id": `${ADRES}/#firma` } },
     pytaniaDane(FAQ_GLOWNA),
   ],
   tresc: `<section class="hero">
@@ -592,7 +615,7 @@ strona({
   tytul: zMarka("Oferta i cennik: behawiorysta i szkolenie psów"),
   opis: "Wszystkie usługi i ceny w jednym miejscu: konsultacja behawioralna 350 zł, online 200 zł, trening od 100 zł, psie przedszkole 750 zł, spacery grupowe 90 zł.",
   zdjecia: USLUGI.filter((u) => u.zdjecie.plik).map((u) => u.zdjecie.plik),
-  dane: [FIRMA, OSOBA, okruszki(["Strona główna", "/"], ["Oferta i cennik", "/oferta"]),
+  dane: [{ ...FIRMA, hasOfferCatalog: katalog(oferty) }, OSOBA, okruszki(["Strona główna", "/"], ["Oferta i cennik", "/oferta"]),
     { "@type": "ItemList", name: "Oferta i cennik", itemListElement: USLUGI.map((u, i) => ({ "@type": "ListItem", position: i + 1, name: u.nazwa, url: ADRES + adresUslugi(u) })) },
     pytaniaDane(FAQ)],
   tresc: `<section class="phero phero--offer">
@@ -676,8 +699,8 @@ for (const u of USLUGI) {
     tytul: zMarka(u.seoTytul), opis: u.opisSeo, og: `/assets/og/${u.id}.jpg`,
     zdjecia: u.zdjecie.plik ? [u.zdjecie.plik] : [],
     dane: [
-      { "@type": "Service", "@id": `${ADRES}${adresUslugi(u)}#usluga`, name: u.nazwa, alternateName: u.seoTytul, serviceType: u.rodzaj, description: u.opisSeo, url: ADRES + adresUslugi(u), provider: FIRMA, ...(u.zdjecie.plik ? { image: `${ADRES}/assets/zdjecia/${u.zdjecie.plik}-1100.webp` } : {}), ...(u.id === "konsultacja-online" ? {} : { areaServed: { "@type": "City", name: "Warszawa" } }), offers: oferty(u) },
-      OSOBA,
+      { "@type": "Service", "@id": `${ADRES}${adresUslugi(u)}#usluga`, name: u.nazwa, alternateName: u.seoTytul, serviceType: u.rodzaj, description: u.opisSeo, url: ADRES + adresUslugi(u), provider: FIRMA_SKROT, ...(u.zdjecie.plik ? { image: `${ADRES}/assets/zdjecia/${u.zdjecie.plik}-1100.webp` } : {}), areaServed: u.id === "konsultacja-online" ? { "@type": "Country", name: "Polska" } : { "@type": "City", name: "Warszawa" }, audience: { "@type": "Audience", audienceType: u.wSkrocie.find(([t]) => t === "Dla kogo")[1] }, availableChannel: { "@type": "ServiceChannel", serviceUrl: u.zapis, servicePhone: { "@type": "ContactPoint", telephone: FIRMA.telephone, contactType: "zapisy", availableLanguage: "pl" } }, offers: oferty(u) },
+      OSOBA_SKROT,
       okruszki(["Strona główna", "/"], ["Oferta i cennik", "/oferta"], [u.nazwa, adresUslugi(u)]),
       pytaniaDane(u.pytania),
     ],
@@ -795,7 +818,7 @@ strona({
       <p class="eyebrow">Julia Przewoźna</p>
       <h1 class="phero__title">Cześć, miło Cię <em>tu gościć</em>!</h1>
       <p class="lead-in">Nazywam się Julia Przewoźna. Rodzice nigdy nie zgodzili się na psa, a więc postanowiłam się zbuntować. I tak psy stały się całym moim światem :) Prywatnym i zawodowym.</p>
-      <p>Jestem behawiorystką i trenerką psów. Uwielbiam dzielić się wiedzą, doświadczeniem i edukować. Kogo? Ludzi! Nosz tak, marzyłam o pracy z psami, ale prawda jest taka, że moje zadanie to przede wszystkim praca z Wami :)</p>
+      <p>Jestem behawiorystką i trenerką psów z Warszawy. Uwielbiam dzielić się wiedzą, doświadczeniem i edukować. Kogo? Ludzi! Nosz tak, marzyłam o pracy z psami, ale prawda jest taka, że moje zadanie to przede wszystkim praca z Wami :)</p>
       <p>Od zawsze chciałam pomagać, a dziś chcę mieć swój udział w tworzeniu lepszego świata dla psów: takiego, w którym są rozumiane, ich potrzeby respektowane, a relacje z człowiekiem budowane na zaufaniu i wzajemnym szacunku.</p>
     </div>
     <figure class="photo photo--arch phero__art"${przejscie("julka")}>
@@ -863,8 +886,8 @@ const ILE_OPINII = OPINIE_PELNE.reduce((n, g) => n + g.lista.length, 0);
 strona({
   url: "/opinie", plik: "opinie.html", aktywna: "opinie",
   tytul: "Opinie o behawiorystce Julii Przewoźnej | PSYjaciółka Julka",
-  opis: `${ILE_OPINII} rekomendacji opiekunów psów z Warszawy: lęk i panika na spacerach, pierwszy szczeniak, kurs posłuszeństwa i spacery socjalizacyjne z PSYjaciółką Julką.`,
-  dane: [FIRMA, OSOBA, okruszki(["Strona główna", "/"], ["Opinie", "/opinie"])],
+  opis: `${ILE_OPINII} rekomendacji od opiekunów psów: lęk i panika na spacerach, pierwszy szczeniak, kurs posłuszeństwa i spacery socjalizacyjne z Julką w Warszawie.`,
+  dane: [FIRMA_SKROT, OSOBA_SKROT, okruszki(["Strona główna", "/"], ["Opinie", "/opinie"])],
   tresc: `<section class="phero phero--short">
   <div class="hero__trail" aria-hidden="true"></div>
   <div class="wrap">
@@ -896,7 +919,7 @@ strona({
   opis: "Po czym poznać, że pies jest zestresowany? Sześć sygnałów, które warto znać, i co wtedy zrobić. Do tego krótkie filmy z poradami behawiorystki.",
   dane: [
     { "@type": "Article", headline: "Sygnały stresu u psa: jak je rozpoznać i co zrobić", description: "Sześć sygnałów stresu u psa z wyjaśnieniem i wskazówką, jak zareagować.", inLanguage: "pl", image: `${ADRES}/assets/og-julka.jpg`, author: { "@id": OSOBA["@id"] }, publisher: { "@id": `${ADRES}/#firma` }, mainEntityOfPage: `${ADRES}/psia-wiedza` },
-    OSOBA, FIRMA, okruszki(["Strona główna", "/"], ["Psia wiedza", "/psia-wiedza"])],
+    OSOBA_SKROT, FIRMA_SKROT, okruszki(["Strona główna", "/"], ["Psia wiedza", "/psia-wiedza"])],
   tresc: `<section class="phero phero--short">
   <div class="hero__trail" aria-hidden="true"></div>
   <div class="wrap">
@@ -946,10 +969,10 @@ strona({
 });
 
 /* ---------- Mapa witryny, robots.txt, llms.txt ---------- */
-const dzis = new Date().toISOString().slice(0, 10);
+writeFileSync(DATY_PLIK, JSON.stringify(DATY, null, 1) + "\n", "utf8");
 writeFileSync(join(CEL, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${strony.filter((s) => !s.noindex).map((s) => `  <url><loc>${ADRES}${s.url}</loc><lastmod>${dzis}</lastmod>${s.zdjecia.map((z) => `<image:image><image:loc>${ADRES}/assets/zdjecia/${z}-1100.webp</image:loc></image:image>`).join("")}</url>`).join("\n")}
+${strony.filter((s) => !s.noindex).map((s) => `  <url><loc>${ADRES}${s.url}</loc><lastmod>${s.zmiana}</lastmod>${s.zdjecia.map((z) => `<image:image><image:loc>${ADRES}/assets/zdjecia/${z}-1100.webp</image:loc></image:image>`).join("")}</url>`).join("\n")}
 </urlset>
 `, "utf8");
 writeFileSync(join(CEL, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${ADRES}/sitemap.xml\n`, "utf8");
@@ -963,7 +986,7 @@ writeFileSync(join(CEL, "llms.txt"), `# PSYjaciółka Julka
 - Telefon: ${KONTAKT.telefon}
 - E-mail: ${KONTAKT.email}
 - Kwalifikacje: ${glowny.t} (${glowny.o}) Łącznie ${CERTYFIKATY.length} certyfikatów i dyplomów z lat 2023–2026, lista: ${ADRES}/o-mnie#kwalifikacje
-- Ceny aktualne na dzień ${dzis}
+- Ostatnia zmiana oferty i cen: ${strony.filter((s) => s.url.startsWith("/oferta")).map((s) => s.zmiana).sort().at(-1)}
 
 ## Oferta i cennik
 

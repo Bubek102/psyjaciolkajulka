@@ -140,6 +140,7 @@ export const USLUGI = [
       ["Co dostajesz", "analizę nagrań, zalecenia i plan dalszej pracy"],
     ],
     pytania: [
+      { p: "Ile kosztuje konsultacja online z behawiorystką?", o: "200 zł za ok. 1,5 godziny rozmowy przez Google Meet. W cenie jest wcześniejsza analiza nagrań, indywidualne zalecenia i plan dalszej pracy." },
       { p: "Czy konsultacja online z behawiorystką ma sens?", o: "Tak. Sprawdza się przy problemach behawioralnych, w codziennym wychowaniu psa i przed pojawieniem się szczeniaka w domu. Pracujemy na nagraniach, dlatego potrzebne jest zaangażowanie z Waszej strony." },
       { p: "Jakie nagrania przygotować?", o: "Konkretne sytuacje lub zachowania psa, o których chcesz porozmawiać. Do tego poproszę o dokładny opis problemu w formularzu zgłoszeniowym. Nagrania analizuję przed spotkaniem." },
       { p: "Jak dostanę link do spotkania?", o: "Wysyłam go mailem. Rozmawiamy przez Google Meet." },
@@ -178,7 +179,7 @@ export const USLUGI = [
     seoTytul: "Szkolenie szczeniaka w domu, Warszawa: kurs indywidualny",
     wSkrocie: [
       ["Dla kogo", "szczenięta, które nie skończyły 5. miesiąca życia"],
-      ["Gdzie", "w Twoim domu, na spacerach i w mieście"],
+      ["Gdzie", "Warszawa: w Twoim domu, na spacerach i w mieście"],
       ["Ile trwa", "6 indywidualnych spotkań, najlepiej raz w tygodniu"],
       ["Co dostajesz", "program dla Was, nagrania instruktażowe i kontakt telefoniczny"],
     ],
@@ -186,6 +187,7 @@ export const USLUGI = [
       { p: "Czym kurs indywidualny różni się od psiego przedszkola?", o: "Kurs indywidualny to 6 spotkań tylko dla Was: zaczynamy w Twoim domu, a program dopasowuję do Waszego tempa. [Psie przedszkole](/oferta/psie-przedszkole) to 8 spotkań w grupie do 3 psów, z nauką wśród innych szczeniąt." },
       { p: "Czy mogę zapłacić w ratach?", o: "Tak. Cały kurs kosztuje 1080 zł i możesz zapłacić w 2 ratach." },
       { p: "Czy mogę umówić tylko jedno spotkanie?", o: "Tak. Pierwsza konsultacja domowa (2 godziny) kosztuje 300 zł, a każde kolejne spotkanie (1 godzina) 180 zł. Największą wartość daje jednak regularna, zaplanowana współpraca." },
+      { p: "Gdzie odbywa się kurs dla szczeniaka?", o: "W Warszawie. Zaczynamy od dwugodzinnej konsultacji w Twoim domu, a kolejne spotkania planujemy według Waszych potrzeb: w domu, na spacerach i w mieście." },
     ],
     opisSeo: "Indywidualny kurs dla szczeniaka w Warszawie: 6 spotkań, start od dwugodzinnej konsultacji w domu, materiały i kontakt telefoniczny. 1080 zł, płatność w 2 ratach.",
     lead: "Najlepsza inwestycja w przyszłość Twojego psa: indywidualny start bez stresu.",
@@ -232,6 +234,7 @@ export const USLUGI = [
       ["Co dostajesz", "podsumowania zajęć, zadania domowe i dyplom"],
     ],
     pytania: [
+      { p: "Ile kosztuje psie przedszkole w Warszawie?", o: "U mnie cały kurs kosztuje 750 zł. To 8 spotkań w grupie do 3 psów, czyli ok. 94 zł za spotkanie. W cenie są podsumowania zajęć, zadania domowe i dyplom." },
       { p: "Kiedy startuje nowa grupa psiego przedszkola?", o: "Nowe grupy tworzę raz w miesiącu. Trwa nabór, więc wystarczy, że wypełnisz formularz zapisu." },
       { p: "Ile psów jest w grupie?", o: "Maksymalnie 3. Grupę dobieram pod wiek i temperament psów." },
       { p: "Do jakiego wieku można zapisać szczeniaka?", o: "Szczeniak w chwili zapisu nie może mieć skończonego 5. miesiąca życia. Dla starszych psów mam [posłuszeństwo podstawowe](/oferta/posluszenstwo-podstawowe)." },
@@ -272,12 +275,13 @@ export const USLUGI = [
     seoTytul: "Trenerka psów Warszawa: trening indywidualny od 100 zł",
     wSkrocie: [
       ["Dla kogo", "szczenięta, młode i dorosłe psy"],
-      ["Gdzie", "park na Mokotowie albo u Was w domu"],
+      ["Gdzie", "Warszawa: park na Mokotowie albo u Was w domu"],
       ["Ile trwa", "60 minut, pierwsze spotkanie 30 minut"],
       ["Co dostajesz", "plan dopasowany do Was i ćwiczenia do samodzielnej pracy"],
     ],
     pytania: [
       { p: "Ile kosztuje indywidualny trening psa?", o: "Spotkanie zapoznawcze (30 minut) kosztuje 100 zł, pojedynczy trening (60 minut) 180 zł, a pakiet 6 treningów 900 zł, czyli 150 zł za trening." },
+      { p: "Gdzie w Warszawie odbywają się treningi?", o: "W parku na Mokotowie, więc pies od razu ćwiczy wśród bodźców i rozproszeń. Możliwe są też treningi u Was w domu." },
       { p: "Czy dorosły pies może się jeszcze nauczyć?", o: "Tak, na naukę nigdy nie jest za późno. Zajęcia są dla szczeniąt, młodych psów i dorosłych." },
       { p: "Jak często się spotykać?", o: "Najlepiej 1–2 razy w tygodniu, bo kluczowa jest systematyczność. Po zajęciach dostajesz ćwiczenia do samodzielnej pracy." },
     ],
@@ -317,13 +321,14 @@ export const USLUGI = [
     seoTytul: "Szkolenie psów Warszawa Mokotów: kurs posłuszeństwa",
     wSkrocie: [
       ["Dla kogo", "psy od 5. miesiąca życia"],
-      ["Gdzie", "park na Mokotowie, przy złej pogodzie sala"],
+      ["Gdzie", "Warszawa: park na Mokotowie, przy złej pogodzie sala"],
       ["Ile trwa", "7 spotkań po ok. 60 minut"],
       ["Co dostajesz", "podsumowania zajęć, zadania domowe i dyplom"],
     ],
     pytania: [
+      { p: "Ile kosztuje kurs posłuszeństwa dla psa w Warszawie?", o: "U mnie cały kurs kosztuje 650 zł. To 7 spotkań po ok. 60 minut w grupie 2–4 psów, z podsumowaniami zajęć, zadaniami domowymi i dyplomem." },
       { p: "Od jakiego wieku można zacząć kurs posłuszeństwa?", o: "Od 5. miesiąca życia. Dla młodszych psów mam [psie przedszkole](/oferta/psie-przedszkole) i [kurs indywidualny dla szczeniąt](/oferta/szczeniak-na-chacie)." },
-      { p: "Co, jeśli pada?", o: "Zajęcia odbywają się głównie w terenie, w parku na Mokotowie, a przy złej pogodzie w sali." },
+      { p: "Gdzie odbywają się zajęcia i co, jeśli pada?", o: "Głównie w terenie, w parku na warszawskim Mokotowie, a przy złej pogodzie w sali. Spotkanie wprowadzające jest online." },
       { p: "Mój pies reaguje agresją na inne psy. Czy to kurs dla niego?", o: "Przy agresji lub lęku zacznij od [konsultacji behawioralnej](/oferta/konsultacja-behawioralna). Kiedy poznamy przyczynę, wspólnie wybierzemy dalszą formę pracy." },
     ],
     opisSeo: "Kurs posłuszeństwa podstawowego dla psów od 5. miesiąca, Warszawa Mokotów: 7 spotkań po 60 minut, grupa 2–4 psy, zadania domowe i dyplom. Cały kurs 650 zł.",
@@ -364,6 +369,7 @@ export const USLUGI = [
     ],
     pytania: [
       { p: "Mój pies boi się innych psów. Czy może dołączyć?", o: "Spacery są właśnie dla psów niepewnych, wycofanych lub nerwowo reagujących. Najpierw spotykamy się zapoznawczo i oceniamy, czy grupa będzie dla niego dobra. Przy silnym lęku lub agresji zacznij od [konsultacji behawioralnej](/oferta/konsultacja-behawioralna)." },
+      { p: "Gdzie i kiedy są spacery socjalizacyjne w Warszawie?", o: "W każdą niedzielę na Wale Zawadowskim, ok. 1,5 godziny. Jeden spacer kosztuje 90 zł za psa, a pakiet 4 spacerów 300 zł." },
       { p: "Czy psy biegają luzem?", o: "Psy są głównie na smyczach i nie ma przypadkowych kontaktów. Kontrolowane interakcje odbywają się w dobranych parach." },
       { p: "Dlaczego bez smaczków?", o: "Bo na spacerach skupiamy się na naturalnej psiej komunikacji. Zabierz smycz min. 5 m (bez flexi), wodę dla psa i wygodne obuwie." },
     ],
