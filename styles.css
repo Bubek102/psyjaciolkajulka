@@ -96,6 +96,7 @@
 *::before,
 *::after { box-sizing: border-box; }
 
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 button, a, [role="button"], [role="tab"], [role="radio"], label { touch-action: manipulation; }
 button, .btn, [role="tab"], [role="radio"], .chip, .sticker, .tip__tag, .card__badge, .fab, .stamp { -webkit-user-select: none; user-select: none; }
@@ -341,11 +342,18 @@ html:not(.js) .leash { display: none; }
 .hero__facts span { display: block; font-size: 0.875rem; line-height: 1.4; margin-top: 4px; color: var(--ink-soft); }
 
 /* piesek zostaje obok rozwiniętej listy i komentuje wskazaną usługę */
-.hero__art { max-width: 520px; justify-self: end; margin-top: 26px; }
+.hero__art { position: relative; width: 100%; max-width: 520px; aspect-ratio: 520 / 612; justify-self: end; margin-top: 4px; --mx: 0; --my: 0; }
+/* łuk = kadr zdjęcia, a wycięta postać leży na nim w tej samej skali i wystaje górą oraz dołem */
+.hero__photo { position: absolute; left: 2%; top: 11.4%; width: 75%; aspect-ratio: 980 / 1260; margin: 0; }
+.hero__arch { position: absolute; inset: 0; overflow: hidden; border-radius: 50% 50% 8% 8% / 38.9% 38.9% 6.2% 6.2%; background: var(--sage); box-shadow: var(--shadow-lg); }
+.hero__arch img { position: absolute; left: -3.06%; top: -2.38%; width: 106.12%; max-width: none; height: auto; transform: translate3d(calc(var(--mx) * -9px), calc(var(--my) * -6px), 0); transition: transform 500ms var(--ease-out); }
+.hero__photo::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: -5.6%; height: 7%; z-index: 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(20,32,27,.42), transparent); }
+.hero__julka { position: absolute; z-index: 1; left: 13.16%; top: -13.49%; width: 73.47%; max-width: none; height: auto; transform: translate3d(calc(var(--mx) * 7px), calc(var(--my) * 3px), 0); transition: transform 500ms var(--ease-out); }
+.hero__dog.pies-scena { position: absolute; z-index: 3; right: -5%; bottom: -1%; width: 45%; }
 @media (min-width: 861px) { .hero .hero__art { position: sticky; top: 108px; } }
-.hero__logo { position: absolute; right: -3%; top: -5%; z-index: 2; width: 33%; height: auto; border-radius: 50%; box-shadow: 0 0 0 9px var(--cream), var(--shadow-lg); transform: rotate(5deg); }
+.hero__logo { position: absolute; right: -4%; top: 3%; z-index: 2; width: 31%; height: auto; border-radius: 50%; box-shadow: 0 0 0 9px var(--cream), var(--shadow-lg); transform: rotate(5deg); }
 .hero__blob {
-  position: absolute; inset: 6% 2% 4% 6%;
+  position: absolute; inset: 24% -7% 1% 34%;
   background: var(--forest);
   border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%;
   animation: blob 14s ease-in-out infinite;
@@ -370,6 +378,11 @@ html:not(.js) .leash { display: none; }
 .sticker--a { top: 10%; left: -4%; transform: rotate(-4deg); }
 .sticker--b { bottom: 18%; right: -6%; animation-delay: -2s; }
 .sticker--c { bottom: 2%; left: 4%; animation-delay: -4s; }
+.hero .sticker { z-index: 4; }
+.hero .sticker--a { top: 17%; left: -10%; }
+.hero .sticker--b { bottom: auto; top: 44%; right: -8%; }
+.hero .sticker--c { bottom: 21%; left: -9%; }
+@keyframes fadeOnly { from { opacity: 0; } }
 @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 /* ---------- Marquee ---------- */
 .marquee {
@@ -590,7 +603,6 @@ html:not(.js) .leash { display: none; }
 .profile__actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: auto; position: relative; z-index: 1; }
 .profile__actions .btn--ink { --bg: var(--cream); --fg: var(--ink); }
 .shots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.shots li:first-child { grid-column: 1 / -1; }
 .shot { position: relative; display: block; height: 100%; min-height: 230px; overflow: hidden; border-radius: var(--radius); color: #fff; text-decoration: none; }
 .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease-out); }
 .shot::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(20,32,27,.86)); }
@@ -616,6 +628,21 @@ html:not(.js) .leash { display: none; }
 .quote--note:nth-child(4) { transform: rotate(-1.2deg); }
 .reviews__source { margin: 36px 0 0; color: rgba(251,246,238,.78); }
 .reviews__source a { color: var(--butter); font-weight: 700; }
+
+/* strona z opiniami */
+.stories { padding: clamp(40px, 6vw, 76px) 0; scroll-margin-top: 60px; }
+.stories:nth-of-type(odd) { background: var(--cream-2); }
+.stories .h2 { font-size: clamp(1.875rem, 4vw, 2.75rem); margin-bottom: 30px; }
+.stories__wall { columns: 3 300px; column-gap: 20px; }
+.story { break-inside: avoid; margin: 0 0 20px; padding: 26px 26px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+.stories__wall .story { transition-property: opacity, transform; }
+.story blockquote { margin: 0; }
+.story p { margin: 0 0 .8em; line-height: 1.6; color: var(--ink-soft); }
+.story p:first-child { font-family: var(--font-display); font-variation-settings: "SOFT" 100; font-size: 1.1875rem; line-height: 1.45; color: var(--ink); }
+.story figcaption { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-weight: 800; color: var(--forest); }
+.story figcaption svg { width: 20px; height: 20px; fill: var(--accent-bright); }
+.stories__next { margin: 14px 0 0; font-size: 1.1875rem; }
+.stories__note { margin-bottom: clamp(40px, 5vw, 64px); font-size: .9375rem; color: var(--ink-soft); }
 
 /* ---------- Podstrony: pierwszy ekran ---------- */
 .phero { padding-bottom: clamp(56px, 7vw, 96px); }
@@ -681,6 +708,50 @@ html:not(.js) .leash { display: none; }
 .service__actions a { pointer-events: auto; }
 .note { margin: 26px 0 0; color: var(--ink-soft); }
 
+/* porównanie zajęć w grupie */
+.compare { margin-top: 16px; border: 1.5px dashed rgba(47,93,80,.4); border-radius: var(--radius); }
+.compare summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px; padding: 16px 26px; cursor: pointer; list-style: none; font-family: var(--font-display); font-variation-settings: "SOFT" 100; font-weight: 600; font-size: 1.3125rem; }
+.compare summary::-webkit-details-marker { display: none; }
+.compare summary span { font-family: var(--font-body); font-size: .9688rem; font-weight: 700; color: var(--accent-deep); text-decoration: underline; text-underline-offset: .2em; }
+.compare[open] summary span { visibility: hidden; }
+.compare table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .9688rem; line-height: 1.5; }
+.compare thead td { width: 19%; }
+.compare th, .compare td { padding: 14px 26px; text-align: left; vertical-align: top; }
+.compare thead th { font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; line-height: 1.25; }
+.compare thead a { color: var(--forest-deep); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.compare tbody tr { border-top: 1px solid var(--line); }
+.compare tbody th { font-weight: 700; color: var(--forest); }
+.compare tbody tr:first-child td { font-weight: 600; }
+.compare tbody tr:last-child > * { padding-bottom: 24px; }
+
+/* mapka miejsc */
+.places { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: center; margin-top: clamp(64px, 8vw, 104px); scroll-margin-top: 96px; }
+.places .h2 { font-size: clamp(2rem, 4vw, 2.875rem); }
+.places__map p { margin: 6px 0 0; font-size: .8125rem; text-align: center; color: var(--ink-soft); }
+.mapa { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(#000 93%, transparent); mask-image: linear-gradient(#000 93%, transparent); }
+.mapa__miasto { fill: var(--paper); stroke: var(--forest); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 2 7; stroke-linecap: round; }
+.mapa__dzielnica { fill: var(--sage); opacity: .6; }
+.mapa__rzeka { fill: none; stroke: #b7d3dc; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+.mapa__nurt { fill: none; stroke: #fff; stroke-width: 1.6; stroke-dasharray: 12 16; stroke-linecap: round; opacity: .9; }
+.mapa__napis { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 20px; letter-spacing: .04em; fill: #47717f; }
+.pin circle { fill: var(--forest); stroke: var(--paper); stroke-width: 3; transition: fill 200ms ease; }
+.pin use { color: var(--cream); fill: var(--cream); }
+.pin--mokotow circle { fill: var(--forest-deep); }
+.pin--wal circle { fill: var(--accent); }
+.pin--dom circle { fill: var(--butter); }
+.pin--dom use { color: var(--ink); fill: none; }
+.pin--wal use { fill: none; }
+.pin { transition: scale 260ms var(--ease-pop); transform-box: fill-box; transform-origin: center; }
+.places__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.places__list li { display: flex; gap: 18px; padding: 14px 16px 14px 0; border-top: 1px solid var(--line); }
+.places__icon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--sage); color: var(--forest-deep); }
+[data-m="dom"] .places__icon { background: var(--butter); color: var(--ink); }
+[data-m="mokotow"] .places__icon { background: var(--forest-deep); color: var(--cream); }
+[data-m="wal"] .places__icon { background: var(--accent); color: #fff; }
+.places__list svg { width: 22px; height: 22px; }
+.places__list h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.3125rem; margin-bottom: 4px; }
+.places__list p { margin: 0; font-size: .9688rem; color: var(--ink-soft); }
+
 /* ---------- Cena i zapisy na stronie usługi ---------- */
 .booking { background: var(--forest-deep); color: var(--cream); border-radius: var(--radius-lg); margin: clamp(48px, 6vw, 80px) clamp(0px, 1.5vw, 20px) 0; padding: clamp(48px, 6vw, 84px) 0; }
 .booking .h2 em { color: var(--peach); }
@@ -714,6 +785,31 @@ html:not(.js) .leash { display: none; }
 .booking__alt { margin: 0; font-size: 0.875rem; color: var(--ink-soft); text-align: center; }
 .booking__alt a { color: var(--accent-deep); font-weight: 700; }
 .booking__cta .booking__note { margin: 20px 0 0; padding-top: 18px; border-top: 1px dashed var(--line); font-size: .9375rem; color: var(--ink-soft); }
+
+/* najbliższe wolne terminy (dane: api/terminy.mjs) */
+.slots { margin: 0 0 18px; }
+.slots p { margin: 0 0 10px; font-weight: 700; }
+.slots ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.slots a { display: grid; align-content: center; min-height: 64px; padding: 8px 10px; border: 1.5px solid var(--sage); border-radius: 16px; background: #eef4ea; text-align: center; text-decoration: none; font-size: .9375rem; line-height: 1.3; color: var(--forest-deep); transition: background-color 180ms ease, border-color 180ms ease, transform 160ms var(--ease-out); }
+.slots a:active { transform: scale(.97); }
+.slots b { display: block; font-family: var(--font-display); font-size: 1.1875rem; }
+.slots--brak { padding: 16px 18px; border-radius: 16px; background: var(--cream-2); }
+.slots--brak p { margin: 0; font-weight: 500; }
+.hero__slot { min-height: 1.6em; margin: 16px 0 0; font-size: .9688rem; line-height: 1.6; color: var(--ink-soft); }
+.hero__slot a { font-weight: 700; color: var(--forest); text-underline-offset: .2em; }
+.hero__slot::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 50%; background: #4c9a62; opacity: 0; box-shadow: 0 0 0 4px rgba(76,154,98,.2); }
+.hero__slot.is-on::before { opacity: 1; }
+.hero__slot > * { animation: fadeOnly 300ms ease both; }
+
+/* wiek szczeniaka */
+.age { margin-top: clamp(32px, 4vw, 52px); }
+.age__card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px clamp(28px, 5vw, 64px); align-items: center; padding: clamp(24px, 3.4vw, 38px) clamp(22px, 4vw, 48px); border-radius: var(--radius); background: var(--butter) url("/assets/paw-pattern.svg") right -30px center / 120px repeat-y; }
+.age__card .h3 { margin: 0 0 10px; }
+.age__card p { margin: 0; }
+.age__card label { display: block; margin-bottom: 8px; font-weight: 700; }
+.age__card input { width: 100%; max-width: 280px; min-height: 52px; padding: 8px 16px; border: 1.5px solid var(--ink); border-radius: 14px; background: var(--paper); font: inherit; font-weight: 600; color: var(--ink); accent-color: var(--accent); }
+.age__card .age__out { min-height: 3.2em; margin-top: 12px; line-height: 1.6; }
+.age__out b { font-family: var(--font-display); font-size: 1.1875rem; }
 
 /* ---------- Treść usługi ---------- */
 .bloks { padding-block: clamp(24px, 4vw, 48px) clamp(56px, 7vw, 96px); }
@@ -826,6 +922,7 @@ html:not(.js) .leash { display: none; }
 .contact__actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
 .contact__actions .btn--accent { --bg: var(--ink); --fg: var(--cream); }
 .contact__actions .btn--ghost-light { border-color: rgba(255,255,255,.7); }
+.contact__copy .link { color: #fff; }
 .socials { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .socials a {
   display: flex; align-items: center; gap: 14px; text-decoration: none;
@@ -898,6 +995,8 @@ html:not(.js) .leash { display: none; }
 
 /* ---------- Hover tylko dla myszy (na dotyku hover „przykleja się”) ---------- */
 @media (hover: hover) and (pointer: fine) {
+  .slots a:hover { background: var(--sage); border-color: var(--forest); }
+  .places:has([data-m="dom"]:hover) .pin--dom, .places:has([data-m="mokotow"]:hover) .pin--mokotow, .places:has([data-m="wal"]:hover) .pin--wal { scale: 1.22; }
   .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -10px rgba(29,42,36,.55); }
   .btn:hover:active { transform: translateY(0) scale(.97); }
   .btn--accent:hover { --bg: var(--accent-hover); }
@@ -951,7 +1050,7 @@ html:not(.js) .leash { display: none; }
   .hero, .phero { padding-top: 96px; }
   .hero { min-height: 0; padding-bottom: 60px; }
   .hero__grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .hero__art { justify-self: center; max-width: 290px; order: -1; margin-top: 4px; }
+  .hero__art { justify-self: center; max-width: 262px; order: -1; margin-top: -6px; }
   /* na mniejszych ekranach piesek nie jest zasłonięty */
   .hero .sticker { display: none; }
   .about__grid, .phero__grid, .mission__grid, .certs, .social { grid-template-columns: minmax(0, 1fr); }
@@ -974,7 +1073,8 @@ html:not(.js) .leash { display: none; }
   .faq__grid { grid-template-columns: minmax(0, 1fr); }
   .faq__grid > div:first-child { position: static; }
   .contact__card { grid-template-columns: minmax(0, 1fr); }
-  .booking__grid, .blok, .also { grid-template-columns: minmax(0, 1fr); }
+  .booking__grid, .blok, .also, .places, .age__card { grid-template-columns: minmax(0, 1fr); }
+  .places__map { max-width: 420px; margin-inline: auto; width: 100%; }
   .diploma { position: static; max-width: 380px; margin: 0 auto; }
   .fab { display: inline-flex; }
   .bar { display: flex; }
@@ -997,8 +1097,9 @@ html:not(.js) .leash { display: none; }
   .nav__burger { margin-left: auto; }
   .logo { font-size: 1.3125rem; }
   .logo__img { width: 48px; height: 48px; }
-  .hero__title { margin-bottom: 18px; }
-  .hero__lead { margin-bottom: 24px; }
+  .hero .eyebrow { margin-bottom: 12px; font-size: .75rem; letter-spacing: .06em; }
+  .hero__title { margin-bottom: 16px; }
+  .hero__lead { margin-bottom: 20px; font-size: 1.0625rem; line-height: 1.5; }
   .hero__actions .btn, .phero__actions .btn { width: 100%; }
   .hero__facts { gap: 14px; justify-content: space-between; }
   .hero__facts span { font-size: .8125rem; }
@@ -1025,6 +1126,20 @@ html:not(.js) .leash { display: none; }
   .service__text { align-self: center; }
   .service__text > p:not(.service__kind):not(.also__price) { grid-column: 1 / -1; }
   .fee--facts { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .hero__slot { font-size: .9375rem; }
+  .slots ul { grid-template-columns: minmax(0, 1fr); }
+  .slots a { grid-template-columns: 1fr auto; align-items: center; min-height: 52px; padding: 8px 18px; text-align: left; }
+  .age__card { background-image: none; }
+  .age__card input { max-width: none; }
+  /* tabela porównania staje się kartami: pytanie, a pod nim odpowiedź dla każdych zajęć */
+  .compare summary { padding: 14px 18px; font-size: 1.1875rem; }
+  .compare table, .compare tbody, .compare tr, .compare th, .compare td { display: block; }
+  .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .compare tbody tr { padding: 14px 18px; }
+  .compare tbody th { padding: 0 0 6px; font-family: var(--font-display); font-size: 1.125rem; }
+  .compare tbody td, .compare tbody tr:first-child td { padding: 4px 0; font-weight: 450; }
+  .compare tbody tr:last-child > * { padding-bottom: 4px; }
+  .compare td::before { content: attr(data-k) ": "; font-weight: 700; }
   .shot { min-height: 190px; }
   .shot span { font-size: 1.0625rem; left: 12px; right: 12px; }
   .reviews, .booking, .mission { margin-inline: 0; border-radius: 28px; }
@@ -1050,7 +1165,6 @@ html:not(.js) .leash { display: none; }
   .js .reveal { transform: none; transition: opacity 200ms ease !important; }
   .signals__panel.is-changing > *, .matcher__result.is-ready > *, .mobile-menu:not([hidden]) > * { animation: fadeOnly 200ms ease both !important; }
   .mobile-menu { transform: none !important; }
-    @keyframes fadeOnly { from { opacity: 0; } }
 }
 
 @media print {

@@ -164,6 +164,20 @@
     zone.addEventListener("pointerleave", function () { last = null; });
   });
 
+  /* ---------- Głębia zdjęcia: las i Julka przesuwają się minimalnie w przeciwne strony ---------- */
+  var depth = $("[data-glebia]");
+  if (depth && !reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+    var stage = depth.closest("section"), queued = false, mx = 0, my = 0;
+    stage.addEventListener("pointermove", function (e) {
+      var r = stage.getBoundingClientRect();
+      mx = (e.clientX - r.left) / r.width * 2 - 1; my = (e.clientY - r.top) / r.height * 2 - 1;
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; depth.style.setProperty("--mx", mx.toFixed(3)); depth.style.setProperty("--my", my.toFixed(3)); });
+    });
+    stage.addEventListener("pointerleave", function () { depth.style.setProperty("--mx", 0); depth.style.setProperty("--my", 0); });
+  }
+
   /* ---------- Sygnały stresu: zakładki ----------
      Wszystkie opisy są w HTML (widzą je wyszukiwarki i osoby bez JavaScriptu), tu dochodzi przełączanie. */
   $$("[data-signals]").forEach(function (box) {
@@ -195,6 +209,100 @@
     var fromUrl = panels.map(function (p) { return "#" + p.id; }).indexOf(location.hash);
     show(Math.max(0, fromUrl), true);
   });
+
+  /* ---------- Wolne terminy z kalendarza ----------
+     Źródło: api/terminy.mjs. Gdy nie odpowie, przyciski zostają zwykłymi linkami do Cal.com.
+     Gdy kalendarz jest pusty, przycisk zamienia się w „Zapytaj o termin”, żeby nikt nie trafił w ślepy zaułek. */
+  var booking = $$("[data-zapis]"), slotBox = $("[data-terminy]"), nearest = $("[data-najblizszy]");
+  if (window.fetch && (booking.length || nearest)) {
+    var pl = function (iso, o) { o.timeZone = "Europe/Warsaw"; return new Intl.DateTimeFormat("pl-PL", o).format(new Date(iso)); };
+    var hour = function (iso) { return pl(iso, { hour: "2-digit", minute: "2-digit" }); };
+    var slotUrl = function (base, iso) {
+      var day = iso.slice(0, 10);
+      return base + "?month=" + day.slice(0, 7) + "&date=" + day + "&slot=" + encodeURIComponent(new Date(iso).toISOString());
+    };
+    var link = function (href, text) {
+      var a = document.createElement("a");
+      a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = text || "";
+      return a;
+    };
+    var ask = function (a) {
+      var label = a.getAttribute("aria-label"), icon = $("use", a);
+      a.href = a.getAttribute("data-mail");
+      a.removeAttribute("target"); a.removeAttribute("rel");
+      if (icon) icon.setAttribute("href", "#i-mail");
+      if (label) a.setAttribute("aria-label", label.replace(/^[^:]+/, "Zapytaj o termin"));
+      a.lastChild.textContent = (icon ? " " : "") + "Zapytaj o termin";
+    };
+    fetch("/api/terminy").then(function (r) {
+      if (!r.ok || !/json/.test(r.headers.get("content-type") || "")) throw new Error("brak terminów");
+      return r.json();
+    }).then(function (free) {
+      booking.forEach(function (a) { var t = free[a.getAttribute("data-zapis")]; if (t && !t.length) ask(a); });
+      var next = nearest && free[nearest.getAttribute("data-najblizszy")];
+      if (next && next.length) {
+        nearest.append("Najbliższy termin konsultacji: ", link(slotUrl(nearest.getAttribute("data-link"), next[0]), pl(next[0], { weekday: "long", day: "numeric", month: "long" }) + ", " + hour(next[0])));
+        nearest.classList.add("is-on");
+      }
+      var mine = slotBox && free[slotBox.getAttribute("data-terminy")];
+      if (!mine) return;
+      var p = document.createElement("p");
+      if (mine.length) {
+        p.textContent = "Najbliższe wolne terminy";
+        var ul = document.createElement("ul");
+        mine.forEach(function (iso) {
+          var li = document.createElement("li"), a = link(slotUrl(slotBox.getAttribute("data-link"), iso));
+          var day = document.createElement("span"), h = document.createElement("b");
+          day.textContent = pl(iso, { weekday: "short", day: "numeric", month: "long" }); h.textContent = hour(iso);
+          a.append(day, " ", h); li.append(a); ul.append(li);
+        });
+        slotBox.append(p, ul);
+      } else {
+        p.textContent = "W kalendarzu nie ma teraz wolnych terminów. Napisz albo zadzwoń i zapytaj o najbliższy.";
+        slotBox.append(p); slotBox.classList.add("slots--brak");
+        var steps = $(".booking__steps"); if (steps) steps.hidden = true;
+        var title = $(".booking__cta h3"); if (title) title.textContent = "Zapytaj o termin";
+      }
+      slotBox.hidden = false;
+    }).catch(function () {});
+  }
+
+  /* ---------- Wiek szczeniaka: ile zostało do końca 5. miesiąca ---------- */
+  var age = $("[data-wiek]");
+  if (age) {
+    var born = $("input", age), say = $(".age__out", age);
+    var iso = function (d) { return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+    var today = function () { var d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+    var count = function (n, one, few, many) {
+      var u = n % 10, t = n % 100;
+      return n + "\u00a0" + (n === 1 ? one : u >= 2 && u <= 4 && (t < 12 || t > 14) ? few : many);
+    };
+    age.addEventListener("submit", function (e) { e.preventDefault(); });
+    born.max = iso(today());
+    born.addEventListener("input", function () {
+      say.textContent = "";
+      if (!/^20\d\d-/.test(born.value)) return;
+      var b = born.value.split("-").map(Number), now = today();
+      if (born.value > iso(now)) {
+        say.append("Szczeniak dopiero do Was przyjedzie? Przygotujemy dom razem: ", inner("/oferta/konsultacja-online", "konsultacja online"), ".");
+        return;
+      }
+      // 31. dnia miesiąca + 5 miesięcy może wypaść poza krótszym miesiącem, wtedy liczy się jego ostatni dzień
+      var end = new Date(b[0], b[1] - 1 + 5, 1);
+      end.setDate(Math.min(b[2], new Date(end.getFullYear(), end.getMonth() + 1, 0).getDate()));
+      var days = Math.round((end - now) / 864e5), strong = document.createElement("b");
+      var when = new Intl.DateTimeFormat("pl-PL", { day: "numeric", month: "long", year: "numeric" }).format(end);
+      if (days > 0) {
+        strong.textContent = "Zdążycie!";
+        say.append(strong, " Szczeniak skończy 5 miesięcy " + when + ". Czas na zapis: " + (days < 14 ? count(days, "dzień", "dni", "dni") : count(Math.floor(days / 7), "tydzień", "tygodnie", "tygodni")) + ".");
+        if (age.getAttribute("data-wiek") === "psie-przedszkole" && days < 45) say.append(" Nowa grupa rusza raz w miesiącu, więc nie zwlekaj z formularzem.");
+      } else {
+        strong.textContent = "To już starszy pies.";
+        say.append(strong, " Skończył 5 miesięcy " + when + ". Dla niego mam ", inner("/oferta/posluszenstwo-podstawowe", "posłuszeństwo podstawowe"), " i ", inner("/oferta/trening-indywidualny", "trening indywidualny"), ".");
+      }
+    });
+  }
+  function inner(href, text) { var a = document.createElement("a"); a.href = href; a.textContent = text; return a; }
 
   /* ---------- Dobór zajęć ---------- */
   var form = $("[data-matcher]"), data = $("#dobor-dane");
@@ -242,7 +350,7 @@
     });
   };
   var fab = $(".fab"), bar = $(".bar"), contact = $("#kontakt"), foot = $(".footer");
-  if (hasIO && fab) watch(fab, [$(".hero, .phero"), contact, foot].filter(Boolean), "is-hidden", true);
+  if (hasIO && fab) watch(fab, [$(".hero__actions, .phero"), contact, foot].filter(Boolean), "is-hidden", true);
   if (hasIO && bar) watch(bar, [$(".phero__actions"), $("#cena .booking__go"), contact, foot].filter(Boolean), "is-visible", false);
 
   /* ---------- Pomiar zapisów ----------

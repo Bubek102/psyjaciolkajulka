@@ -38,6 +38,41 @@ export const GRUPY = [
   { id: "nauka", nazwa: "Nauka i spacery", uslugi: ["trening-indywidualny", "posluszenstwo-podstawowe", "spacery-grupowe"] },
 ];
 
+/* Porównania pod grupami na /oferta. Kolejność kolumn = kolejność usług w „uslugi”. */
+export const POROWNANIA = {
+  zachowanie: { tytul: "W domu czy online?", uslugi: ["konsultacja-behawioralna", "konsultacja-online"], wiersze: [
+    ["Wybierz, jeśli", "mieszkacie w Warszawie lub okolicy i chcesz, żebym zobaczyła psa tam, gdzie żyje", "mieszkasz dalej albo wolisz rozmowę zdalną"],
+    ["Cena", "350 zł za pierwszą, 250 zł za kolejną, pakiet 4 za 900 zł", "200 zł"],
+    ["Czas", "ok. 2 godzin", "ok. 1,5 godziny"],
+    ["Na czym pracujemy", "wywiad i obserwacja psa w domu", "wywiad i nagrania, które przygotujesz przed spotkaniem"],
+    ["Po spotkaniu", "pisemne podsumowanie i zalecenia w ciągu 3 dni", "zalecenia i plan dalszej pracy"],
+  ] },
+  szczeniak: { tytul: "Kurs indywidualny czy przedszkole?", uslugi: ["szczeniak-na-chacie", "psie-przedszkole"], wiersze: [
+    ["Wybierz, jeśli", "chcesz programu tylko dla Was i startu we własnym domu", "zależy Ci na nauce wśród innych szczeniąt"],
+    ["Cena", "1080 zł, płatność w 2 ratach", "750 zł"],
+    ["Spotkania", "6, czyli 180 zł za spotkanie", "8, czyli ok. 94 zł za spotkanie"],
+    ["Kto uczestniczy", "tylko Wy", "do 3 psów, dobranych pod wiek i temperament"],
+    ["Gdzie", "w domu, na spacerach i w mieście", "stacjonarnie i w terenie, pierwsze spotkanie online"],
+    ["Między spotkaniami", "kontakt telefoniczny i nagrania instruktażowe", "podsumowania zajęć i zadania domowe"],
+  ] },
+  nauka: { tytul: "Trening, kurs czy spacery?", uslugi: ["trening-indywidualny", "posluszenstwo-podstawowe", "spacery-grupowe"], wiersze: [
+    ["Wybierz, jeśli", "chcesz planu ułożonego pod Was", "chcesz uczyć psa skupienia wśród innych psów", "Twój pies potrzebuje spokojnych psich znajomości"],
+    ["Cena", "100 zł na start, potem 180 zł, pakiet 6 za 900 zł", "650 zł za cały kurs", "90 zł, pakiet 4 za 300 zł"],
+    ["Dla kogo", "szczenięta, młode i dorosłe psy", "psy od 5. miesiąca życia", "psy, które wcześniej poznam na spotkaniu zapoznawczym"],
+    ["Grupa", "tylko Wy", "2–4 psy", "3–6 psów"],
+    ["Czas", "60 minut, pierwsze spotkanie 30 minut", "7 spotkań po ok. 60 minut", "ok. 1,5 godziny, w każdą niedzielę"],
+    ["Gdzie", "park na Mokotowie albo u Was w domu", "park na Mokotowie, przy złej pogodzie sala", "Wał Zawadowski"],
+  ] },
+};
+
+/* Mapka na /oferta. Punkty w układzie rysunku budowa/mapa.svg (460 × 500). */
+export const MIEJSCA = [
+  { id: "dom", ikona: "home", punkty: [[126, 226], [214, 132], [330, 214]], t: "W Waszym domu", o: "Konsultacje behawioralne i pierwsze spotkanie kursu dla szczeniaka. Pierwsza konsultacja ma w cenie dojazd na terenie Warszawy. Poza Warszawą dojazd jest dodatkowo płatny: 2 zł/km." },
+  { id: "mokotow", ikona: "paw", punkty: [[205, 306]], t: "Park na Mokotowie", o: "[Treningi indywidualne](/oferta/trening-indywidualny) i [kurs posłuszeństwa](/oferta/posluszenstwo-podstawowe), od razu wśród bodźców i rozproszeń." },
+  { id: "wal", ikona: "slonce", punkty: [[284, 337]], t: "Wał Zawadowski", o: "Niedzielne [spacery grupowe](/oferta/spacery-grupowe): spokojne tempo i duże otwarte przestrzenie." },
+  { id: "online", ikona: "video", punkty: [], t: "Online", o: "[Konsultacje przez Google Meet](/oferta/konsultacja-online), gdziekolwiek mieszkasz." },
+];
+
 export const USLUGI = [
   {
     id: "konsultacja-behawioralna",
@@ -131,6 +166,7 @@ export const USLUGI = [
   },
   {
     id: "szczeniak-na-chacie",
+    doPieciuMiesiecy: true,
     nazwa: "ALERT! Szczeniak na chacie!",
     rodzaj: "Kurs indywidualny dla szczeniąt do 5. miesiąca",
     skrot: "Sześć indywidualnych spotkań w domu i na spacerach, program tylko dla Was.",
@@ -179,6 +215,7 @@ export const USLUGI = [
   },
   {
     id: "psie-przedszkole",
+    doPieciuMiesiecy: true,
     nazwa: "Psie przedszkole",
     rodzaj: "Kurs grupowy dla szczeniąt do 5. miesiąca",
     skrot: "Osiem spotkań w grupie do 3 psów: nauka, socjalizacja i dobre psie relacje.",
@@ -368,6 +405,29 @@ export const OPINIE = {
   julia: { kto: "Julia", tekst: "Świetne zajęcia, cudowna atmosfera i ogrom wiedzy przekazanej w przystępny sposób. Widać zaangażowanie, cierpliwość i serce do pracy z psami." },
   wiktoria: { kto: "Wiktoria i Zoltan", tekst: "Spacery socjalizacyjne odbywające się co niedziele to zawsze bardzo wyczekiwany przeze mnie czas. Podczas nich bardzo odpoczywa mi głowa, a Zoltan też zawsze ma wtedy ogromną frajdę, a potem śpi godzinami." },
 };
+/* Pełne rekomendacje na /opinie, z podziałem na sprawy. Imiona bez nazwisk; „[…]” = Facebook uciął dalszy ciąg na zrzucie. */
+export const OPINIE_PELNE = [
+  { id: "zachowanie", nazwa: "Lęk, panika i trudne zachowania", usluga: "konsultacja-behawioralna", lista: [
+    { kto: "Kuba i Bonnie", tekst: ["Z całego serca polecam Julkę! Byłem u wielu behawiorystów i dopiero ona faktycznie pomogła mojemu psu Bonnie. Ogromna wiedza, empatia i zero oceniania – od razu czuć, że to osoba z powołania.", "Spacery socjalizacyjne są świetnie prowadzone, w małych grupach, Bonnie je uwielbia, a ja wynoszę z nich masę praktycznej wiedzy. Po spotkaniach czuję się dużo pewniej z psem, a to widać też po niej – nasza relacja bardzo się poprawiła.", "Do tego Julka wspiera nie tylko na spotkaniach, ale też później online. Pełen profesjonalizm i ogromne zaangażowanie. Polecam każdemu opiekunowi psa."] },
+    { kto: "Monika i Kiwi", tekst: ["Bardzo polecam konsultacje i spacery socjalizacyjne z Julką! Zgłosiłam się do niej z Kiwi chwilę po adopcji. Kiwi bardzo bała się nowego miejsca, w trakcie spacerów wpadała w panikę i próbowała uciekać.", "Podczas konsultacji Julka przekazała nam wiele cennych wskazówek i pokazała ćwiczenia, które pomogły Kiwi oswoić się z nowym miejscem. Dzięki temu Kiwi polubiła spacery, a wszystko dookoła przestało być takie straszne.", "Julka ma ogromną wiedzę, pozwoliła mi lepiej zrozumieć Kiwi i jej potrzeby. Podczas konsultacji podchodziła do nas bardzo indywidualnie i zawsze skupiała się na komforcie Kiwi. Bardzo polecam!"] },
+    { kto: "Paulina i Nika", tekst: ["Bardzo polecam Julię! Zgłosiłam się z moim lękliwym psem na konsultacje i już po pierwszej wizycie miałyśmy spory progres. Julia przekazała mi bardzo dużo praktycznych tipów, jak pracować z Niką, które wcielałam stopniowo na każdym spacerze i naprawdę widzę ogromną różnicę.", "Dodatkowo chodzimy od czasu do czasu na spacery socjalizacyjne, które też mogę polecić – małe grupki, super atmosfera, a Nika jest po nich spokojniejsza. Bardzo polecam!"] },
+    { kto: "Maja", tekst: ["Bardzo polecam Julkę! W ciągu 2,5 tygodnia zauważyliśmy znaczną poprawę zachowania psa, a co więcej, nauczyliśmy się pięknie współpracować. Piesek zrobił ogromny progres. Cieszę się, że trafiliśmy na Julkę na tak wczesnym etapie i na pewno będziemy kontynuować współpracę."] },
+    { kto: "Joanna", tekst: ["Umówiliśmy się z Julią na spacer z naszym psiakiem, aby doedukować się, jak rozumieć się z psem, który jest trochę lękliwy, bardzo energiczny, podekscytowany i ciekawski. Obawialiśmy się puszczania ze smyczy, bo gdy poczuł wolność, to niekoniecznie reagował na przywołania. Jesteśmy bardzo zadowoleni z konsultacji.", "Julia poobserwowała zachowanie pieska w trakcie spaceru, gdzie swobodnie rozmawialiśmy, pytaliśmy i super nam wszystko wytłumaczyła, na bieżąco pokazując, co konkretne zachowanie psiaka oznacza. Niektórych zachowań wcześniej nie zauważaliśmy, bo wydawały nam się niczym szczególnym, jak np. otrzepywanie.", "Julia poświęciła nam tyle czasu, ile potrzebowaliśmy, aby wszystko omówić, a nawet przećwiczyć! Wróciliśmy ze spaceru z chęcią do działania i nową wiedzą. Polecam Julkę."] },
+    { kto: "Dagmara", tekst: ["Bardzo duża pomoc ze strony Julki, widać zaangażowanie i obycie z psem, ciekawe pomysły na rozwiązywanie psich problemów, które przynoszą efekty. Polecamy spotkanie i spacer z Julką i Jackie."] },
+  ] },
+  { id: "szczeniaki", nazwa: "Szczeniaki i pierwszy pies", usluga: "szczeniak-na-chacie", lista: [
+    { kto: "Martyna i Loki", tekst: ["Z całego serca polecam Julkę jako behawiorystkę i trenerkę psów! Zgłosiliśmy się do niej, kiedy nasz Loki miał zaledwie 3 miesiące. Jako że to nasz pierwszy pies, chcieliśmy nauczyć się, jak najlepiej go wychowywać, a jednocześnie jak odpowiednio się z nim obchodzić. Już od pierwszego spotkania było widać, że Julka to osoba z ogromną wiedzą i pasją.", "Jej wskazówki okazały się nieocenione – wszystko, co nam doradziła, działa w praktyce i pozwala nam na życie z psem bez frustracji czy nieporozumień. Dzięki niej lepiej rozumiemy potrzeby Lokiego, co przełożyło się na fantastyczną relację między nami a naszym pupilem.", "Jesteśmy wdzięczni za jej zaangażowanie i cierpliwość w pracy z nami i Lokim. Każdemu, kto szuka profesjonalnego wsparcia w wychowaniu psa, z całego serca polecamy!"] },
+    { kto: "Aleksandra", tekst: ["Z całego serduszka polecam Julkę! Pracowałam z nią, odkąd tylko pojawił się u mnie mój szczeniak. Zaczęłyśmy od podstaw posłuszeństwa i komend, a jak przyszedł okres nastoletni, to przepracowywałyśmy na bieżąco problemy.", "Julka ma ogromną cierpliwość, co idealnie sprawdza się przy pracy z psami, ale i też z ludźmi. Niejednokrotnie mnie motywowała i wspierała w trudnych chwilach wychowania szczeniaka. Zawsze mogłam liczyć na jej wsparcie […]"] },
+    { kto: "Dominik B.", tekst: ["Profesjonalna behawiorystka, która pomaga mi zarówno z 3-miesięcznym szczeniakiem, jak i 10-letnim psem, i u obu widać poprawę! Istotną rzeczą, w której Pani Julia pomaga, jest nie tylko samo zachowanie psa, ale i zrozumienie jego potrzeb przez opiekuna, co pozytywnie wpływa na relacje pies–opiekun. Polecam!"] },
+  ] },
+  { id: "spacery", nazwa: "Spacery i kurs posłuszeństwa", usluga: "spacery-grupowe", lista: [
+    { kto: "Wiktoria i Zoltan", tekst: ["Zajęcia z Julką to najlepsze, co mnie spotkało pod kątem wychowania Zoltanka. Spacery socjalizacyjne odbywające się co niedzielę to zawsze bardzo wyczekiwany przeze mnie czas. Podczas nich bardzo odpoczywa mi głowa, a Zoltan też zawsze ma wtedy ogromną frajdę, a potem śpi godzinami.", "Po poznaniu Julki odkryłam, jak przyjemna może być praca z psem, a moja relacja z Zoltanem weszła na wyższy level. Rozumiem bardziej jego potrzeby […]"] },
+    { kto: "Emilia i Nala", tekst: ["Najlepsza pogromczyni Goldenów (i nie tylko). Bez Julki nie udałoby się nam osiągnąć tak wspaniałych efektów i nawiązać tak silnej i bliskiej więzi z naszym psem. Indywidualne podejście i wnikanie w głąb problemów pomaga w ich skutecznym rozwiązywaniu i eliminowaniu.", "Dla Nali ciocia Julka to najlepsza ciocia, a dla nas największe wsparcie. Spacery socjalizacyjne to najlepszy sposób na spędzanie weekendów według nas! Z całego serca polecamy!!!"] },
+    { kto: "Julia M.", tekst: ["Bardzo polecam spacer z Julią! Na początku Julia zebrała szczegółowy wywiad o problemach z moim psem, następnie poszłyśmy na długi spacer, gdzie obserwowała zachowania mojego psa oraz dała cenne rady.", "Kolejny spacer odbył się na innym terenie wraz z moim oraz jej pieskiem, który był wsparciem podczas spaceru. Do tej pory stosujemy rady, które dostaliśmy od Julii! Polecam."] },
+    { kto: "Dominik i Tokio", tekst: ["Bardzo polecam współpracę z PSYjaciółką Julką. Zarówno ja, jak i Tokio, mój prawie 2-letni Golden Retriever, mieliśmy przyjemność ukończyć kurs z posłuszeństwa i cały czas bywamy na spacerach socjalizacyjnych. OGROMNA polecajka, mocne 12/10!"] },
+    { kto: "Julia R.", tekst: ["Bardzo polecam! Świetne zajęcia, cudowna atmosfera i ogrom wiedzy przekazanej w przystępny sposób. Widać zaangażowanie, cierpliwość i serce do pracy z psami. Dziękujemy!"] },
+  ] },
+];
 export const OPINIE_GLOWNA = { duza: "kuba", male: ["monika", "maja", "martyna", "emilia"] };
 
 export const CERTYFIKATY = [

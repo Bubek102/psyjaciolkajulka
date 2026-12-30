@@ -17,10 +17,11 @@ Cena zmieniona w `dane.mjs` trafia naraz do menu „Oferta”, strony głównej,
 
 | Adres | Co zawiera |
 |---|---|
-| `/` | piesek i logo, rozwijana oferta, karty zajęć z cenami, dobór w dwóch pytaniach, o mnie, współpraca, opinie, psia wiedza, pytania, kontakt |
-| `/oferta` | wszystkie zajęcia i ceny, dobór w dwóch pytaniach, najczęstsze pytania. **Link do wysyłania klientom** |
-| `/oferta/konsultacja-behawioralna` i 6 kolejnych | opis usługi, cena, zapisy |
+| `/` | Julka z psami, piesek i logo, najbliższy wolny termin, rozwijana oferta, karty zajęć z cenami, dobór w dwóch pytaniach, o mnie, współpraca, opinie, psia wiedza, pytania, kontakt |
+| `/oferta` | wszystkie zajęcia i ceny, porównania, mapka miejsc, dobór w dwóch pytaniach, najczęstsze pytania. **Link do wysyłania klientom** |
+| `/oferta/konsultacja-behawioralna` i 6 kolejnych | opis usługi, cena, wolne terminy, zapisy; przy kursach dla szczeniąt sprawdzenie wieku |
 | `/o-mnie` | historia, kwalifikacje, certyfikaty |
+| `/opinie` | 14 pełnych rekomendacji z Facebooka (`OPINIE_PELNE` w `dane.mjs`) |
 | `/psia-wiedza` | sygnały stresu i porady z TikToka |
 | `/polityka-prywatnosci` | treść w `budowa/polityka.html` |
 
@@ -34,7 +35,10 @@ Cena zmieniona w `dane.mjs` trafia naraz do menu „Oferta”, strony głównej,
 | `budowa/buduj.mjs` | szablony stron, mapa witryny, dane dla Google i asystentów AI |
 | `styles.css`, `app.js` | wygląd i zachowanie: rozwijana oferta ze smyczą, menu, dobór zajęć, animacje |
 | `pies.css`, `pies.js`, `budowa/pies.svg` | rysunkowy pies na pierwszym ekranie i w rysunku konsultacji online; komentuje usługi wskazane na liście (pole `szczek` w `dane.mjs`) |
+| `api/terminy.mjs` | funkcja Vercela: najbliższe wolne terminy z kalendarzy Cal.com |
+| `budowa/mapa.svg` | zarys Warszawy, Mokotowa i Wisły na `/oferta` (dane OpenStreetMap, podpis pod mapką jest wymagany) |
 | `zgoda.js` | pytanie o zgodę i Google Analytics 4 (działa tylko na właściwej domenie i dopiero po zgodzie) |
+| `assets/zdjecia/julka-wycieta-*`, `las-*` | dwie warstwy pierwszego ekranu: Julka z psami i las z tego samego zdjęcia |
 | `assets/` | zdjęcia, logo, ikony, certyfikaty, fonty (Fraunces i Manrope, hostowane lokalnie) |
 | `assets/og/` | obrazki widoczne po wysłaniu linku w wiadomości, po jednym na usługę. Zawierają nazwę usługi, więc po jej zmianie trzeba je zrobić od nowa |
 | `llms.txt`, `sitemap.xml`, `robots.txt` | powstają same przy budowaniu: opis oferty dla asystentów AI, mapa witryny |
@@ -46,7 +50,7 @@ Vercel jest połączony z tym repozytorium:
 - wypchnięcie na `main` publikuje stronę na https://www.psyjaciolkajulka.pl,
 - każda inna gałąź dostaje własny adres podglądu.
 
-Podgląd na komputerze: `npx serve .`
+Podgląd na komputerze: `npx serve .` (bez wolnych terminów, bo te liczy funkcja na Vercelu)
 
 ## Zapisy
 
@@ -55,4 +59,8 @@ Podgląd na komputerze: `npx serve .`
 
 Liczby z TikToka na stronie głównej (`LICZBY` w `dane.mjs`) są wpisane ręcznie, stan na 30.12.2026.
 
-Ceny i opisy w Cal.com oraz w formularzach zmienia się osobno, tam. Strona ich nie pobiera.
+Strona co 5 minut sprawdza wolne terminy w Cal.com (`api/terminy.mjs`) i pokazuje trzy najbliższe. Gdy kalendarz jest pusty,
+przycisk „Umów” sam zmienia się w „Zapytaj o termin” i otwiera e-mail do Julki. Po otwarciu terminów w Cal.com wraca bez zmian w kodzie.
+Gdy Cal.com nie odpowiada, przyciski prowadzą do kalendarza jak zwykle.
+
+Ceny i opisy w Cal.com oraz w formularzach zmienia się osobno, tam. Strona pobiera tylko terminy, cen i opisów nie.
