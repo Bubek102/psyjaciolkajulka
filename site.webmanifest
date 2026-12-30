@@ -1,13 +1,14 @@
 {
-  "name": "PSYjaciółka Julka – trenerka i behawiorystka psów",
+  "name": "PSYjaciółka Julka: behawiorystka i trenerka psów",
   "short_name": "PSYjaciółka",
   "lang": "pl",
   "start_url": "/",
-  "display": "standalone",
-  "background_color": "#fbf6ee",
-  "theme_color": "#2f5d50",
+  "display": "browser",
+  "background_color": "#d2f6ce",
+  "theme_color": "#d2f6ce",
   "icons": [
-    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "/assets/ikona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/ikona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/ikona-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

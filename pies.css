@@ -1,0 +1,110 @@
+/* Piesek: ilustrowana maskotka (sekcja kontaktu, rysunek konsultacji online). Ruch: pies.js */
+.pies-scena, .online {
+  --ink: var(--atrament); --cream: #fff; --accent: var(--smycz); --accent-deep: #b86a10; --peach: var(--limonka);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-pop: cubic-bezier(.3, 1.5, .5, 1);
+}
+.pies-scena { position: relative; aspect-ratio: 1 / 1.02; width: 100%; max-width: 440px; }
+
+/* the dog – biszkoptowy labrador z linii użytkowej */
+.dog { --coat: #efd49c; --coat-2: #e8c886; --muzzle: #f6e5bf; --paw: #f3dfb0; --dark: #c49553; --nose: #2a201b; --eye: #2f1d12; }
+.dog { position: absolute; inset: 4% 4% 0; width: 92%; height: auto; overflow: visible; }
+.dog__shadow { fill: rgba(0,0,0,.18); }
+.dog__body, .dog__leg, .dog__skull, .dog__neck { fill: var(--coat); }
+.dog__haunch { fill: var(--coat-2); }
+.dog__leg--back { fill: var(--coat); }
+.dog__leg-gap { fill: none; stroke: #9a5f1c; stroke-width: 3.5; stroke-linecap: round; opacity: .18; }
+.dog__paw--back { fill: #ecd5a2; }
+.dog__toes { fill: none; stroke: #cfa766; stroke-width: 2.4; stroke-linecap: round; }
+.dog__muzzle { fill: url(#dog-g-muzzle); }
+.dog__ear path { fill: url(#dog-g-ear); }
+.dog__ear--back path { fill: url(#dog-g-ear-far); }
+.dog__shade { fill: url(#dog-g-shade); }
+.dog__light { fill: url(#dog-g-light); }
+.dog__light--soft { opacity: .45; }
+.dog__brows { fill: none; stroke: var(--dark); stroke-width: 4; stroke-linecap: round; opacity: .85; }
+.dog__ring { fill: none; stroke: var(--accent-deep); stroke-width: 3; }
+.dog__tail-fill { fill: var(--coat-2); }
+.dog__shine--small { opacity: .8; }
+.dog__nose { fill: var(--nose); }
+.dog__eyes circle { fill: var(--eye); }
+.dog__eyes .dog__shine { fill: #fff; }
+.dog__pupils { transform-box: view-box; will-change: transform; }
+.dog__paw { fill: var(--paw); }
+.dog__blush { fill: #f2a48c; opacity: .45; }
+.pies-scena { cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.pies-scena:active .dog { transform: scale(.98); }
+.dog { transition: transform 160ms var(--ease-out); }
+.bark {
+  position: absolute; left: 3%; top: 36%; z-index: 3;
+  background: var(--ink); color: var(--cream); font-family: var(--f-naglowek); font-style: italic; font-weight: 600;
+  font-size: 1.375rem; padding: 10px 18px; border-radius: 20px 20px 4px 20px; box-shadow: var(--shadow);
+  opacity: 0; transform: translateY(6px) scale(.92); transform-origin: bottom right; transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-pop);
+  pointer-events: none; white-space: nowrap;
+}
+.bark.is-on { opacity: 1; transform: none; }
+.bark:not(.is-on) { transition-duration: 150ms; }
+.dog__mouth { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; }
+.dog__tongue path { fill: #ef8f86; }
+.dog__tongue .dog__tongue-line { fill: none; stroke: #d9706a; stroke-width: 2; stroke-linecap: round; }
+.dog__nose-shine { fill: #fff; opacity: .35; }
+.dog__lick { fill: #ef8f86; opacity: 0; transform-box: view-box; transform-origin: 190px 211px; }
+.dog__collar { fill: none; stroke: var(--accent); stroke-width: 15; stroke-linecap: round; }
+.dog__tag { fill: var(--peach); stroke: var(--accent-deep); stroke-width: 3; }
+.dog__tail { transform-origin: 290px 336px; transform-box: view-box; animation: wag 520ms ease-in-out infinite alternate; }
+/* końcówka ogona spóźnia się o ćwierć ruchu – efekt bicza (follow-through) */
+.dog__tail-tip { transform-origin: 340px 285px; transform-box: view-box; animation: wagTip 520ms ease-in-out 120ms infinite alternate; }
+@keyframes wagTip { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
+.pies-scena.is-excited .dog__tail, .pies-scena.is-excited .dog__tail-tip,
+.pies-scena.is-petting .dog__tail, .pies-scena.is-petting .dog__tail-tip { animation-duration: 230ms; }
+.pies-scena.is-sleepy .dog__tail, .pies-scena.is-sleepy .dog__tail-tip { animation-duration: 1800ms; }
+
+/* oddech: całe ciało lekko „rośnie” od podłogi */
+.dog__jump, .dog__breathe { transform-box: view-box; transform-origin: 208px 388px; }
+.dog__breathe { animation: breathe 3600ms ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.006, 1.016); } }
+.pies-scena.is-sleepy .dog__breathe { animation-duration: 5200ms; }
+.dog__shadow { transform-box: fill-box; transform-origin: center; }
+
+.dog__ear-flop--front { transform-origin: 156px 94px; transform-box: view-box; }
+.dog__ear-flop--back { transform-origin: 224px 94px; transform-box: view-box; }
+.dog__ear--back { transform-origin: 224px 94px; transform-box: view-box; }
+
+/* sen po dłuższej bezczynności */
+.dog__lids { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; opacity: 0; transition: opacity 250ms ease; }
+.dog__pupils, .dog__tongue path { transition: opacity 250ms ease; }
+.pies-scena.is-sleepy .dog__pupils { opacity: 0; }
+.pies-scena.is-sleepy .dog__lids { opacity: 1; }
+.pies-scena.is-sleepy .dog__tongue path { opacity: 0; }
+.dog__zzz text { font-family: var(--f-naglowek); font-weight: 700; font-size: 26px; fill: var(--cream); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.dog__zzz text:nth-child(2) { font-size: 32px; }
+.dog__zzz text:nth-child(3) { font-size: 40px; }
+.pies-scena.is-sleepy .dog__zzz text { animation: zzz 3s var(--ease-out) infinite; }
+.pies-scena.is-sleepy .dog__zzz text:nth-child(2) { animation-delay: 1s; }
+.pies-scena.is-sleepy .dog__zzz text:nth-child(3) { animation-delay: 2s; }
+@keyframes zzz { 0% { opacity: 0; transform: translate(-4px, 8px) scale(.9); } 30% { opacity: .95; } 70% { opacity: .95; } 100% { opacity: 0; transform: translate(8px, -14px) scale(1.05); } }
+
+/* mimika: radość (głaskanie, „Hau!”), uwaga, serduszka */
+.dog__happy { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; opacity: 0; transition: opacity 120ms ease; }
+.pies-scena.is-happy .dog__pupils { opacity: 0; transition-duration: 120ms; }
+.pies-scena.is-happy .dog__happy { opacity: 1; }
+.dog__brows { transform-box: view-box; transition: transform 260ms var(--ease-out); }
+.pies-scena.is-attentive .dog__brows { transform: translateY(-2.5px); }
+.pies-scena.is-happy .dog__brows { transform: translateY(-4px); }
+.dog__blush { transition: opacity 250ms ease; }
+.pies-scena.is-happy .dog__blush { opacity: .95; }
+.dog__hearts path { fill: #ef8f86; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.pies-scena.is-petting .dog__hearts path { animation: heartUp 1500ms var(--ease-out) infinite; }
+.pies-scena.is-petting .dog__hearts g:nth-child(2) path { animation-delay: 450ms; }
+.pies-scena.is-petting .dog__hearts g:nth-child(3) path { animation-delay: 900ms; }
+@keyframes heartUp { 0% { opacity: 0; transform: translateY(4px) scale(.7); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-16px) scale(1.1); } }
+.pies-scena.is-petting { cursor: grab; }
+
+/* poza ekranem nic się nie rusza */
+.pies-scena.is-paused, .pies-scena.is-paused * { animation-play-state: paused !important; }
+@keyframes wag { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
+.dog__eyes { transform-origin: 190px 148px; transform-box: view-box; }
+.dog__head { transform-origin: 190px 224px; transform-box: view-box; will-change: transform; }
+.dog__ear--front { transform-origin: 156px 94px; transform-box: view-box; animation: ear 6s ease-in-out infinite; }
+@keyframes ear { 0%, 80%, 100% { transform: rotate(0); } 86% { transform: rotate(8deg); } 92% { transform: rotate(-3deg); } }
+.dog__tongue { transform-origin: 190px 214px; transform-box: view-box; animation: pant .9s ease-in-out infinite alternate; }
+@keyframes pant { from { transform: scaleY(.85); } to { transform: scaleY(1.1); } }

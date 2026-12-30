@@ -1,0 +1,334 @@
+/*
+ * JEDYNE miejsce z cenami, linkami do zapisów i treścią usług.
+ * Po każdej zmianie uruchom:  node budowa/buduj.mjs
+ * Skrypt zapisze gotowe strony HTML w głównym folderze.
+ */
+
+export const ADRES = "https://www.psyjaciolkajulka.pl";
+
+export const KONTAKT = {
+  telefon: "782 699 548",
+  telefonLink: "tel:+48782699548",
+  email: "psyjaciolkajulka@gmail.com",
+  instagram: "https://www.instagram.com/psyjaciolka.julka/",
+  tiktok: "https://www.tiktok.com/@psyjaciolka.julka",
+  facebook: "https://www.facebook.com/profile.php?id=100081899448421",
+};
+
+/* Linki do zapisów. Nowy formularz Google = podmiana jednej linijki tutaj. */
+export const ZAPISY = {
+  konsultacja: "https://cal.com/psyjaciolka-julka/konsultacja-behawioralna",
+  online: "https://cal.com/psyjaciolka-julka/konsultacjaonline",
+  trening: "https://cal.com/psyjaciolka-julka/trening-indywidualny",
+  spacery: "https://cal.com/psyjaciolka-julka/spacer-grupowy",
+  szczeniak: "https://docs.google.com/forms/d/e/1FAIpQLScZYTMJJ898D4XxgCw-jSvk1OQfciHunhLZ0lHBnnqtyKtOCg/viewform",
+  przedszkole: "https://docs.google.com/forms/d/e/1FAIpQLSfMNF97fEY9Q6xoT6ulvoE-r3HvpmV8h_aDdx2mGllqrn-SZQ/viewform",
+  posluszenstwo: "https://docs.google.com/forms/d/e/1FAIpQLSe88q-rRmdLFG54eWW-KX4tpumghizO8mYO2Q4qDklrrGEQfg/viewform",
+};
+
+export const GRUPY = [
+  { id: "zachowanie", nazwa: "Trudne zachowania", uslugi: ["konsultacja-behawioralna", "konsultacja-online"] },
+  { id: "szczeniak", nazwa: "Szczeniak do 5. miesiąca", uslugi: ["szczeniak-na-chacie", "psie-przedszkole"] },
+  { id: "nauka", nazwa: "Nauka i spacery", uslugi: ["trening-indywidualny", "posluszenstwo-podstawowe", "spacery-grupowe"] },
+];
+
+export const USLUGI = [
+  {
+    id: "konsultacja-behawioralna",
+    nazwa: "Konsultacja behawioralna",
+    rodzaj: "Spotkanie w Waszym domu, ok. 2 godzin",
+    skrot: "Spokojna rozmowa w Waszym domu, znalezienie przyczyny i konkretny plan działania.",
+    cenaMenu: "350 zł",
+    opisSeo: "Konsultacja behawioralna psa w Twoim domu w Warszawie: ok. 2 godzin, plan pracy i pisemne podsumowanie. Pierwsza wizyta 350 zł z dojazdem, pakiet 4 spotkań 900 zł.",
+    lead: "Współpracę zawsze zaczynam od konsultacji w domu, gdzie mieszka psiak.",
+    opis: [
+      "Analizuję sytuację całościowo, biorąc pod uwagę emocje psa, zdrowie, środowisko oraz relacje w domu. Konsultacja to przede wszystkim spokojna rozmowa, zrozumienie problemu i ułożenie konkretnego planu działania.",
+      "Nie warto czekać, aż trudności się utrwalą. Im wcześniej przyjrzymy się przyczynom zachowania i wprowadzimy odpowiednie wsparcie, tym większa szansa na poprawę komfortu życia zarówno psa, jak i jego opiekunów.",
+    ],
+    zdjecie: { plik: "konsultacja", alt: "Julia siedzi na trawie obok czarnego psa, oboje patrzą na park" },
+    ceny: [
+      { kwota: "350 zł", nazwa: "Pierwsza konsultacja", lista: ["dojazd do Waszego domu na terenie Warszawy", "spotkanie trwające ok. 2 godzin", "pisemne podsumowanie i zalecenia w ciągu 3 dni"] },
+      { kwota: "250 zł", nazwa: "Kolejna konsultacja, 1 godzina", opis: "Do 2 miesięcy od ostatniego spotkania. Po tym czasie cena i czas trwania są takie jak przy pierwszej konsultacji." },
+      { kwota: "900 zł", nazwa: "Pakiet 4 konsultacji", wyroznij: "Polecany", opis: "200 zł taniej, do wykorzystania przez 2 miesiące. Często zalecam kolejne spotkania w formie dopasowanej do Waszych potrzeb, dlatego przygotowałam ten pakiet." },
+    ],
+    cenaUwaga: "Poza Warszawą dojazd jest dodatkowo płatny: 2 zł/km.",
+    cta: "Umów konsultację",
+    zapis: ZAPISY.konsultacja,
+    poZapisie: "Wybierz dogodny termin. W ciągu 24 godzin dostaniesz ode mnie e-mail z potwierdzeniem i wszystkimi najważniejszymi informacjami. Sprawdź też folder ze spamem.",
+    bloki: [
+      { tytul: "Co obejmuje pierwsza konsultacja", lista: ["szczegółowy wywiad", "analizę zachowania psa", "omówienie możliwych przyczyn problemów", "indywidualne zalecenia i plan dalszej pracy", "pisemne podsumowanie po spotkaniu"] },
+      { tytul: "Najpierw przyczyna, potem zachowanie", akapity: ["Nie skupiam się wyłącznie na tym, jak „wyeliminować” dane zachowanie, ale przede wszystkim skąd ono się bierze. Dopiero zrozumienie jego przyczyny pozwala dobrać odpowiedni plan działania i skutecznie pracować z psem."] },
+      { tytul: "Co dalej?", kroki: [
+        { t: "Po około dwóch tygodniach", o: "Najczęściej rekomenduję kolejne spotkanie. Omawiamy zmiany, analizujemy postępy, odpowiadam na Wasze pytania i w razie potrzeby zmieniamy wcześniejsze założenia." },
+        { t: "W ramach pakietu", o: "Spotykamy się zazwyczaj co tydzień lub co dwa tygodnie, zależnie od potrzeb psa i tempa pracy." },
+        { t: "Kolejne etapy", o: "Kontynuujemy indywidualną pracę behawioralną albo dobieramy inną formę wsparcia: zajęcia treningowe, konsultacje spacerowe, zajęcia grupowe, spacery komunikacyjno-socjalizacyjne lub spotkania z dobranym psem 1:1." },
+      ] },
+    ],
+    opinia: "paulina",
+    zobaczTez: ["konsultacja-online", "trening-indywidualny"],
+  },
+  {
+    id: "konsultacja-online",
+    nazwa: "Konsultacja online",
+    rodzaj: "Rozmowa przez Google Meet, ok. 1,5 godziny",
+    skrot: "Pracujemy razem, gdziekolwiek mieszkasz. Rozmowa przez Google Meet i analiza nagrań.",
+    cenaMenu: "200 zł",
+    opisSeo: "Behawiorystka psów online: rozmowa przez Google Meet, ok. 1,5 godziny, analiza nagrań i plan pracy z psem. Cena 200 zł, gdziekolwiek mieszkasz.",
+    lead: "Jesteś spoza Warszawy? Pracujemy razem, gdziekolwiek mieszkasz.",
+    opis: [
+      "To forma współpracy dla osób, które nie mogą spotkać się stacjonarnie lub potrzebują wsparcia niezależnie od miejsca zamieszkania. Sprawdza się przy problemach behawioralnych, w codziennym wychowaniu psa i przy przygotowaniu na pojawienie się szczeniaka w domu.",
+      "Rozmawiamy przez Google Meet, a spotkanie trwa ok. 1,5 godziny, zależnie od problemu oraz potrzeb Waszych i psa.",
+    ],
+    zdjecie: { rysunek: "online" },
+    ceny: [{ kwota: "200 zł", nazwa: "Konsultacja online" }],
+    fakty: [{ t: "ok. 1,5 godziny", o: "zależnie od problemu i potrzeb" }, { t: "Google Meet", o: "link dostajesz mailem" }],
+    cta: "Umów konsultację online",
+    zapis: ZAPISY.online,
+    bloki: [
+      { tytul: "Przed spotkaniem", lista: ["link do spotkania wysyłam mailem", "proszę o dokładny opis problemu w formularzu zgłoszeniowym", "proszę o konkretne nagrania sytuacji lub zachowań psa, żeby lepiej je przeanalizować"] },
+      { tytul: "Dlaczego nagrania są ważne", akapity: ["W konsultacji online mocno wspieramy się nagraniami. Wymagają zaangażowania ze strony opiekunów, ale są niezbędne, by dobrze zrozumieć problem. Ja również w razie potrzeby przygotowuję dla Was nagrania dopasowane do Waszej sytuacji."] },
+      { tytul: "Jak przebiega spotkanie", akapity: ["Robię szczegółowy wywiad i analizuję zachowanie psa oraz Wasze codzienne rutyny. Patrzę całościowo: na emocje psa, środowisko, potrzeby i relację z opiekunami. Tłumaczę, skąd biorą się zachowania i jak nad nimi pracować. Dostajesz konkretne wskazówki do wdrożenia na co dzień."] },
+      { tytul: "Konsultacja obejmuje", lista: ["szczegółowy wywiad", "analizę problemowych zachowań", "omówienie możliwych przyczyn", "indywidualne zalecenia i plan dalszej pracy", "wcześniejszą analizę nagrań"] },
+    ],
+    opinia: "kuba-online",
+    zobaczTez: ["konsultacja-behawioralna", "szczeniak-na-chacie"],
+  },
+  {
+    id: "szczeniak-na-chacie",
+    nazwa: "ALERT! Szczeniak na chacie!",
+    rodzaj: "Kurs indywidualny dla szczeniąt do 5. miesiąca",
+    skrot: "Sześć indywidualnych spotkań w domu i na spacerach, program tylko dla Was.",
+    cenaMenu: "1080 zł",
+    opisSeo: "Indywidualny kurs dla szczeniaka w Warszawie: 6 spotkań, start od dwugodzinnej konsultacji w domu, materiały i kontakt telefoniczny. 1080 zł, płatność w 2 ratach.",
+    lead: "Najlepsza inwestycja w przyszłość Twojego psa: indywidualny start bez stresu.",
+    opis: [
+      "Szczeniak w domu? A razem z nim dziesiątki pytań: jak nauczyć go zostawać samemu, jak wyglądają pierwsze spacery, co robić, gdy podgryza, kradnie przedmioty albo nie potrafi się wyciszyć. To nie zwykłe przedszkole z kilkoma komendami, tylko indywidualny program dla Was!",
+      "Pierwsze tygodnie decydują o dalszym życiu psa. Pies nie rodzi się z instrukcją obsługi, a Ty nie musisz wiedzieć wszystkiego od pierwszego dnia. Od tego masz mnie!",
+    ],
+    zdjecie: { plik: "szczeniak", alt: "Szczeniak o brązowo-czarnej sierści stoi w kojcu i patrzy z zaciekawieniem" },
+    ceny: [
+      { kwota: "1080 zł", nazwa: "Cały kurs, 6 spotkań", wyroznij: "Płatność w 2 ratach" },
+      { kwota: "300 zł", nazwa: "Pojedynczo: pierwsza konsultacja domowa, 2 godziny" },
+      { kwota: "180 zł", nazwa: "Pojedynczo: każde kolejne spotkanie, 1 godzina" },
+    ],
+    cta: "Zapisz się na kurs",
+    zapis: ZAPISY.szczeniak,
+    poZapisie: "Kurs jest dla opiekunów szczeniąt, które w chwili zapisu nie skończyły 5. miesiąca życia. Największą wartość daje regularna, zaplanowana współpraca, ale możesz też skorzystać z pojedynczych spotkań.",
+    bloki: [
+      { tytul: "Czego się nauczysz", lista: ["rozumienia mowy ciała i potrzeb psa: snu, odpoczynku, zabawy", "nauki czystości i zostawania samemu", "radzenia sobie z podgryzaniem i innymi szczenięcymi zachowaniami", "socjalizacji, habituacji i pierwszych spacerów", "przywołania, luźnej smyczy, rezygnacji i oddawania skarbów", "psich sztuczek i kontroli emocji"] },
+      { tytul: "Jak wygląda współpraca", kroki: [
+        { t: "Konsultacja w Twoim domu", o: "Zaczynamy od dwugodzinnego spotkania u Was." },
+        { t: "Pięć kolejnych spotkań", o: "Planujemy je według Waszych potrzeb: w domu, na spacerach, w mieście, także w obecności dobranych psów. Czasem towarzyszy nam moja suczka Jackie." },
+        { t: "Stałe tempo", o: "Rekomenduję spotkania co najmniej raz w tygodniu." },
+      ] },
+      { tytul: "W skład kursu wchodzi", lista: ["6 indywidualnych spotkań, w tym dwugodzinna konsultacja w Twoim domu", "program dopasowany do Waszego tempa i potrzeb", "ćwiczenia i zadania do pracy w domu", "materiały, wskazówki i moje nagrania instruktażowe", "zalecenia dopasowane do postępów", "kontakt telefoniczny między spotkaniami"] },
+    ],
+    opinia: "martyna",
+    zobaczTez: ["psie-przedszkole", "konsultacja-online"],
+  },
+  {
+    id: "psie-przedszkole",
+    nazwa: "Psie przedszkole",
+    rodzaj: "Kurs grupowy dla szczeniąt do 5. miesiąca",
+    skrot: "Osiem spotkań w grupie do 3 psów: nauka, socjalizacja i dobre psie relacje.",
+    cenaMenu: "750 zł",
+    opisSeo: "Psie przedszkole w Warszawie dla szczeniąt do 5. miesiąca: 8 spotkań, grupa do 3 psów, zajęcia praktyczne i w terenie, dyplom. Cały kurs 750 zł, nowa grupa co miesiąc.",
+    lead: "Kameralna grupa do 3 psów: nauka, socjalizacja i dobre psie relacje.",
+    opis: [
+      "Pierwsze miesiące to kluczowy etap rozwoju psa. Podczas zajęć nie tylko Twój szczeniak zdobędzie nowe umiejętności, ale i Ty nauczysz się, jak go rozumieć, motywować i mądrze prowadzić.",
+      "Nie chodzi o kilkanaście komend, lecz o fundament dobrej relacji i zaufania.",
+    ],
+    zdjecie: { plik: "przedszkole", alt: "Szczeniak rasy beagle leży na trawie w zielonych szelkach" },
+    ceny: [{ kwota: "750 zł", nazwa: "Cały kurs, 8 spotkań" }],
+    fakty: [{ t: "maksymalnie 3 psy", o: "kameralna grupa" }, { t: "co miesiąc", o: "nowa grupa, trwa nabór" }],
+    cta: "Zapisz się na edycję",
+    zapis: ZAPISY.przedszkole,
+    poZapisie: "Kurs jest dla opiekunów szczeniąt, które w chwili zapisu nie skończyły 5. miesiąca życia. Nowe grupy tworzę raz w miesiącu. Zadbajmy o dobry start od pierwszych wspólnych tygodni!",
+    bloki: [
+      { tytul: "Czego się nauczymy", lista: ["skupienia na opiekunie i przywołania", "luźnej smyczy, rezygnacji i oddawania przedmiotów", "siadu, waruj, czekania i wysyłania na miejsce", "zabawy, wyciszania i targetowania", "spokojnej obecności innych psów i nowych bodźców"] },
+      { tytul: "Jak wygląda kurs", kroki: [
+        { t: "1 spotkanie online", o: "Potrzeby szczeniaka, czystość, podgryzanie, pierwsze spacery." },
+        { t: "5 spotkań praktycznych", o: "Ćwiczymy razem, stacjonarnie." },
+        { t: "2 spotkania w terenie", o: "Nauka wśród rozproszeń i kontrolowany kontakt z dobranym psem dorosłym." },
+      ] },
+      { tytul: "Dostajesz", lista: ["podsumowania zajęć i wskazówki", "ćwiczenia i zadania domowe", "dyplom ukończenia kursu", "grupę dobraną pod wiek i temperament psów"] },
+    ],
+    opinia: "julia",
+    zobaczTez: ["szczeniak-na-chacie", "posluszenstwo-podstawowe"],
+  },
+  {
+    id: "trening-indywidualny",
+    nazwa: "Trening indywidualny",
+    rodzaj: "Szkolenie z posłuszeństwa jeden na jeden",
+    skrot: "Uczysz się pracować ze swoim psem: przywołanie, skupienie, luźna smycz i sztuczki.",
+    cenaMenu: "od 100 zł",
+    opisSeo: "Trening indywidualny psa w Warszawie, w parku na Mokotowie lub u Was w domu. Spotkanie zapoznawcze 100 zł, trening 60 min 180 zł, pakiet 6 treningów 900 zł.",
+    lead: "Nauczę Cię, jak naprawdę pracować ze swoim psem.",
+    opis: [
+      "Nie chodzi o suche powtarzanie ćwiczeń, ale o dobrą komunikację między Wami. Dowiesz się, jak uczy się pies, jak wprowadzać i utrwalać zachowania oraz budować jego motywację i skupienie na Tobie. Zajęcia są dla szczeniąt, młodych psów i dorosłych. Na naukę nigdy nie jest za późno.",
+      "Plan treningowy dobieram indywidualnie do Waszych potrzeb. Skupiamy się na tym, co jest dla Was najważniejsze: czy to spokojny spacer, przywołanie, sztuczki, czy zachowania potrzebne w codziennym życiu.",
+    ],
+    zdjecie: { plik: "trening", alt: "Czekoladowy pies opiera głowę o opiekuna i patrzy prosto w obiektyw" },
+    ceny: [
+      { kwota: "100 zł", nazwa: "Spotkanie zapoznawcze, 30 minut" },
+      { kwota: "180 zł", nazwa: "Pojedynczy trening, 60 minut" },
+      { kwota: "900 zł", nazwa: "Pakiet 6 treningów", wyroznij: "150 zł za trening" },
+    ],
+    cta: "Umów trening",
+    zapis: ZAPISY.trening,
+    poZapisie: "Po wybraniu terminu w ciągu 24 godzin dostaniesz e-mail z potwierdzeniem, informacjami organizacyjnymi i pinezką miejsca. Sprawdź też spam. Pakiet kończy się egzaminem i dyplomem.",
+    bloki: [
+      { tytul: "Czego nauczysz psa", lista: ["skupienia uwagi", "pozostawania w pozycji", "przywołania", "rezygnacji", "oddawania zdobyczy", "chodzenia przy nodze", "zatrzymania w ruchu", "…i czego dusza zapragnie ;)"] },
+      { tytul: "Jak wyglądają zajęcia", akapity: ["Spotykamy się w parku na Mokotowie, więc od razu pracujecie wśród bodźców i rozproszeń. Możliwe są też treningi u Was w domu. Najlepiej spotykać się 1–2 razy w tygodniu, bo kluczowa jest systematyczność.", "Pierwsze spotkanie (30 minut) jest zapoznawcze: poznaję Was, Wasz poziom i potrzeby, tłumaczę, jak uczy się pies, i wprowadzamy pierwsze ćwiczenia."] },
+      { tytul: "Jak się przygotować", lista: ["ulubione zabawki psa", "woda dla Ciebie i psa", "karma lub smaczki, najlepiej porcja posiłku psa, którą wydasz w trakcie treningu"], po: "Po zajęciach dostajesz ćwiczenia do samodzielnej pracy." },
+      { tytul: "Trening czy konsultacja?", akapity: ["To zajęcia z nauki zachowań i współpracy, a nie z problemów behawioralnych. Przy agresji czy lęku zacznij od [konsultacji behawioralnej](/oferta/konsultacja-behawioralna)."] },
+    ],
+    opinia: "aleksandra",
+    zobaczTez: ["posluszenstwo-podstawowe", "konsultacja-behawioralna"],
+  },
+  {
+    id: "posluszenstwo-podstawowe",
+    nazwa: "Posłuszeństwo podstawowe",
+    rodzaj: "Kurs grupowy dla psów od 5. miesiąca, stopień I",
+    skrot: "Siedem spotkań w grupie 2–4 psów. Pies uczy się skupienia także wśród innych psów.",
+    cenaMenu: "650 zł",
+    opisSeo: "Kurs posłuszeństwa podstawowego dla psów od 5. miesiąca, Warszawa Mokotów: 7 spotkań po 60 minut, grupa 2–4 psy, zadania domowe i dyplom. Cały kurs 650 zł.",
+    lead: "Współpraca i wspólne działanie.",
+    opis: [
+      "Chcesz, żeby Twój pies nie tylko znał komendy, ale chciał z Tobą pracować i potrafił skupić się na Tobie także wśród innych psów? Krok po kroku zbudujemy solidne podstawy Waszej współpracy.",
+      "Nauczę Cię komunikować się z psem, budować motywację i rozwijać umiejętności, które przydadzą się na co dzień.",
+    ],
+    zdjecie: { plik: "posluszenstwo", alt: "Trzy psy stoją na trawie obok pachołka treningowego" },
+    ceny: [{ kwota: "650 zł", nazwa: "Cały kurs, 7 spotkań" }],
+    fakty: [{ t: "2–4 psy", o: "kameralna grupa" }, { t: "7 × 60 minut", o: "1 online i 6 praktycznych" }],
+    cta: "Zapisz się na kurs",
+    zapis: ZAPISY.posluszenstwo,
+    poZapisie: "Kurs jest dla psów od 5. miesiąca życia. Chcesz spokojniejszych spacerów, skuteczniejszego przywołania i treningów, które sprawiają przyjemność? Zacznijmy budować dobrą współpracę!",
+    bloki: [
+      { tytul: "Czego nauczy się pies", lista: ["skupienia na opiekunie", "siadu, waruj, stój i pozycji przy nodze", "przywołania", "zostawania i spokojnego czekania", "luźnej smyczy", "rezygnacji z bodźców", "spokojnego mijania psów i ludzi"] },
+      { tytul: "Czego nauczysz się Ty", lista: ["jak budować motywację i nagradzać", "jak prowadzić zrozumiały, atrakcyjny trening", "jak stopniować trudność ćwiczeń", "jak czytać psie sygnały", "jak przenosić zachowania do codzienności"] },
+      { tytul: "Jak wygląda kurs", akapity: ["To 7 spotkań po ok. 60 minut: 1 online (wprowadzenie) i 6 praktycznych. Zajęcia odbywają się głównie w terenie, w parku na Mokotowie, a przy złej pogodzie w sali.", "Pracujemy w grupach po 2–4 psy. Dostajesz podsumowania zajęć, zadania domowe i dyplom ukończenia kursu."] },
+    ],
+    opinia: "dominik",
+    zobaczTez: ["trening-indywidualny", "spacery-grupowe"],
+  },
+  {
+    id: "spacery-grupowe",
+    nazwa: "Spacery grupowe",
+    rodzaj: "Spacery socjalizacyjno-komunikacyjne w każdą niedzielę",
+    skrot: "Niedzielny spacer w grupie 3–6 psów. Uczymy się spokoju i czytania psich sygnałów.",
+    cenaMenu: "90 zł",
+    opisSeo: "Spacery socjalizacyjne dla psów w Warszawie, w każdą niedzielę na Wale Zawadowskim: grupa 3–6 psów, ok. 1,5 godziny. 90 zł za psa, pakiet 4 spacerów 300 zł.",
+    lead: "Bo dobre psie relacje zaczynają się od zrozumienia.",
+    opis: [
+      "Nie każdy pies musi być duszą towarzystwa, ale każdy może uczyć się spokojnego funkcjonowania wśród innych psów. Spacery są dla psów niepewnych, wycofanych lub nerwowo reagujących na inne psy, a także dla tych, którym brakuje dobrych psich znajomości.",
+      "Opiekunowie uczą się czytać psią komunikację i mądrze wspierać swojego psa.",
+    ],
+    zdjecie: { plik: "spacery", alt: "Grupa psów i opiekunów na rozległej łące podczas spaceru, na pierwszym planie czarny pies na pomarańczowej smyczy" },
+    ceny: [
+      { kwota: "90 zł", nazwa: "Jeden spacer za psa, ok. 1,5 godziny" },
+      { kwota: "300 zł", nazwa: "Pakiet 4 spacerów", opis: "Ważny 2 miesiące." },
+    ],
+    fakty: [{ t: "6 miejsc", o: "w każdą niedzielę" }],
+    cta: "Zapisz się na spacer",
+    zapis: ZAPISY.spacery,
+    poZapisie: "Po zapisie w ciągu 48 godzin dostaniesz ode mnie e-mail ze szczegółami organizacyjnymi. Do zobaczenia na spacerze!",
+    bloki: [
+      { tytul: "Jak wyglądają spacery", lista: ["grupa 3–6 psów, spokojne tempo, duże otwarte przestrzenie", "psy głównie na smyczach, bez przypadkowych kontaktów", "mijanie innych psów, obserwacja komunikacji, kontrolowane interakcje w dobranych parach", "ok. 1,5 godziny, Wał Zawadowski"] },
+      { tytul: "Jak dołączyć", akapity: ["Zapraszam wyłącznie psy, które znam. Pierwszy krok to spotkanie zapoznawcze: porozmawiamy i ocenimy, czy grupa będzie dla psa dobra. Grupy i psie interakcje dobieram świadomie.", "To nie miejsce na pracę z silną agresją czy lękiem. Wtedy serdecznie zapraszam na [konsultację behawioralną](/oferta/konsultacja-behawioralna)."] },
+      { tytul: "Co zabrać", lista: ["smycz min. 5 m (bez flexi)", "wodę dla psa", "wygodne obuwie"], po: "Zostaw w domu jedzenie i smaczki: skupiamy się na naturalnej komunikacji." },
+    ],
+    opinia: "wiktoria",
+    zobaczTez: ["trening-indywidualny", "konsultacja-behawioralna"],
+  },
+];
+
+/* Opinie z Facebooka (rekomendacje strony PSYjaciółka Julka). Fragmenty dosłowne: poprawione tylko literówki i interpunkcja, skróty oznaczone […]. */
+export const OPINIE = {
+  kuba: { kto: "Kuba i Bonnie", tekst: "Byłem u wielu behawiorystów i dopiero ona faktycznie pomogła mojemu psu Bonnie. Ogromna wiedza, empatia i zero oceniania – od razu czuć, że to osoba z powołania." },
+  "kuba-online": { kto: "Kuba i Bonnie", tekst: "Do tego Julka wspiera nie tylko na spotkaniach, ale też później online. Pełen profesjonalizm i ogromne zaangażowanie." },
+  monika: { kto: "Monika i Kiwi", tekst: "Kiwi bardzo bała się nowego miejsca, w trakcie spacerów wpadała w panikę i próbowała uciekać. […] Dzięki temu Kiwi polubiła spacery, a wszystko dookoła przestało być takie straszne." },
+  paulina: { kto: "Paulina i Nika", tekst: "Zgłosiłam się z moim lękliwym psem na konsultacje i już po pierwszej wizycie miałyśmy spory progres. Julia przekazała mi bardzo dużo praktycznych tipów jak pracować z Niką, które wcielałam stopniowo na każdym spacerze i naprawdę widzę ogromną różnicę." },
+  martyna: { kto: "Martyna i Loki", tekst: "Zgłosiliśmy się do niej, kiedy nasz Loki miał zaledwie 3 miesiące. […] Jej wskazówki okazały się nieocenione – wszystko, co nam doradziła, działa w praktyce i pozwala nam na życie z psem bez frustracji czy nieporozumień." },
+  maja: { kto: "Maja", tekst: "W ciągu 2,5 tygodnia zauważyliśmy znaczną poprawę zachowania psa, a co więcej nauczyliśmy się pięknie współpracować. Piesek zrobił ogromny progres." },
+  emilia: { kto: "Emilia i Nala", tekst: "Bez Julki nie udałoby się nam osiągnąć tak wspaniałych efektów i nawiązać tak silnej i bliskiej więzi z naszym psem." },
+  dominik: { kto: "Dominik i Tokio", tekst: "Zarówno ja jak i Tokio, mój prawie 2 letni Golden Retriever, mieliśmy przyjemność ukończyć kurs z posłuszeństwa i cały czas bywamy na spacerach socjalizacyjnych. OGROMNA polecajka, mocne 12/10!" },
+  aleksandra: { kto: "Aleksandra", tekst: "Pracowałam z nią odkąd tylko pojawił się u mnie mój szczeniak. Zaczęłyśmy od podstaw posłuszeństwa i komend a jak przyszedł okres nastoletni to przepracowywałyśmy na bieżąco problemy. Julka ma ogromną cierpliwość […]." },
+  julia: { kto: "Julia", tekst: "Świetne zajęcia, cudowna atmosfera i ogrom wiedzy przekazanej w przystępny sposób. Widać zaangażowanie, cierpliwość i serce do pracy z psami." },
+  wiktoria: { kto: "Wiktoria i Zoltan", tekst: "Spacery socjalizacyjne odbywające się co niedziele to zawsze bardzo wyczekiwany przeze mnie czas. Podczas nich bardzo odpoczywa mi głowa, a Zoltan też zawsze ma wtedy ogromną frajdę, a potem śpi godzinami." },
+};
+export const OPINIE_GLOWNA = { duza: "kuba", male: ["monika", "maja", "martyna", "emilia"] };
+
+export const CERTYFIKATY = [
+  { plik: "trenerka-szkolenia-psow", w: 971, h: 1300, t: "Trenerka szkolenia psów", o: "WOJTKÓW Szkolenia, 2025. Egzamin praktyczny z oceną doskonałą.", glowny: true },
+  { plik: "konferencja-behawioryzmu", w: 1287, h: 910, t: "Neurobehawioralne powiązania bólu, emocji i ruchu u psa", o: "Ogólnopolska Konferencja Behawioryzmu Psów, 2026" },
+  { plik: "cialo-psa", w: 1300, h: 919, t: "Ciało psa w czasie rzeczywistym. Jak czytać napięcia, emocje i reakcje", o: "Warsztat pokonferencyjny, 2026" },
+  { plik: "sound-sensitive-dogs", w: 919, h: 1300, t: "Healing Sound Sensitive Dogs", o: "WOJTKÓW, 2026" },
+  { plik: "pies-reaktywny", w: 1287, h: 910, t: "Pies reaktywny. Zrozum, rozpoznaj, działaj!", o: "Akademia Behawioryzmu, 2026" },
+  { plik: "psia-samotnosc", w: 357, h: 501, t: "Oswój psią samotność. Zaburzenia separacyjne", o: "Psynergia, 2025" },
+  { plik: "zabawa-to-podstawa", w: 1285, h: 910, t: "Zabawa to podstawa… i wszystko jasne!", o: "Paula Gumińska, 2025" },
+  { plik: "lek-separacyjny", w: 910, h: 1287, t: "Lęk separacyjny z Maleną DeMartini", o: "WOJTKÓW, 2025" },
+  { plik: "pies-wysoko-wrazliwy", w: 1287, h: 910, t: "Pies wysoko wrażliwy na bodźce", o: "Strefa Psiego Fitnessu, 2024" },
+  { plik: "pewnosc-siebie", w: 1300, h: 919, t: "Budowanie pewności siebie u psa", o: "Akademia Behawioryzmu, 2024" },
+  { plik: "agresja-u-psow", w: 919, h: 1300, t: "Agresja u psów. Zrozum emocje, zmień reakcje", o: "WOJTKÓW Szkolenia, 2023" },
+  { plik: "pies-lekliwy", w: 919, h: 1300, t: "Pies lękliwy i nieśmiały", o: "WOJTKÓW Szkolenia, 2023" },
+  { plik: "wychowanie-psa", w: 910, h: 1287, t: "Wychowanie psa", o: "Kurs z Michałem Dąbrowskim, 2023" },
+];
+
+export const FAQ = [
+  { p: "Dlaczego pierwsza konsultacja odbywa się w domu psa?", o: "Bo tam najlepiej widać, jak pies naprawdę funkcjonuje na co dzień: układ przestrzeni, rutynę, relacje z domownikami i sytuacje, w których pojawia się napięcie. W gabinecie wielu z tych rzeczy po prostu nie zobaczę." },
+  { p: "Ile kosztuje pierwsza konsultacja razem z dojazdem?", o: "Pierwsza konsultacja kosztuje 350 zł i ma w cenie dojazd na terenie Warszawy. Poza Warszawą dojazd jest dodatkowo płatny: 2 zł za kilometr. Kolejna konsultacja to 250 zł za godzinę, a pakiet 4 konsultacji 900 zł." },
+  { p: "Jak przygotować się do konsultacji?", o: "Zanotuj, kiedy pojawia się trudne zachowanie i jak często. Jeśli możesz, nagraj problematyczne sytuacje telefonem. To bardzo pomaga, szczególnie przy konsultacji online. Przyda się też informacja o zdrowiu psa i ostatnich wizytach u weterynarza." },
+  { p: "Mój pies reaguje agresją albo lękiem. Od czego zacząć?", o: "Od konsultacji behawioralnej. Trening, kursy i spacery grupowe służą nauce współpracy i nie są miejscem na pracę z silną agresją czy lękiem. Kiedy poznamy przyczynę, wspólnie wybierzemy dalszą formę pracy." },
+  { p: "Mój szczeniak skończył już 5 miesięcy. Co wybrać?", o: "Kursy dla szczeniąt są dla psów, które w chwili zapisu nie skończyły 5. miesiąca życia. Ze starszym psem zapraszam na posłuszeństwo podstawowe albo trening indywidualny." },
+  { p: "Mieszkam daleko od Warszawy. Czy mogę skorzystać z pomocy?", o: "Tak. Konsultacja online przez Google Meet trwa ok. 1,5 godziny i kosztuje 200 zł. Możemy pracować razem, gdziekolwiek mieszkasz." },
+  { p: "Jakimi metodami pracujesz?", o: "Stawiam na edukację i pozytywną interakcję. Nie używam siły ani straszenia. Pracuję przyczynowo, biorąc pod uwagę emocje psa, jego potrzeby, otoczenie i relacje w domu." },
+  { p: "Kiedy dostanę potwierdzenie terminu?", o: "Po wybraniu terminu konsultacji lub treningu odpisuję w ciągu 24 godzin, a po zapisie na spacer grupowy w ciągu 48 godzin. Sprawdź też folder ze spamem." },
+];
+
+export const SYGNALY = [
+  { t: "Otrzepywanie się", w: "Pies otrzepuje się jak po kąpieli, choć jest zupełnie suchy. W ten sposób rozładowuje napięcie, często tuż po trudnej sytuacji, np. po spotkaniu z innym psem.", d: "Daj mu chwilę przerwy i trochę przestrzeni. To dobry moment, żeby zakończyć interakcję albo odejść kawałek dalej." },
+  { t: "Oblizywanie pyska", w: "Szybkie oblizanie nosa lub warg, choć w pobliżu nie ma jedzenia. To sygnał lekkiego dyskomfortu i niepewności.", d: "Zmniejsz presję: nie pochylaj się nad psem, odsuń się o krok, mów spokojniej i wolniej." },
+  { t: "Spięte ciało", w: "Sztywne mięśnie, zamknięty pysk, zastygnięcie w bezruchu. Pies intensywnie analizuje sytuację, a to może poprzedzać reakcję obronną.", d: "Zwiększ dystans od tego, co go niepokoi. Nie popędzaj psa i nie zmuszaj go do kontaktu." },
+  { t: "Niska postawa", w: "Obniżony tułów, ogon nisko lub pod brzuchem, położone uszy. Pies czuje się niepewnie i próbuje „zrobić się mniejszy”.", d: "Pozwól mu się wycofać w bezpieczne miejsce. Nigdy nie wyciągaj psa na siłę z kryjówki." },
+  { t: "Odwracanie pyska i wzroku", w: "Pies odwraca głowę albo unika kontaktu wzrokowego. To uprzejmy komunikat: „nie szukam konfliktu, zwolnij”.", d: "Uszanuj ten sygnał i odpowiedz tym samym: odwróć wzrok, stań bokiem, daj psu czas." },
+  { t: "Wysokie pobudzenie", w: "Nadmiar emocji: skakanie, szarpanie, brak reakcji na opiekuna. Zwłaszcza w małych przestrzeniach psy nie potrafią dać tym emocjom ujścia.", d: "Przenieś spotkanie na otwartą, neutralną przestrzeń i obniż tempo. Tam psy mogą regulować emocje i poznać się na niskim pobudzeniu." },
+];
+
+export const PORADY = [
+  { id: "7532877178879364374", t: "Jak prawidłowo zapoznać psy i wprowadzić drugiego psa do domu?", o: "Neutralna, otwarta przestrzeń pozwala psom regulować emocje i spotkać się na niskim pobudzeniu." },
+  { id: "7464602452554255638", t: "Elementy zabawy u psów, które każdy opiekun powinien znać", o: "Przerwy w zabawie, zamiana ról, rozluźnione ciało i delikatne chwyty. Po tym poznasz dobrą zabawę." },
+  { id: "7457121850028526870", t: "Jak rozdzielić walczące psy?", o: "Szybka reakcja i odpowiednia technika są kluczowe. Nie używaj siły i nie wkładaj rąk między psy." },
+  { id: "7498066044951530774", t: "Atak padaczki u psa: co zrobić krok po kroku?", o: "Pojawia się nagle i bez ostrzeżenia. Twoje szybkie, spokojne działanie może uratować życie czworonoga." },
+  { id: "7473922114844724502", t: "Dlaczego pies tarza się w padlinie i odchodach?", o: "Maskowanie zapachu i inne powody zachowania, które opiekunów doprowadza do rozpaczy." },
+  { id: "7467235728456420610", t: "Naucz psa sztuczki „AKUKU!”", o: "Krótki trening, dużo frajdy i budowanie relacji. Sztuczki to świetna praca umysłowa dla psa." },
+];
+
+/* Dobór usługi: pies → potrzeba → rekomendacja. Pierwszy id to główna propozycja, drugi to alternatywa. */
+export const DOBOR = {
+  potrzeby: [
+    { id: "problem", t: "Martwi mnie zachowanie psa (lęk, agresja, niszczenie, szczekanie)" },
+    { id: "szczeniak", t: "Mam szczeniaka, który nie skończył 5 miesięcy" },
+    { id: "nauka", t: "Chcę nauczyć psa współpracy i przywołania" },
+    { id: "towarzystwo", t: "Szukam spokojnego towarzystwa innych psów" },
+  ],
+  miejsca: [
+    { id: "sam", t: "Tylko ja i mój pies" },
+    { id: "grupa", t: "W małej grupie" },
+    { id: "online", t: "Zdalnie, mieszkam daleko" },
+  ],
+  wynik: {
+    "problem-sam": ["konsultacja-behawioralna", "Trudne zachowania najlepiej zrozumieć tam, gdzie się pojawiają. Przyjadę do Was i zobaczę rutynę, przestrzeń i relacje w domu."],
+    "problem-grupa": ["konsultacja-behawioralna", "Zanim pies trafi do grupy, poznajmy przyczynę. Zaczynamy od spotkania w domu, a potem wspólnie zdecydujemy, czy grupa będzie dla niego dobra."],
+    "problem-online": ["konsultacja-online", "Przygotuj nagrania sytuacji, w których pojawia się problem. Razem przeanalizujemy je na wideorozmowie."],
+    "szczeniak-sam": ["szczeniak-na-chacie", "Sześć spotkań tylko dla Was: w domu, na spacerach i w mieście, w Waszym tempie."],
+    "szczeniak-grupa": ["psie-przedszkole", "Grupa do 3 szczeniąt, w której maluch uczy się skupienia i spokojnej obecności innych psów."],
+    "szczeniak-online": ["konsultacja-online", "Omówimy pierwsze tygodnie malucha albo przygotowanie domu, zanim się pojawi."],
+    "nauka-sam": ["trening-indywidualny", "Zacznij od 30-minutowego spotkania zapoznawczego. Plan dobieram do Waszych potrzeb."],
+    "nauka-grupa": ["posluszenstwo-podstawowe", "Siedem spotkań w grupie 2–4 psów, dla psów od 5. miesiąca życia."],
+    "nauka-online": ["konsultacja-online", "Ustalimy cele i sposób pracy, który wdrożysz u siebie na co dzień."],
+    "towarzystwo-sam": ["trening-indywidualny", "Najpierw popracujemy we dwoje nad skupieniem wśród rozproszeń. To dobre przygotowanie do spacerów grupowych."],
+    "towarzystwo-grupa": ["spacery-grupowe", "Niedzielny spacer w grupie 3–6 psów. Pierwszy krok to spotkanie zapoznawcze."],
+    "towarzystwo-online": ["konsultacja-online", "Porozmawiamy o tym, jak bezpiecznie organizować psie znajomości w Twojej okolicy."],
+  },
+};

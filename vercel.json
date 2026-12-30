@@ -1,12 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/cennik", "destination": "/oferta", "permanent": false },
+    { "source": "/uslugi", "destination": "/oferta", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/assets/fonts/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "source": "/assets/(.*)\\.(png|jpg|svg)",
+      "source": "/assets/(.*)\\.(png|jpg|svg|webp)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
     },
     {

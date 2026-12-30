@@ -1,52 +1,54 @@
 # psyjaciolkajulka.pl
 
-Strona PSYjaciółki Julki (Julia Przewoźna, trenerka i behawiorystka psów). To statyczna strona bez kroku budowania: HTML, CSS i JS.
+Strona PSYjaciółki Julki (Julia Przewoźna, behawiorystka i trenerka psów, Warszawa i online).
+Statyczne HTML, CSS i JavaScript, bez frameworka. Vercel niczego nie buduje: publikuje pliki z repozytorium.
 
-## Uruchomienie lokalne
+## Jak zmienić cenę, opis albo link do zapisów
 
-```bash
-npx serve .          # albo: python3 -m http.server
-```
+1. Otwórz `budowa/dane.mjs`. To jedyne miejsce z cenami, opisami usług, linkami do zapisów, opiniami, certyfikatami i pytaniami.
+2. Uruchom `node budowa/buduj.mjs` (wystarczy Node 18 lub nowszy, bez instalowania czegokolwiek).
+3. Zapisz w gicie `dane.mjs` razem z wygenerowanymi plikami HTML i wypchnij.
 
-## Publikacja na Vercel (zalecane)
+Cena zmieniona w `dane.mjs` trafia naraz do menu „Oferta”, strony głównej, cennika, podstrony usługi, paska na telefonie i danych dla Google.
 
-1. Wejdź na vercel.com → **Add New… → Project** → zaimportuj repozytorium `Bubek102/psyjaciolkajulka`.
-2. **Framework Preset:** `Other`. Pola Build Command i Output Directory zostaw puste.
-3. Kliknij **Deploy**. Vercel nada adres w stylu `*.vercel.app`.
-4. Domena: **Settings → Domains** → dodaj `psyjaciolkajulka.pl` (i `www.psyjaciolkajulka.pl`). Potem ustaw u rejestratora domeny rekordy DNS, które pokaże Vercel.
+**Nie poprawiaj ręcznie plików `*.html`** (poza `budowa/polityka.html`): następne zbudowanie je nadpisze.
 
-Od tej chwili każdy push do repozytorium automatycznie aktualizuje stronę. Gałęzie inne niż produkcyjna dostają własny adres podglądu. Plik `vercel.json` ustawia cache dla fontów i obrazków oraz podstawowe nagłówki bezpieczeństwa.
+## Strony
 
-Stronę można też wrzucić na inny hosting statyczny, np. Netlify, Cloudflare Pages, GitHub Pages albo zwykły FTP.
-
-## Co warto uzupełnić
-
-| Co | Gdzie |
+| Adres | Co zawiera |
 |---|---|
-| Zdjęcie Julki (pionowe, ok. 720×900) | `assets/img/julka.jpg` |
-| 6 zdjęć z Instagrama (kwadratowe) | `assets/instagram/1.jpg` … `6.jpg` |
-| Linki do konkretnych typów spotkań w Cal.com | `config.js` → `services[].calLink` |
+| `/` | logo, hasło, rozwijana oferta, trzy ścieżki wyboru, opinie, kontakt |
+| `/oferta` | wszystkie zajęcia i ceny, dobór w dwóch pytaniach, najczęstsze pytania. **Link do wysyłania klientom** |
+| `/oferta/konsultacja-behawioralna` i 6 kolejnych | opis usługi, cena, zapisy |
+| `/o-mnie` | historia, kwalifikacje, certyfikaty |
+| `/psia-wiedza` | sygnały stresu i porady z TikToka |
+| `/polityka-prywatnosci` | treść w `budowa/polityka.html` |
 
-Po wrzuceniu zdjęć włącz je w `config.js` (`photos: { julka: true, instagram: true }`). Do tego czasu strona nie pobiera tych plików: w „O mnie” jest ilustrowana zaślepka, a siatka z Instagrama jest ukryta.
+`/cennik` i `/uslugi` przekierowują na `/oferta`.
 
-## Przed publikacją
+## Pliki
 
-- **Polityka prywatności** (`polityka-prywatnosci.html`) to wzór. Uzupełnij dane działalności (adres, ewentualnie NIP) i sprawdź treść z księgową albo prawnikiem.
-- **Strona 404** (`404.html`) działa automatycznie na Netlify, Vercel, Cloudflare Pages i GitHub Pages.
+| Plik | Rola |
+|---|---|
+| `budowa/dane.mjs` | treści i ceny |
+| `budowa/buduj.mjs` | szablony stron, mapa witryny, dane dla Google |
+| `styles.css`, `app.js` | wygląd i zachowanie: rozwijana oferta, menu, dobór zajęć |
+| `pies.css`, `pies.js`, `budowa/pies.svg` | rysunkowy pies w sekcji kontaktu |
+| `zgoda.js` | pytanie o zgodę i Google Analytics 4 (działa tylko na właściwej domenie i dopiero po zgodzie) |
+| `assets/` | zdjęcia, logo, ikony, certyfikaty, fonty (Gabarito i DM Sans, hostowane lokalnie) |
 
-## Jakość
+## Publikacja
 
-- Fonty (Fraunces, Manrope) są hostowane lokalnie w `assets/fonts/`, więc strona nie łączy się z Google Fonts. To szybciej i bezpieczniej pod kątem RODO.
-- Kolory spełniają wymagania kontrastu WCAG AA. Audyt axe-core nie zgłasza żadnych błędów.
-- Zastosowana jest polska typografia: jednoliterowe spójniki i myślniki nie zostają na końcu linii, a kwoty nie rozdzielają się od „zł”. Przy dopisywaniu tekstu wstawiaj `&nbsp;` po „w”, „i”, „z”, „o”, „a”, „u”.
-- Strona ma dane strukturalne dla Google (usługa z cennikiem i FAQ), Open Graph, manifest oraz ikony dla telefonów.
+Vercel jest połączony z tym repozytorium:
 
-## Rezerwacje
+- wypchnięcie na `main` publikuje stronę na https://www.psyjaciolkajulka.pl,
+- każda inna gałąź dostaje własny adres podglądu.
 
-Wszystkie przyciski „Umów” prowadzą bezpośrednio do kalendarza Julki w Cal.com (`cal.com/psyjaciolka-julka`). Tam klient wybiera termin i potwierdza rezerwację. Linki działają także bez JavaScriptu.
+Podgląd na komputerze: `npx serve .`
 
-Żeby przycisk przy danej usłudze otwierał od razu kalendarz tej usługi, uzupełnij `calLink` w `config.js` (np. `psyjaciolka-julka/konsultacja-online`). Integracja kalendarza bezpośrednio na stronie jest planowana na później.
+## Zapisy
 
-## Źródła treści
+- Cal.com (`cal.com/psyjaciolka-julka`): konsultacje, trening indywidualny, spacery grupowe.
+- Formularze Google: kursy (szczeniak na chacie, psie przedszkole, posłuszeństwo podstawowe).
 
-Treści pochodzą z publicznych profili Julki: TikTok @psyjaciolka.julka, Facebook, profil Cal.com. Wykorzystane są opis działalności, cennik, tematy porad i dane kontaktowe.
+Ceny i opisy w Cal.com oraz w formularzach zmienia się osobno, tam. Strona ich nie pobiera.
