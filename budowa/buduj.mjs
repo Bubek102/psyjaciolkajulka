@@ -33,7 +33,8 @@ const nbsp = (s) => {
     .replace(/(\d)\s+(zł|tys|minut|godzin|psów|psy|spotkań|treningów|spacerów|konsultacji|miesi|tygodni|miejsc|m\b)/g, "$1\u00a0$2")
     .replace(/(\d\.)\s+(miesi)/g, "$1\u00a0$2")
     .replace(/(\d{3}) (\d{3}) (\d{3})/g, "$1\u00a0$2\u00a0$3")
-    .replace(/(\d)–(\d)/g, "$1\u2060–\u2060$2")
+    .replace(/(\d)-(?=\p{L})/gu, "$1-\u2060")
+    .replace(/([\d\p{L}])–(?=[\d\p{L}])/gu, "$1\u2060–\u2060")
     .replace(/\b(ok|min|np)\.\s+/g, "$1.\u00a0")
     .replace(/(\S)\s+([–×])\s/g, "$1\u00a0$2 ");
 };
@@ -689,6 +690,18 @@ const wiek = (u) => `<section class="age">
 `;
 
 const zKalendarzem = (u) => new URL(u.zapis).hostname === "cal.com";
+/* Małe karty usług: „Zobacz też” na podstronach i zakończenie „O mnie”. */
+const polecane = (ids) => `<div class="also">
+      ${ids.map(usluga).map((v) => `<article class="service reveal">
+        <div class="service__photo"${przejscie(v.id)}>${zdjecieUslugi(v, { sizes: "120px" })}</div>
+        <div class="service__text">
+          <h3 class="service__title"><a href="${adresUslugi(v)}">${esc(v.nazwa)}</a></h3>
+          <p>${esc(v.skrot)}</p>
+          <p class="also__price">${esc(v.cenaMenu)}</p>
+        </div>
+      </article>`).join("\n      ")}
+    </div>`;
+
 const krokiZapisu = (u) => (zKalendarzem(u)
   ? ["Klikasz przycisk poniżej i widzisz wolne terminy w moim kalendarzu.", "Wybierasz termin i podajesz imię oraz e-mail.", u.krok3]
   : ["Klikasz przycisk poniżej i otwiera się formularz zapisu.", "Wpisujesz informacje o sobie i swoim psie.", "Odzywam się do Ciebie i ustalamy szczegóły."]);
@@ -777,16 +790,7 @@ ${pytania(u.pytania)}
 <section class="section offer">
   <div class="wrap">
     <div class="section__head"><h2 class="h2 reveal">Zobacz <em>też</em></h2></div>
-    <div class="also">
-      ${u.zobaczTez.map(usluga).map((v) => `<article class="service reveal">
-        <div class="service__photo"${przejscie(v.id)}>${zdjecieUslugi(v, { sizes: "120px" })}</div>
-        <div class="service__text">
-          <h3 class="service__title"><a href="${adresUslugi(v)}">${esc(v.nazwa)}</a></h3>
-          <p>${esc(v.skrot)}</p>
-          <p class="also__price">${esc(v.cenaMenu)}</p>
-        </div>
-      </article>`).join("\n      ")}
-    </div>
+    ${polecane(u.zobaczTez)}
     <p class="section__more reveal"><a class="btn btn--ink" href="/oferta">Cała oferta i cennik</a></p>
   </div>
 </section>
@@ -802,6 +806,8 @@ ${kontakt(u)}
 
 /* ---------- O mnie ---------- */
 const glowny = CERTYFIKATY.find((c) => c.glowny);
+/* Na telefonie długie listy i opinie są zwinięte. Na większym ekranie i bez JavaScriptu widać wszystko. */
+const rozwin = (id, wiecej, mniej, opis = "") => `<button type="button" class="more" aria-expanded="false" aria-controls="${id}" data-mniej="${mniej}"><span>${wiecej}</span>${opis ? `<span class="sr">: ${esc(opis)}</span>` : ""}${ik("dol")}</button>`;
 const cert = (c) => `<li><a href="/assets/certyfikaty/${c.plik}.webp" data-zoom data-w="${c.w}" data-h="${c.h}">
             <img src="/assets/certyfikaty/${c.plik}-m.webp" width="${Math.round((c.w * 300) / c.h)}" height="300" alt="Certyfikat: ${esc(c.t)}" loading="lazy" decoding="async">
             <span><b>${esc(c.t)}</b>${esc(c.o)}</span></a></li>`;
@@ -811,7 +817,7 @@ strona({
   opis: "Julia Przewoźna, behawiorystka i trenerka psów z Warszawy. Moja droga od wolontariatu w schroniskach do PSYjaciółki, moja misja i 13 certyfikatów.",
   zdjecia: ["julka-z-psami"],
   dane: [{ "@type": "ProfilePage", "@id": `${ADRES}/o-mnie`, url: `${ADRES}/o-mnie`, mainEntity: { "@id": OSOBA["@id"] } }, OSOBA, FIRMA, okruszki(["Strona główna", "/"], ["O mnie", "/o-mnie"])],
-  tresc: `<section class="phero">
+  tresc: `<section class="phero phero--ja">
   <div class="hero__trail" aria-hidden="true"></div>
   <div class="wrap phero__grid">
     <div class="phero__copy">
@@ -820,6 +826,10 @@ strona({
       <p class="lead-in">Nazywam się Julia Przewoźna. Rodzice nigdy nie zgodzili się na psa, a więc postanowiłam się zbuntować. I tak psy stały się całym moim światem :) Prywatnym i zawodowym.</p>
       <p>Jestem behawiorystką i trenerką psów z Warszawy. Uwielbiam dzielić się wiedzą, doświadczeniem i edukować. Kogo? Ludzi! Nosz tak, marzyłam o pracy z psami, ale prawda jest taka, że moje zadanie to przede wszystkim praca z Wami :)</p>
       <p>Od zawsze chciałam pomagać, a dziś chcę mieć swój udział w tworzeniu lepszego świata dla psów: takiego, w którym są rozumiane, ich potrzeby respektowane, a relacje z człowiekiem budowane na zaufaniu i wzajemnym szacunku.</p>
+      <div class="phero__actions">
+        <a class="btn btn--accent btn--big" ${zapis(usluga("konsultacja-behawioralna"))}>${ik("cal")} Umów konsultację</a>
+        <a class="btn btn--ghost btn--big" href="/oferta">Oferta i cennik</a>
+      </div>
     </div>
     <figure class="photo photo--arch phero__art"${przejscie("julka")}>
       ${obraz("julka-z-psami", JULKA, { sizes: "(max-width: 860px) 300px, 390px", eager: true, w: 800, h: 1067 })}
@@ -862,9 +872,12 @@ strona({
         <img src="/assets/certyfikaty/${glowny.plik}.webp" width="${glowny.w}" height="${glowny.h}" alt="Dyplom: ${esc(glowny.t)}" loading="lazy" decoding="async">
         <span><b>${esc(glowny.t)}</b>${esc(glowny.o)}</span>
       </a>
-      <ul class="cert-list">
+      <div>
+        <ul class="cert-list" id="certyfikaty">
           ${CERTYFIKATY.filter((c) => !c.glowny).map(cert).join("\n          ")}
-      </ul>
+        </ul>
+        ${rozwin("certyfikaty", "Pokaż wszystkie certyfikaty", "Zwiń listę certyfikatów")}
+      </div>
     </div>
   </div>
   <dialog class="zoom" aria-label="Powiększony certyfikat"><button type="button" class="zoom__close">Zamknij</button><img alt=""></dialog>
@@ -873,8 +886,9 @@ strona({
 <section class="section after-certs">
   <div class="wrap">
     <h2 class="h2 reveal">Rozejrzyj się po mojej ofercie i zobacz, co możemy <em>zrobić razem</em></h2>
-    <p class="section__lead reveal">Do zobaczenia!</p>
-    <p class="reveal"><a class="btn btn--accent btn--big" href="/oferta">Oferta i cennik</a></p>
+    <p class="section__lead reveal">Możemy zacząć od konsultacji u Was w domu albo online. Do zobaczenia!</p>
+    ${polecane(["konsultacja-behawioralna", "konsultacja-online"])}
+    <p class="section__more reveal"><a class="btn btn--ink" href="/oferta">Cała oferta i cennik</a></p>
   </div>
 </section>
 
@@ -903,9 +917,12 @@ ${OPINIE_PELNE.map((g) => { const u = usluga(g.usluga); return `<section class="
   <div class="wrap">
     <h2 class="h2 reveal">${esc(g.nazwa)}</h2>
     <div class="stories__wall">
-      ${g.lista.map((o) => `<figure class="story reveal"><blockquote>${o.tekst.map((t) => `<p>${esc(t)}</p>`).join("")}</blockquote><figcaption>${ik("paw")}${esc(o.kto)}</figcaption></figure>`).join("\n      ")}
+      ${g.lista.map((o, i) => `<figure class="story reveal"><blockquote><p class="story__lead">${esc(o.tekst[0])}</p>${o.tekst.length > 1 ? `<div class="story__rest" id="${g.id}-${i + 1}">${o.tekst.slice(1).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}</blockquote>${o.tekst.length > 1 ? rozwin(`${g.id}-${i + 1}`, "Czytaj całą opinię", "Zwiń opinię", o.kto) : ""}<figcaption>${ik("paw")}${esc(o.kto)}</figcaption></figure>`).join("\n      ")}
     </div>
-    <p class="stories__next reveal">Macie podobną sytuację? <a class="link" href="${adresUslugi(u)}">${esc(u.nazwa)} (${esc(u.cenaMenu)})</a></p>
+    <div class="stories__next reveal">
+      <p><b>Macie podobną sytuację?</b> <a class="link" href="${adresUslugi(u)}">${esc(u.nazwa)}</a>, ${esc(u.cenaMenu)}</p>
+      <a class="btn btn--accent" ${zapis(u)}>${ik("cal")} ${esc(u.cta)}</a>
+    </div>
   </div>
 </section>`; }).join("\n")}
 <p class="wrap stories__note">W opiniach poprawione są tylko literówki i interpunkcja.</p>

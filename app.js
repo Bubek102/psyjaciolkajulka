@@ -325,6 +325,17 @@
     });
   }
 
+  /* ---------- Telefon: zwinięte listy i opinie ---------- */
+  $$(".more").forEach(function (b) {
+    var box = document.getElementById(b.getAttribute("aria-controls")), label = $("span", b), more = label.textContent;
+    b.addEventListener("click", function () {
+      var open = box.classList.toggle("is-open");
+      b.setAttribute("aria-expanded", open);
+      label.textContent = open ? b.getAttribute("data-mniej") : more;
+      if (!open) b.scrollIntoView({ block: "nearest" });
+    });
+  });
+
   /* ---------- Certyfikaty: powiększenie ---------- */
   var zoom = $(".zoom");
   if (zoom && zoom.showModal) {

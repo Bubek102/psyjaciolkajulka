@@ -641,10 +641,16 @@ html:not(.js) .leash { display: none; }
 .stories__wall .story { transition-property: opacity, transform; }
 .story blockquote { margin: 0; }
 .story p { margin: 0 0 .8em; line-height: 1.6; color: var(--ink-soft); }
-.story p:first-child { font-family: var(--font-display); font-variation-settings: "SOFT" 100; font-size: 1.1875rem; line-height: 1.45; color: var(--ink); }
+.story .story__lead { font-family: var(--font-display); font-variation-settings: "SOFT" 100; font-size: 1.1875rem; line-height: 1.45; color: var(--ink); }
 .story figcaption { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-weight: 800; color: var(--forest); }
 .story figcaption svg { width: 20px; height: 20px; fill: var(--accent-bright); }
-.stories__next { margin: 14px 0 0; font-size: 1.1875rem; }
+.stories__next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; margin: 14px 0 0; padding: 20px 26px; border-radius: var(--radius); background: #dcead6; }
+.stories__next p { margin: 0; font-size: 1.125rem; }
+.stories__next b { font-family: var(--font-display); font-size: 1.375rem; margin-right: 6px; }
+.more { display: none; align-items: center; gap: 8px; min-height: 48px; padding: 8px 0; border: 0; background: none; color: var(--accent-deep); font: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.more .ik { width: 18px; height: 18px; transition: transform 200ms var(--ease-out); }
+.more[aria-expanded="true"] .ik { transform: rotate(180deg); }
+.after-certs .also { margin-top: 32px; }
 .stories__note { margin-bottom: clamp(40px, 5vw, 64px); font-size: .9375rem; color: var(--ink-soft); }
 
 /* ---------- Podstrony: pierwszy ekran ---------- */
@@ -1061,6 +1067,12 @@ html:not(.js) .leash { display: none; }
   .photo--arch::before { right: -4%; }
   .phero__art { justify-self: center; max-width: 300px; margin: 12px 0 14px; }
   .phero--offer .phero__grid { grid-template-columns: minmax(0, 1fr); }
+  /* „O mnie”: zdjęcie Julki zaraz pod powitaniem, a nie pod całym tekstem */
+  .phero--ja .phero__grid { gap: 0; }
+  .phero--ja .phero__copy { display: contents; }
+  .phero--ja .phero__copy > * { order: 2; }
+  .phero--ja .phero__copy > .eyebrow, .phero--ja .phero__title { order: 0; }
+  .phero--ja .phero__art { order: 1; margin: 6px 0 34px; }
   .phero__logo { display: none; }
   .phero__art .sticker--a { left: -6%; }
   .phero__art .sticker--b { right: -8%; }
@@ -1128,6 +1140,9 @@ html:not(.js) .leash { display: none; }
   .service__text { align-self: center; }
   .service__text > p:not(.service__kind):not(.also__price) { grid-column: 1 / -1; }
   .fee--facts { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .js .more { display: inline-flex; }
+  .js .cert-list:not(.is-open) li:nth-child(n+5), .js .story__rest:not(.is-open) { display: none; }
+  .stories__next .btn { width: 100%; }
   .hero__slot { font-size: .9375rem; }
   .slots ul { grid-template-columns: minmax(0, 1fr); }
   .slots a { grid-template-columns: 1fr auto; align-items: center; min-height: 52px; padding: 8px 18px; text-align: left; }
