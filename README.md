@@ -51,6 +51,8 @@ Vercel jest połączony z tym repozytorium:
 - wypchnięcie na `main` publikuje stronę na https://www.psyjaciolkajulka.pl,
 - każda inna gałąź dostaje własny adres podglądu.
 
+Po każdej publikacji: `node budowa/sprawdz-na-zywo.mjs`. Sprawdza na żywo wszystkie strony, zdjęcia, przekierowania, adresy dla Google i kalendarze Cal.com. Na końcu ma być „błędów 0”.
+
 Podgląd na komputerze: `npx serve .` (bez wolnych terminów, bo te liczy funkcja na Vercelu)
 
 ## Zapisy
