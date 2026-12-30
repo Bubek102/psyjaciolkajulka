@@ -1156,6 +1156,11 @@ html:not(.js) .leash { display: none; }
   .card { grid-template-columns: 230px minmax(0, 1fr); column-gap: 20px; padding: 16px; }
   .card__photo { grid-row: 1 / span 3; aspect-ratio: auto; height: 100%; min-height: 230px; }
   .card h3 { margin-top: 10px; }
+  .socials { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 700px) and (max-width: 860px) {
+  .hero__grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 24px; align-items: start; }
+  .hero__art { order: 0; max-width: none; justify-self: end; margin-top: clamp(96px, 16vw, 132px); }
 }
 
 @media (max-width: 600px) {
