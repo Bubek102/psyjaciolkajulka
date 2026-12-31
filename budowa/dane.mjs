@@ -404,6 +404,7 @@ export const OPINIE = {
   "kuba-online": { kto: "Kuba i Bonnie", tekst: "Do tego Julka wspiera nie tylko na spotkaniach, ale też później online. Pełen profesjonalizm i ogromne zaangażowanie." },
   monika: { kto: "Monika i Kiwi", tekst: "Kiwi bardzo bała się nowego miejsca, w trakcie spacerów wpadała w panikę i próbowała uciekać. […] Dzięki temu Kiwi polubiła spacery, a wszystko dookoła przestało być takie straszne." },
   paulina: { kto: "Paulina i Nika", tekst: "Zgłosiłam się z moim lękliwym psem na konsultacje i już po pierwszej wizycie miałyśmy spory progres. Julia przekazała mi bardzo dużo praktycznych tipów jak pracować z Niką, które wcielałam stopniowo na każdym spacerze i naprawdę widzę ogromną różnicę." },
+  "paulina-krotko": { kto: "Paulina i Nika", tekst: "Zgłosiłam się z moim lękliwym psem na konsultacje i już po pierwszej wizycie miałyśmy spory progres." },
   martyna: { kto: "Martyna i Loki", tekst: "Zgłosiliśmy się do niej, kiedy nasz Loki miał zaledwie 3 miesiące. […] Jej wskazówki okazały się nieocenione – wszystko, co nam doradziła, działa w praktyce i pozwala nam na życie z psem bez frustracji czy nieporozumień." },
   maja: { kto: "Maja", tekst: "W ciągu 2,5 tygodnia zauważyliśmy znaczną poprawę zachowania psa, a co więcej nauczyliśmy się pięknie współpracować. Piesek zrobił ogromny progres." },
   emilia: { kto: "Emilia i Nala", tekst: "Bez Julki nie udałoby się nam osiągnąć tak wspaniałych efektów i nawiązać tak silnej i bliskiej więzi z naszym psem." },
@@ -435,7 +436,7 @@ export const OPINIE_PELNE = [
     { kto: "Julia R.", tekst: ["Bardzo polecam! Świetne zajęcia, cudowna atmosfera i ogrom wiedzy przekazanej w przystępny sposób. Widać zaangażowanie, cierpliwość i serce do pracy z psami. Dziękujemy!"] },
   ] },
 ];
-export const OPINIE_GLOWNA = { duza: "kuba", male: ["monika", "maja", "martyna", "emilia"] };
+export const OPINIE_GLOWNA = { przyCenach: "paulina-krotko", duza: "kuba", male: ["monika", "maja", "martyna", "emilia"] };
 
 export const CERTYFIKATY = [
   { plik: "trenerka-szkolenia-psow", w: 971, h: 1300, t: "Trenerka szkolenia psów", o: "WOJTKÓW Szkolenia, 2025. Egzamin praktyczny z oceną doskonałą.", glowny: true },

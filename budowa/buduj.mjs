@@ -321,6 +321,7 @@ ${skrypty.map((s) => `<script src="${s}" defer></script>\n`).join("")}<script sr
 }
 
 /* ---------- Klocki treści ---------- */
+const ILE_OPINII = OPINIE_PELNE.reduce((n, g) => n + g.lista.length, 0);
 const cytat = (id, klasa = "") => {
   const o = OPINIE[id];
   return `<figure class="quote ${klasa}">
@@ -493,7 +494,13 @@ strona({
         <ul class="card__list">${g.uslugi.map(usluga).map((u) => `<li><a href="${adresUslugi(u)}" data-bark="${esc(u.szczek)}"><span>${esc(u.nazwa)}</span><b>${esc(u.cenaMenu)}</b></a></li>`).join("")}</ul>
       </article>`).join("\n      ")}
     </div>
-    <p class="offer__all reveal"><a class="btn btn--ghost" href="/oferta">Cały cennik i porównanie zajęć</a></p>
+    <div class="offer__all reveal">
+      <figure class="quote quote--mini">
+        <blockquote><p>„${esc(OPINIE[OPINIE_GLOWNA.przyCenach].tekst)}”</p></blockquote>
+        <figcaption>${esc(OPINIE[OPINIE_GLOWNA.przyCenach].kto)}. <a class="link" href="/opinie">Przeczytaj ${ILE_OPINII} opinii</a></figcaption>
+      </figure>
+      <a class="btn btn--ghost" href="/oferta">Cały cennik i porównanie zajęć</a>
+    </div>
     ${dobor()}
   </div>
 </section>
@@ -910,7 +917,6 @@ ${kontakt()}`,
 });
 
 /* ---------- Opinie ---------- */
-const ILE_OPINII = OPINIE_PELNE.reduce((n, g) => n + g.lista.length, 0);
 strona({
   url: "/opinie", plik: "opinie.html", aktywna: "opinie",
   tytul: "Opinie o behawiorystce Julii Przewoźnej | PSYjaciółka Julka",
