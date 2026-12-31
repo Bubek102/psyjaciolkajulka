@@ -943,7 +943,7 @@ html:not(.js) .leash { display: none; }
 .cert-list b { display: block; color: var(--ink); }
 .zoom { max-width: none; max-height: none; width: 100vw; height: 100dvh; padding: 72px 20px 20px; border: 0; background: rgba(20, 32, 27, .94); }
 .zoom[open] { display: grid; place-items: center; }
-.zoom img { max-width: 100%; max-height: calc(100dvh - 96px); border-radius: 8px; background: #fff; }
+.zoom img { width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 96px); border-radius: 8px; background: #fff; }
 .zoom__close { position: absolute; top: 14px; right: 18px; min-height: 48px; padding: 8px 22px; border: 0; border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 700; cursor: pointer; }
 
 /* ---------- FAQ ---------- */
