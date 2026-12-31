@@ -98,6 +98,7 @@
     list.style.setProperty("--y", "0px");
     requestAnimationFrame(function () { requestAnimationFrame(function () { setLeash(list, here || $("li a", list)); }); });
   }
+  if ($(".glance")) clip($(".glance"));
   $$("[data-leash]").forEach(function (list) {
     var inHero = !!list.closest(".hero");
     $$("li a", list).forEach(function (a) {
