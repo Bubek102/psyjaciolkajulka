@@ -602,7 +602,9 @@ html:not(.js) .leash { display: none; }
 .profile__handle { margin: 0; font-weight: 800; font-size: 1.125rem; }
 .profile__name { margin: 0; font-size: 0.9375rem; color: rgba(251,246,238,.75); }
 .profile__bio { color: rgba(251,246,238,.88); margin-bottom: 22px; }
-.profile__stats { list-style: none; margin: 0 0 26px; padding: 18px 0 0; border-top: 1px solid rgba(251,246,238,.18); display: flex; gap: 32px; }
+.profile__stats { list-style: none; margin: 0 0 26px; padding: 18px 0 0; border-top: 1px solid rgba(251,246,238,.18); display: flex; flex-wrap: wrap; gap: 20px 32px; }
+.profile__stats li { flex: 0 1 auto; }
+.profile__stats li:first-child { flex: 1 1 7.5rem; max-width: max-content; }
 .profile__stats b { display: block; font-family: var(--font-display); font-size: 1.75rem; line-height: 1.1; color: var(--butter); }
 .profile__stats span { font-size: 0.875rem; color: rgba(251,246,238,.75); }
 .profile__actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: auto; position: relative; z-index: 1; }
@@ -1145,14 +1147,17 @@ html:not(.js) .leash { display: none; }
   .signals__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav__cta { display: none; }
   .nav__burger { margin-left: auto; }
-  .logo { font-size: 1.3125rem; }
+  .logo { font-size: min(1.3125rem, 5.6vw); }
   .logo__img { width: 48px; height: 48px; }
   .hero .eyebrow { margin-bottom: 12px; font-size: .75rem; letter-spacing: .06em; }
   .hero__title { margin-bottom: 16px; }
   .hero__actions .btn, .phero__actions .btn { width: 100%; }
-  .hero__facts { gap: 14px; justify-content: space-between; }
+  .hero__facts { gap: 14px; grid-template-columns: repeat(auto-fit, minmax(5.4rem, 1fr)); }
+  /* powiększony tekst w telefonie: przyciski i hasło zawijają się zamiast wychodzić za ekran */
+  .btn { max-width: 100%; white-space: normal; text-align: center; }
+  .hero__pair { flex-wrap: wrap; }
   .hero__facts span { font-size: .8125rem; }
-  .hero__facts b { font-size: 1.375rem; }
+  .hero__facts b { font-size: min(1.375rem, 6.6vw); }
   .sticker { font-size: 0.7812rem; padding: 8px 12px; }
   .menu-list { padding: 16px 8px 10px 50px; }
   .phero--offer { padding-bottom: 40px; }
@@ -1231,7 +1236,7 @@ html:not(.js) .leash { display: none; }
   .signals__list a { padding-inline: 10px; font-size: .9375rem; }
   .btn--big { max-width: 100%; padding-inline: 20px; white-space: normal; text-align: center; }
   .hero__pair { flex-wrap: wrap; white-space: normal; }
-  .logo { font-size: 1.125rem; gap: 8px; }
+  .logo { font-size: min(1.125rem, 5.7vw); gap: 8px; }
   .service__title { font-size: 1.25rem; overflow-wrap: anywhere; }
   .service, .also .service { grid-template-columns: 78px minmax(0, 1fr); }
 }
