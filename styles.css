@@ -988,7 +988,7 @@ html:not(.js) .leash { display: none; }
 }
 .fab svg { width: 20px; height: 20px; }
 .fab:active { transform: scale(.96); }
-.fab.is-hidden { transform: translateY(120%); opacity: 0; pointer-events: none; }
+.js .fab.is-hidden { transform: translateY(120%); opacity: 0; pointer-events: none; }
 
 /* pasek z ceną na telefonie (strona usługi) */
 .bar { position: fixed; inset: auto 0 0; z-index: 40; display: none; align-items: center; justify-content: space-between; gap: 16px; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background: var(--paper); box-shadow: 0 -1px 0 var(--line), 0 -14px 30px -18px rgba(29,42,36,.4); transform: translateY(110%); visibility: hidden; transition: transform 280ms var(--ease-out), visibility 0s 280ms; }
@@ -1114,6 +1114,20 @@ html:not(.js) .leash { display: none; }
   .hero__art { order: 0; max-width: none; justify-self: end; margin-top: clamp(96px, 16vw, 132px); }
 }
 
+/* Telefon: zdjęcie dopasowane do wysokości okna (svh = z paskami przeglądarki), hasło i przyciski przed dłuższym opisem */
+@media (max-width: 699px) {
+  .hero { padding-top: 90px; }
+  .hero__grid { gap: 10px; }
+  .hero__art { max-width: clamp(176px, 32svh, 262px); }
+  .hero__copy { display: flex; flex-direction: column; }
+  .hero__lead { display: contents; }
+  .hero__lead strong { font-size: 1.125rem; line-height: 1.45; margin-bottom: 14px; }
+  .hero__copy .drop { order: 1; }
+  .hero__slot { order: 2; }
+  .hero__lead span { order: 3; margin-top: 18px; font-size: 1.0625rem; line-height: 1.5; color: var(--ink-soft); }
+  .hero__facts { order: 4; margin-top: 28px; }
+}
+
 @media (max-width: 600px) {
   body { font-size: 1rem; }
   .signals__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1123,7 +1137,6 @@ html:not(.js) .leash { display: none; }
   .logo__img { width: 48px; height: 48px; }
   .hero .eyebrow { margin-bottom: 12px; font-size: .75rem; letter-spacing: .06em; }
   .hero__title { margin-bottom: 16px; }
-  .hero__lead { margin-bottom: 20px; font-size: 1.0625rem; line-height: 1.5; }
   .hero__actions .btn, .phero__actions .btn { width: 100%; }
   .hero__facts { gap: 14px; justify-content: space-between; }
   .hero__facts span { font-size: .8125rem; }
