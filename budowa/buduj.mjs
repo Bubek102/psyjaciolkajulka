@@ -140,7 +140,7 @@ const naglowek = (nad, tytul, wstep = "", h = "h2") => `<div class="section__hea
 const logoNapis = "<span><b>PSY</b>jaciółka <em>Julka</em></span>";
 // Przyciski w górnym pasku, w menu telefonu i pływający prowadzą do zapisu na oglądaną usługę, a poza stronami usług na konsultację
 const krotko = (u) => (u.cta.startsWith("Zapisz") ? "Zapisz się" : "Umów się");
-const gora = (aktywna, u) => {
+const gora = (aktywna, u, doKontaktu) => {
   const l = (href, t, id) => `<a href="${href}"${aktywna === id ? ' aria-current="page"' : ""}>${t}</a>`;
   return `<a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="nav">
@@ -157,7 +157,7 @@ const gora = (aktywna, u) => {
       ${l("/o-mnie", "O mnie", "o-mnie")}
       ${l("/opinie", "Opinie", "opinie")}
       ${l("/psia-wiedza", "Psia wiedza", "psia-wiedza")}
-      ${l("/#kontakt", "Kontakt", "kontakt")}
+      ${l(doKontaktu, "Kontakt", "kontakt")}
     </nav>
     <a class="btn btn--accent btn--small nav__cta" ${zapis(u)} aria-label="${krotko(u)}: ${esc(u.nazwa)}">${krotko(u)}</a>
     <button type="button" class="nav__burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
@@ -170,7 +170,7 @@ const gora = (aktywna, u) => {
     <a href="/o-mnie">O mnie</a>
     <a href="/opinie">Opinie</a>
     <a href="/psia-wiedza">Psia wiedza</a>
-    <a href="/#kontakt">Kontakt</a>
+    <a href="${doKontaktu}">Kontakt</a>
     <a class="btn btn--accent btn--big" ${zapis(u)}>${ik("cal")} ${esc(u.cta)}</a>
     <a class="btn btn--ghost btn--big" href="${KONTAKT.telefonLink}">${ik("phone")} ${KONTAKT.telefon}</a>
   </div>
@@ -304,7 +304,7 @@ ${noindex ? '  <meta name="robots" content="noindex, follow">\n' : `  <meta name
 ${preload ? `  ${preload}\n` : ""}  <link rel="stylesheet" href="/styles.css">
 ${zPsem ? '  <link rel="stylesheet" href="/pies.css">\n' : ""}${dane.length ? `  <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": dane })}</script>\n` : ""}</head>
 <body${klasa ? ` class="${klasa}"` : ""}>
-${typografia(gora(aktywna, doZapisu))}
+${typografia(gora(aktywna, doZapisu, tresc.includes('id="kontakt"') ? "#kontakt" : "/#kontakt"))}
 <main id="tresc">
 ${typografia(tresc)}
 ${fab ? `<a class="fab is-hidden" ${zapis(doZapisu)} aria-label="Umów się: ${esc(doZapisu.nazwa)}">${ik("cal")}<span>Umów się</span></a>\n` : ""}</main>
@@ -324,6 +324,17 @@ ${skrypty.map((s) => `<script src="${s}" defer></script>\n`).join("")}<script sr
 
 /* ---------- Klocki treści ---------- */
 const ILE_OPINII = OPINIE_PELNE.reduce((n, g) => n + g.lista.length, 0);
+// Pełna wersja cytowanej opinii na /opinie: szukana po treści, żeby link nigdy nie prowadził do kogoś innego
+const samTekst = (t) => t.toLowerCase().replace(/[^\p{L}\d]+/gu, " ").trim();
+const idOpinii = (g, i) => `opinia-${g.id}-${i + 1}`;
+const pelnaOpinia = (id) => {
+  const poczatek = samTekst(OPINIE[id].tekst).slice(0, 45);
+  for (const g of OPINIE_PELNE) {
+    const i = g.lista.findIndex((o) => samTekst(o.tekst.join(" ")).includes(poczatek));
+    if (i >= 0) return `/opinie#${idOpinii(g, i)}`;
+  }
+  throw new Error(`Nie ma pełnej wersji opinii „${id}” w OPINIE_PELNE`);
+};
 const cytat = (id, klasa = "") => {
   const o = OPINIE[id];
   return `<figure class="quote ${klasa}">
@@ -564,7 +575,7 @@ strona({
   <div class="wrap">
     ${naglowek("Psia wiedza", "Czy Twój pies właśnie <em>mówi „jest mi źle”?</em>", "Psy komunikują stres na długo, zanim warkną. Kliknij sygnał, żeby zobaczyć, co oznacza i co możesz zrobić.")}
     ${sygnaly()}
-    <p class="section__more reveal"><a class="btn btn--ghost" href="/psia-wiedza">Zobacz też porady wideo</a></p>
+    <p class="section__more reveal"><a class="btn btn--ghost" href="/psia-wiedza#wideo">Zobacz też porady wideo</a></p>
   </div>
 </section>
 
@@ -803,7 +814,7 @@ ${u.doPieciuMiesiecy ? wiek(u) : ""}
 <section class="voice">
   <div class="wrap reveal">
     ${cytat(u.opinia, "quote--big")}
-    <p class="voice__source">Fragment rekomendacji z Facebooka. <a class="link" href="/opinie">Więcej opinii</a></p>
+    <p class="voice__source">Fragment rekomendacji z Facebooka. <a class="link" href="${pelnaOpinia(u.opinia)}">Przeczytaj całość i inne opinie</a></p>
   </div>
 </section>
 
@@ -940,7 +951,7 @@ ${OPINIE_PELNE.map((g) => { const u = usluga(g.usluga); return `<section class="
   <div class="wrap">
     <h2 class="h2 reveal">${esc(g.nazwa)}</h2>
     <div class="stories__wall">
-      ${g.lista.map((o, i) => `<figure class="story reveal"><blockquote><p class="story__lead">${esc(o.tekst[0])}</p>${o.tekst.length > 1 ? `<div class="story__rest" id="${g.id}-${i + 1}">${o.tekst.slice(1).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}</blockquote>${o.tekst.length > 1 ? rozwin(`${g.id}-${i + 1}`, "Czytaj całą opinię", "Zwiń opinię", o.kto) : ""}<figcaption>${ik("paw")}${esc(o.kto)}</figcaption></figure>`).join("\n      ")}
+      ${g.lista.map((o, i) => `<figure class="story reveal" id="${idOpinii(g, i)}"><blockquote><p class="story__lead">${esc(o.tekst[0])}</p>${o.tekst.length > 1 ? `<div class="story__rest" id="${g.id}-${i + 1}">${o.tekst.slice(1).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}</blockquote>${o.tekst.length > 1 ? rozwin(`${g.id}-${i + 1}`, "Czytaj całą opinię", "Zwiń opinię", o.kto) : ""}<figcaption>${ik("paw")}${esc(o.kto)}</figcaption></figure>`).join("\n      ")}
     </div>
     <div class="stories__next reveal">
       <p><b>Macie podobną sytuację?</b> <a class="link" href="${adresUslugi(u)}">${esc(u.nazwa)}</a>, ${esc(u.cenaMenu)}</p>
@@ -976,7 +987,7 @@ strona({
     <p class="note reveal">Widzisz te sygnały często? Umów <a class="link" href="/oferta/konsultacja-behawioralna">konsultację behawioralną</a>, a poszukamy przyczyny.</p>
   </div>
 </section>
-<section class="section">
+<section class="section" id="wideo">
   <div class="wrap">
     ${naglowek("Wideo", "Porady <em>z mojego TikToka</em>")}
     <div class="tips">

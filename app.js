@@ -358,6 +358,15 @@
     });
   });
 
+  // link „Przeczytaj całość” ze strony usługi: wskazana opinia jest od razu rozwinięta
+  var openTarget = function () {
+    var t = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    var b = t && t.matches(".story") && $(".more", t);
+    if (b && b.getAttribute("aria-expanded") === "false") b.click();
+  };
+  openTarget();
+  window.addEventListener("hashchange", openTarget);
+
   /* ---------- Certyfikaty: powiększenie ---------- */
   var zoom = $(".zoom");
   if (zoom && zoom.showModal) {
