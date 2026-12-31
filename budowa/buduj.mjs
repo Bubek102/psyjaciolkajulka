@@ -727,7 +727,7 @@ for (const u of USLUGI) {
       okruszki(["Strona główna", "/"], ["Oferta i cennik", "/oferta"], [u.nazwa, adresUslugi(u)]),
       pytaniaDane(u.pytania),
     ],
-    tresc: `<section class="phero">
+    tresc: `<section class="phero phero--usluga">
   <div class="hero__trail" aria-hidden="true"></div>
   <div class="wrap phero__grid">
     <div class="phero__copy">
