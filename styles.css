@@ -678,6 +678,7 @@ html:not(.js) .leash { display: none; }
 .jumps a { display: inline-flex; align-items: center; min-height: 46px; padding: 6px 20px; border-radius: 999px; background: var(--paper); box-shadow: var(--shadow); font-weight: 700; text-decoration: none; transition: transform 200ms var(--ease-out); }
 
 .phero--offer { padding-bottom: 56px; }
+.glance { display: none; } /* ceny w skrócie: tylko telefon, zamiast przycisków do grup */
 .phero--offer .phero__grid { grid-template-columns: minmax(0, 1fr) auto; gap: 40px; }
 .phero__logo { width: 230px; height: auto; border-radius: 50%; box-shadow: 0 0 0 10px var(--paper), var(--shadow-lg); transform: rotate(5deg); margin-right: 24px; }
 .phero--short { padding-bottom: 48px; }
@@ -1206,6 +1207,14 @@ html:not(.js) .leash { display: none; }
   .hero__facts b { font-size: 1.375rem; }
   .sticker { font-size: 0.7812rem; padding: 8px 12px; }
   .menu-list { padding: 16px 8px 10px 50px; }
+  .phero--offer { padding-bottom: 40px; }
+  .phero--offer .phero__title { margin-bottom: 10px; }
+  .phero--offer .phero__lead { font-size: 1.0625rem; line-height: 1.5; }
+  .phero--offer .jumps { display: none; }
+  .glance { display: block; margin-top: 18px; }
+  .glance .menu-list { padding-block: 10px 6px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+  .glance .menu-list__group + .menu-list__group { margin-top: 4px; }
+  .glance .menu-list__all { margin-top: 6px; padding-top: 8px; }
   .leash { left: 14px; }
   .matcher, .steps, .tips, .quote-wall, .checks { grid-template-columns: minmax(0, 1fr); }
   .quote--note { transform: none !important; }

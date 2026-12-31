@@ -89,7 +89,7 @@ ${Object.entries(SYMBOLE).map(([id, d]) => `  <symbol id="i-${id}" viewBox="0 0 
 /* Smycz: linka z karabińczykiem, która dopina się do wskazanej usługi (ruch w app.js). */
 const SMYCZ = `<span class="leash" aria-hidden="true"><span class="leash__line"></span><svg class="leash__hook" viewBox="0 0 38 24" width="38" height="24"><path class="leash__bend" d="M2 0v4a8 8 0 0 0 8 8h4"/><path class="leash__metal" d="M13 8.5h3.5v7H13zM16.5 12h3a6 6 0 0 1 6-5.5h4a5.5 5.5 0 0 1 0 11h-5"/></svg></span>`;
 
-const listaUslug = () => `<div class="menu-list" data-leash>
+const listaUslug = (koniec = '<a class="menu-list__all" href="/oferta">Cała oferta i cennik na jednej stronie</a>') => `<div class="menu-list" data-leash>
       ${SMYCZ}
       ${GRUPY.map((g) => `<div class="menu-list__group">
         <p class="menu-list__title">${esc(g.nazwa)}</p>
@@ -97,7 +97,7 @@ const listaUslug = () => `<div class="menu-list" data-leash>
           <li><a href="${adresUslugi(u)}" data-bark="${esc(u.szczek)}"><span>${esc(u.nazwa)}</span><span class="menu-list__price">${esc(u.cenaMenu)}</span></a></li>`).join("")}
         </ul>
       </div>`).join("\n      ")}
-      <a class="menu-list__all" href="/oferta">Cała oferta i cennik na jednej stronie</a>
+      ${koniec}
     </div>`;
 const panelOferty = (id, menu = false) => `<div class="drop__panel${menu ? " drop__panel--menu" : ""}" id="${id}"><div class="drop__inner">${listaUslug()}</div></div>`;
 
@@ -645,6 +645,7 @@ strona({
       <ul class="jumps">
         ${GRUPY.map((g) => `<li><a href="#${g.id}">${esc(g.nazwa)}</a></li>`).join("")}<li><a href="#dobierz">Pomóż mi wybrać</a></li>
       </ul>
+      <nav class="glance" aria-label="Ceny w skrócie">${listaUslug('<a class="menu-list__all" href="#dobierz">Pomóż mi wybrać</a>')}</nav>
     </div>
     <img class="phero__logo" src="/assets/logo-360.webp" srcset="/assets/logo-360.webp 360w, /assets/logo-720.webp 720w" sizes="230px" width="360" height="360" alt="Logo PSYjaciółka Julka: szkolenie i terapia behawioralna psów">
   </div>
