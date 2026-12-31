@@ -140,7 +140,9 @@ const naglowek = (nad, tytul, wstep = "", h = "h2") => `<div class="section__hea
     </div>`;
 
 const logoNapis = "<span><b>PSY</b>jaciółka <em>Julka</em></span>";
-const gora = (aktywna) => {
+// Przyciski w górnym pasku, w menu telefonu i pływający prowadzą do zapisu na oglądaną usługę, a poza stronami usług na konsultację
+const krotko = (u) => (u.cta.startsWith("Zapisz") ? "Zapisz się" : "Umów się");
+const gora = (aktywna, u) => {
   const l = (href, t, id) => `<a href="${href}"${aktywna === id ? ' aria-current="page"' : ""}>${t}</a>`;
   return `<a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="nav">
@@ -159,7 +161,7 @@ const gora = (aktywna) => {
       ${l("/psia-wiedza", "Psia wiedza", "psia-wiedza")}
       ${l("/#kontakt", "Kontakt", "kontakt")}
     </nav>
-    <a class="btn btn--accent btn--small nav__cta" href="${ZAPISY.konsultacja}" ${zewn}>Umów się</a>
+    <a class="btn btn--accent btn--small nav__cta" ${zapis(u)} aria-label="${krotko(u)}: ${esc(u.nazwa)}">${krotko(u)}</a>
     <button type="button" class="nav__burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </div>
   <div class="mobile-menu" id="mobile-menu" hidden>
@@ -171,7 +173,7 @@ const gora = (aktywna) => {
     <a href="/opinie">Opinie</a>
     <a href="/psia-wiedza">Psia wiedza</a>
     <a href="/#kontakt">Kontakt</a>
-    <a class="btn btn--accent btn--big" href="${ZAPISY.konsultacja}" ${zewn}>${ik("cal")} Umów konsultację</a>
+    <a class="btn btn--accent btn--big" ${zapis(u)}>${ik("cal")} ${esc(u.cta)}</a>
     <a class="btn btn--ghost btn--big" href="${KONTAKT.telefonLink}">${ik("phone")} ${KONTAKT.telefon}</a>
   </div>
 </header>`;
@@ -268,7 +270,7 @@ const dataZmiany = (url, tekst) => {
 };
 
 const strony = [];
-function strona({ url, plik, tytul, opis, aktywna, tresc, dane = [], skrypty = [], klasa = "", noindex = false, preload = "", fab = true, og = "/assets/og-julka.jpg", ogAlt = "Julka z dwoma psami w lesie i napis: Spokojny pies, szczęśliwy opiekun", zdjecia = [], typ = "website" }) {
+function strona({ url, plik, tytul, opis, aktywna, tresc, dane = [], skrypty = [], klasa = "", noindex = false, preload = "", fab = true, og = "/assets/og-julka.jpg", ogAlt = "Julka z dwoma psami w lesie i napis: Spokojny pies, szczęśliwy opiekun", zdjecia = [], typ = "website", doZapisu = usluga("konsultacja-behawioralna") }) {
   const kanon = ADRES + url;
   const zmiana = dataZmiany(url, tytul + opis + tresc);
   dane.filter((d) => d["@type"] === "Article").forEach((d) => { d.dateModified ??= zmiana; });
@@ -307,10 +309,10 @@ ${noindex ? '  <meta name="robots" content="noindex, follow">\n' : `  <meta name
 ${preload ? `  ${preload}\n` : ""}  <link rel="stylesheet" href="/styles.css">
 ${zPsem ? '  <link rel="stylesheet" href="/pies.css">\n' : ""}${dane.length ? `  <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": dane })}</script>\n` : ""}</head>
 <body${klasa ? ` class="${klasa}"` : ""}>
-${typografia(gora(aktywna))}
+${typografia(gora(aktywna, doZapisu))}
 <main id="tresc">
 ${typografia(tresc)}
-${fab ? `<a class="fab is-hidden" href="${ZAPISY.konsultacja}" ${zewn} aria-label="Umów się na konsultację w kalendarzu online">${ik("cal")}<span>Umów się</span></a>\n` : ""}</main>
+${fab ? `<a class="fab is-hidden" ${zapis(doZapisu)} aria-label="Umów się: ${esc(doZapisu.nazwa)}">${ik("cal")}<span>Umów się</span></a>\n` : ""}</main>
 ${typografia(stopka())}
 ${IKONY}
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
@@ -743,7 +745,7 @@ const poradnikiUslugi = (u) => PORADNIKI.filter((p) => p.uslugi.includes(u.id)).
 
 for (const u of USLUGI) {
   strona({
-    url: adresUslugi(u), plik: `oferta/${u.id}.html`, aktywna: "oferta", klasa: "has-bar", fab: false,
+    url: adresUslugi(u), plik: `oferta/${u.id}.html`, aktywna: "oferta", klasa: "has-bar", fab: false, doZapisu: u,
     tytul: zMarka(u.seoTytul), opis: u.opisSeo, og: `/assets/og/${u.id}.jpg`, ogAlt: `${u.nazwa}. ${u.rodzaj}`,
     zdjecia: u.zdjecie.plik ? [u.zdjecie.plik] : [],
     dane: [
