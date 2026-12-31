@@ -100,16 +100,19 @@
   }
   if ($(".glance")) clip($(".glance"));
   $$("[data-leash]").forEach(function (list) {
-    var inHero = !!list.closest(".hero");
     $$("li a", list).forEach(function (a) {
-      var point = function () {
-        setLeash(list, a);
-        // piesek z pierwszego ekranu komentuje wskazaną usługę
-        if (inHero && window.psyMow) window.psyMow(a.getAttribute("data-bark"));
-      };
+      var point = function () { setLeash(list, a); };
       a.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") point(); });
       a.addEventListener("focus", point);
     });
+  });
+
+  /* ---------- Piesek przy ofercie komentuje wskazaną kartę albo zajęcia ---------- */
+  $$(".cards .card, .cards [data-bark]").forEach(function (el) {
+    var from = el.matches(".card") ? $("[data-bark]", el) : el;
+    var say = function () { if (window.psyMow) window.psyMow(from.getAttribute("data-bark")); };
+    el.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") say(); });
+    if (from === el) el.addEventListener("focus", say);
   });
 
   /* ---------- Animacje wejścia ---------- */

@@ -466,10 +466,6 @@ strona({
         <div class="hero__arch"><img src="/assets/zdjecia/las-520.webp" srcset="/assets/zdjecia/las-520.webp 520w, /assets/zdjecia/las-1040.webp 1040w" sizes="${rozmiary("(max-width: 860px) 250px, 420px")}" width="1040" height="1320" alt="" fetchpriority="high"></div>
         <img class="hero__julka" src="/assets/zdjecia/julka-wycieta-540.webp" srcset="${WYCIETA}" sizes="${WYCIETA_ROZMIAR}" width="720" height="1530" alt="${esc(JULKA)}" fetchpriority="high">
       </figure>
-      <div class="hero__dog pies-scena">
-        ${PIES}
-        <div class="bark" aria-hidden="true">Hau!</div>
-      </div>
       <img class="hero__logo" src="/assets/logo-360.webp" srcset="/assets/logo-360.webp 360w, /assets/logo-720.webp 720w" sizes="(max-width: 860px) 100px, 172px" width="360" height="360" alt="Logo PSYjaciółka Julka: szkolenie i terapia behawioralna psów">
       <div class="sticker sticker--a" aria-hidden="true">${ik("heart")}pozytywne metody</div>
       <div class="sticker sticker--b" aria-hidden="true">${ik("home")}konsultacje w domu psa</div>
@@ -486,14 +482,20 @@ strona({
 
 <section class="section offer" id="oferta">
   <div class="wrap">
-    ${naglowek("Oferta i cennik", "Wybierz formę pomocy, <em>która pasuje do Was</em>", "Ceny są jasne od początku. Kliknij zajęcia, a zobaczysz opis, cenę i zapisy.")}
+    <div class="offer__head">
+      <div class="offer__dog pies-scena">
+        ${PIES}
+        <div class="bark" aria-hidden="true">Hau!</div>
+      </div>
+      ${naglowek("Oferta i cennik", "Wybierz formę pomocy, <em>która pasuje do Was</em>", "Ceny są jasne od początku. Kliknij zajęcia, a zobaczysz opis, cenę i zapisy.")}
+    </div>
     <div class="cards">
       ${GRUPY.map((g, i) => `<article class="card${i === 0 ? " card--featured" : ""} reveal">
         ${i === 0 ? '<span class="card__badge">Od tego zaczynamy</span>' : ""}
         <div class="card__photo" style="--kadr:${KARTY[i].kadr}">${obraz(KARTY[i].zdj.plik, KARTY[i].zdj.alt, { sizes: "(max-width: 860px) 92vw, 350px" })}</div>
         <h3>${esc(KARTY[i].t)}</h3>
         <p>${esc(KARTY[i].o)}</p>
-        <ul class="card__list">${g.uslugi.map(usluga).map((u) => `<li><a href="${adresUslugi(u)}"><span>${esc(u.nazwa)}</span><b>${esc(u.cenaMenu)}</b></a></li>`).join("")}</ul>
+        <ul class="card__list">${g.uslugi.map(usluga).map((u) => `<li><a href="${adresUslugi(u)}" data-bark="${esc(u.szczek)}"><span>${esc(u.nazwa)}</span><b>${esc(u.cenaMenu)}</b></a></li>`).join("")}</ul>
       </article>`).join("\n      ")}
     </div>
     <p class="offer__all reveal"><a class="btn btn--ghost" href="/oferta">Cały cennik i porównanie zajęć</a></p>
