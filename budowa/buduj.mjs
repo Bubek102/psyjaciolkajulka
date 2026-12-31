@@ -268,7 +268,7 @@ const dataZmiany = (url, tekst) => {
 };
 
 const strony = [];
-function strona({ url, plik, tytul, opis, aktywna, tresc, dane = [], skrypty = [], klasa = "", noindex = false, preload = "", fab = true, og = "/assets/og-julka.jpg", zdjecia = [], typ = "website" }) {
+function strona({ url, plik, tytul, opis, aktywna, tresc, dane = [], skrypty = [], klasa = "", noindex = false, preload = "", fab = true, og = "/assets/og-julka.jpg", ogAlt = "Julka z dwoma psami w lesie i napis: Spokojny pies, szczęśliwy opiekun", zdjecia = [], typ = "website" }) {
   const kanon = ADRES + url;
   const zmiana = dataZmiany(url, tytul + opis + tresc);
   dane.filter((d) => d["@type"] === "Article").forEach((d) => { d.dateModified ??= zmiana; });
@@ -297,6 +297,7 @@ ${noindex ? '  <meta name="robots" content="noindex, follow">\n' : `  <meta name
   <meta property="og:image" content="${ADRES}${og}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${esc(ogAlt)}">
   <meta name="twitter:card" content="summary_large_image">
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preload" href="/assets/fonts/fraunces-normal-latin-2.woff2" as="font" type="font/woff2" crossorigin>
@@ -630,6 +631,7 @@ strona({
   url: "/oferta", plik: "oferta/index.html", aktywna: "oferta",
   tytul: "Behawiorysta i szkolenie psów Warszawa: oferta i cennik",
   opis: "Wszystkie usługi i ceny w jednym miejscu: konsultacja behawioralna 350 zł, online 200 zł, trening od 100 zł, psie przedszkole 750 zł, spacery grupowe 90 zł.",
+  og: "/assets/og/oferta.jpg", ogAlt: "Oferta i cennik: konsultacje, treningi, kursy dla szczeniąt i spacery grupowe",
   zdjecia: USLUGI.filter((u) => u.zdjecie.plik).map((u) => u.zdjecie.plik),
   dane: [{ ...FIRMA, hasOfferCatalog: katalog(oferty) }, OSOBA, okruszki(["Strona główna", "/"], ["Oferta i cennik", "/oferta"]),
     { "@type": "ItemList", name: "Oferta i cennik", itemListElement: USLUGI.map((u, i) => ({ "@type": "ListItem", position: i + 1, name: u.nazwa, url: ADRES + adresUslugi(u) })) },
@@ -732,7 +734,7 @@ const poradnikiUslugi = (u) => PORADNIKI.filter((p) => p.uslugi.includes(u.id)).
 for (const u of USLUGI) {
   strona({
     url: adresUslugi(u), plik: `oferta/${u.id}.html`, aktywna: "oferta", klasa: "has-bar", fab: false,
-    tytul: zMarka(u.seoTytul), opis: u.opisSeo, og: `/assets/og/${u.id}.jpg`,
+    tytul: zMarka(u.seoTytul), opis: u.opisSeo, og: `/assets/og/${u.id}.jpg`, ogAlt: `${u.nazwa}. ${u.rodzaj}`,
     zdjecia: u.zdjecie.plik ? [u.zdjecie.plik] : [],
     dane: [
       { "@type": "Service", "@id": `${ADRES}${adresUslugi(u)}#usluga`, name: u.nazwa, alternateName: u.seoTytul, serviceType: u.rodzaj, description: u.opisSeo, url: ADRES + adresUslugi(u), provider: FIRMA_SKROT, ...(u.zdjecie.plik ? { image: `${ADRES}/assets/zdjecia/${u.zdjecie.plik}-1100.webp` } : {}), areaServed: u.id === "konsultacja-online" ? { "@type": "Country", name: "Polska" } : { "@type": "City", name: "Warszawa" }, audience: { "@type": "Audience", audienceType: u.wSkrocie.find(([t]) => t === "Dla kogo")[1] }, availableChannel: { "@type": "ServiceChannel", serviceUrl: u.zapis, servicePhone: { "@type": "ContactPoint", telephone: FIRMA.telephone, contactType: "zapisy", availableLanguage: "pl" } }, offers: oferty(u) },
@@ -845,6 +847,7 @@ strona({
   url: "/o-mnie", plik: "o-mnie.html", aktywna: "o-mnie",
   tytul: "O mnie: Julia Przewoźna, behawiorystka i trenerka psów",
   opis: "Julia Przewoźna, behawiorystka i trenerka psów z Warszawy. Moja droga od wolontariatu w schroniskach do PSYjaciółki, moja misja i 13 certyfikatów.",
+  og: "/assets/og/o-mnie.jpg", ogAlt: "Julia Przewoźna, behawiorystka i trenerka psów, z dwoma psami w lesie",
   zdjecia: ["julka-z-psami"],
   dane: [{ "@type": "ProfilePage", "@id": `${ADRES}/o-mnie`, url: `${ADRES}/o-mnie`, mainEntity: { "@id": OSOBA["@id"] } }, OSOBA, FIRMA, okruszki(["Strona główna", "/"], ["O mnie", "/o-mnie"])],
   tresc: `<section class="phero phero--ja">
@@ -931,6 +934,7 @@ strona({
   url: "/opinie", plik: "opinie.html", aktywna: "opinie",
   tytul: "Opinie o behawiorystce Julii Przewoźnej | PSYjaciółka Julka",
   opis: `${ILE_OPINII} rekomendacji od opiekunów psów: lęk i panika na spacerach, pierwszy szczeniak, kurs posłuszeństwa i spacery socjalizacyjne z Julką w Warszawie.`,
+  og: "/assets/og/opinie.jpg", ogAlt: "Kuba i Bonnie: Byłem u wielu behawiorystów i dopiero ona faktycznie pomogła mojemu psu Bonnie.",
   dane: [FIRMA_SKROT, OSOBA_SKROT, okruszki(["Strona główna", "/"], ["Opinie", "/opinie"])],
   tresc: `<section class="phero phero--short">
   <div class="hero__trail" aria-hidden="true"></div>
@@ -964,8 +968,9 @@ strona({
   url: "/psia-wiedza", plik: "psia-wiedza.html", aktywna: "psia-wiedza",
   tytul: zMarka("Sygnały stresu u psa: jak je rozpoznać"),
   opis: "Po czym poznać, że pies jest zestresowany? Sześć sygnałów, które warto znać, i co wtedy zrobić. Do tego krótkie filmy z poradami behawiorystki.",
+  og: "/assets/og/psia-wiedza.jpg", ogAlt: "Sygnały stresu u psa: jak je rozpoznać i co wtedy zrobić",
   dane: [
-    { "@type": "Article", headline: "Sygnały stresu u psa: jak je rozpoznać i co zrobić", description: "Sześć sygnałów stresu u psa z wyjaśnieniem i wskazówką, jak zareagować.", inLanguage: "pl", image: `${ADRES}/assets/og-julka.jpg`, author: { "@id": OSOBA["@id"] }, publisher: { "@id": `${ADRES}/#firma` }, mainEntityOfPage: `${ADRES}/psia-wiedza` },
+    { "@type": "Article", headline: "Sygnały stresu u psa: jak je rozpoznać i co zrobić", description: "Sześć sygnałów stresu u psa z wyjaśnieniem i wskazówką, jak zareagować.", inLanguage: "pl", image: `${ADRES}/assets/og/psia-wiedza.jpg`, author: { "@id": OSOBA["@id"] }, publisher: { "@id": `${ADRES}/#firma` }, mainEntityOfPage: `${ADRES}/psia-wiedza` },
     OSOBA_SKROT, FIRMA_SKROT, okruszki(["Strona główna", "/"], ["Psia wiedza", "/psia-wiedza"])],
   tresc: `<section class="phero phero--short">
   <div class="hero__trail" aria-hidden="true"></div>
