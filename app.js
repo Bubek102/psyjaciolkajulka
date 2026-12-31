@@ -315,7 +315,10 @@
   /* ---------- Dobór zajęć ---------- */
   var form = $("[data-matcher]"), data = $("#dobor-dane");
   if (form && data) {
-    var results = JSON.parse(data.textContent), out = $(".matcher__result");
+    var results = JSON.parse(data.textContent), out = $(".matcher__result"), touched = false;
+    // dotyk lub mysz: dosuwamy propozycję w całości na ekran; przy klawiaturze strona nie skacze
+    form.addEventListener("pointerdown", function () { touched = true; });
+    form.addEventListener("keydown", function () { touched = false; });
     form.addEventListener("submit", function (e) { e.preventDefault(); });
     form.addEventListener("change", function () {
       var need = $("[name=potrzeba]:checked", form), where = $("[name=miejsce]:checked", form);
@@ -329,6 +332,10 @@
       a.className = "btn"; a.href = w.url; a.textContent = "Zobacz opis i zapisy";
       out.appendChild(a);
       out.classList.add("is-ready");
+      var above = out.firstChild.getBoundingClientRect().top - nav.offsetHeight - 30;
+      var below = a.getBoundingClientRect().bottom + 40 - window.innerHeight;
+      var by = above < 0 ? above : Math.max(0, Math.min(below, above));
+      if (touched && by) window.scrollBy({ top: by, behavior: reduceMotion ? "auto" : "smooth" });
     });
   }
 
@@ -373,7 +380,7 @@
     });
   };
   var fab = $(".fab"), bar = $(".bar"), contact = $("#kontakt"), foot = $(".footer");
-  if (hasIO && fab) watch(fab, [$(".hero, .phero"), contact, foot].filter(Boolean), "is-hidden", true);
+  if (hasIO && fab) watch(fab, [$(".hero, .phero"), $(".matcher"), contact, foot].filter(Boolean), "is-hidden", true);
   if (hasIO && bar) watch(bar, [$(".phero__actions .btn"), $("#cena .booking__go"), contact, foot].filter(Boolean), "is-visible", false);
 
   /* ---------- Pomiar zapisów ----------
