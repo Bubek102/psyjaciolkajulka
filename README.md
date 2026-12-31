@@ -40,7 +40,7 @@ Cena zmieniona w `dane.mjs` trafia naraz do menu „Oferta”, strony głównej,
 | `zgoda.js` | pytanie o zgodę i Google Analytics 4 (działa tylko na właściwej domenie i dopiero po zgodzie) |
 | `assets/zdjecia/julka-wycieta-*`, `las-*` | dwie warstwy pierwszego ekranu: Julka z psami i las z tego samego zdjęcia |
 | `assets/` | zdjęcia, logo, ikony, certyfikaty, fonty (Fraunces i Manrope, hostowane lokalnie; kursywne „ł” w `fraunces-italic-latin-ext-3.woff2` jest przerobione, bo oryginalne wygląda jak „f”) |
-| `assets/og/` | obrazki widoczne po wysłaniu linku w wiadomości, po jednym na usługę. Zawierają nazwę usługi, więc po jej zmianie trzeba je zrobić od nowa |
+| `assets/og/` | obrazki widoczne po wysłaniu linku w wiadomości, po jednym na usługę oraz dla oferty, „O mnie”, opinii i sygnałów stresu. Zawierają tekst (np. nazwę usługi), więc po jego zmianie trzeba je zrobić od nowa |
 | `budowa/daty.json` | data ostatniej zmiany treści każdej strony, prowadzona sama przy budowaniu; trafia do mapy witryny. Zapisywać razem ze zmianami |
 | `llms.txt`, `sitemap.xml`, `robots.txt` | powstają same przy budowaniu: opis oferty dla asystentów AI, mapa witryny |
 
