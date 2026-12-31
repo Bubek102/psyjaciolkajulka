@@ -17,7 +17,7 @@ Cena zmieniona w `dane.mjs` trafia naraz do menu „Oferta”, strony głównej,
 
 | Adres | Co zawiera |
 |---|---|
-| `/` | Julka z psami, piesek i logo, najbliższy wolny termin, rozwijana oferta, karty zajęć z cenami, dobór w dwóch pytaniach, o mnie, współpraca, opinie, psia wiedza, pytania, kontakt |
+| `/` | Julka z psami i logo, najbliższy wolny termin, rozwijana oferta, karty zajęć z cenami i narysowany piesek, dobór w dwóch pytaniach, o mnie, współpraca, opinie, psia wiedza, pytania, kontakt |
 | `/oferta` | wszystkie zajęcia i ceny, porównania, mapka miejsc, dobór w dwóch pytaniach, najczęstsze pytania. **Link do wysyłania klientom** |
 | `/oferta/konsultacja-behawioralna` i 6 kolejnych | opis usługi, cena, wolne terminy, zapisy; przy kursach dla szczeniąt sprawdzenie wieku |
 | `/o-mnie` | historia, kwalifikacje, certyfikaty |
