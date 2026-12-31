@@ -654,6 +654,8 @@ html:not(.js) .leash { display: none; }
 .stories__wall { columns: 3 300px; column-gap: 20px; }
 .story { break-inside: avoid; margin: 0 0 20px; padding: 26px 26px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
 .stories__wall .story { transition-property: opacity, transform; }
+.story { scroll-margin-top: 24px; }
+.story:target { border-color: var(--accent-bright); box-shadow: 0 0 0 1px var(--accent-bright), var(--shadow); }
 .story blockquote { margin: 0; }
 .story p { margin: 0 0 .8em; line-height: 1.6; color: var(--ink-soft); }
 .story .story__lead { font-family: var(--font-display); font-variation-settings: "SOFT" 100; font-size: 1.1875rem; line-height: 1.45; color: var(--ink); }
