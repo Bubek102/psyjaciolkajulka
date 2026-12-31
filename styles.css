@@ -666,6 +666,7 @@ html:not(.js) .leash { display: none; }
 .phero__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 24px 0 0; color: var(--ink-soft); }
 .phero__price b { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.75rem, 2.6vw, 2.125rem); line-height: 1.1; color: var(--ink); white-space: nowrap; }
 .phero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.phero__more { max-width: 620px; margin: 26px 0 0; color: var(--ink-soft); }
 .phero__art { justify-self: end; width: 100%; max-width: 390px; margin-right: 3%; }
 .phero__art .sticker--b { bottom: 24%; right: -12%; }
 .phero__art .sticker--c { bottom: 5%; left: -10%; }
@@ -1172,10 +1173,6 @@ html:not(.js) .leash { display: none; }
   .hero__art { max-width: 70vh; }
   .phero__title { font-size: clamp(2.375rem, min(5.2vw, 10vh), 4.25rem); }
   .phero__art { max-width: 58vh; }
-  .phero--usluga .phero__copy { display: flex; flex-direction: column; }
-  .phero--usluga .phero__copy > .phero__price, .phero--usluga .phero__copy > .phero__actions { order: 1; }
-  .phero--usluga .phero__copy > .phero__price { margin-top: 6px; }
-  .phero--usluga .phero__copy > p:not([class]) { order: 2; margin-top: 24px; }
 }
 
 /* Telefon: zdjęcie dopasowane do wysokości okna (svh = z paskami przeglądarki), hasło i przyciski przed dłuższym opisem */
