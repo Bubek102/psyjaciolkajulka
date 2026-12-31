@@ -311,6 +311,8 @@ html:not(.js) .leash { display: none; }
 @keyframes pawFade { 0% { opacity: 0; transform: scale(.4) rotate(var(--r)); } 15% { opacity: .28; transform: scale(1) rotate(var(--r)); } 100% { opacity: 0; transform: scale(1) rotate(var(--r)); } }
 
 .hero { display: flex; align-items: center; min-height: min(100svh, 860px); }
+.hero { background: radial-gradient(50% 50% at 0% 100%, rgba(185,209,177,.5), transparent 70%), var(--cream); }
+.hero__copy { position: relative; z-index: 1; }
 .hero__grid {
   position: relative; z-index: 2;
   display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: start;
@@ -341,26 +343,31 @@ html:not(.js) .leash { display: none; }
 }
 .hero__facts span { display: block; font-size: 0.875rem; line-height: 1.4; margin-top: 4px; color: var(--ink-soft); }
 
-.hero__art { position: relative; width: 100%; max-width: 520px; aspect-ratio: 520 / 612; justify-self: end; margin-top: 4px; --mx: 0; --my: 0; }
+.hero__art { position: relative; width: 100%; max-width: 520px; aspect-ratio: 520 / 690; justify-self: end; margin-top: 4px; --mx: 0; --my: 0; }
+/* światło świeci zza zdjęcia, nie z krawędzi ekranu */
+.hero__art::before { content: ""; position: absolute; z-index: -1; inset: -14% -42% -16%; pointer-events: none; background: radial-gradient(closest-side, rgba(246,195,166,.78), rgba(246,195,166,.3) 58%, rgba(246,195,166,.08) 82%, transparent); }
 /* łuk = kadr zdjęcia, a wycięta postać leży na nim w tej samej skali i wystaje górą oraz dołem */
-.hero__photo { position: absolute; left: 12.5%; top: 11.4%; width: 75%; aspect-ratio: 980 / 1260; margin: 0; }
-.hero__arch { position: absolute; inset: 0; overflow: hidden; border-radius: 50% 50% 8% 8% / 38.9% 38.9% 6.2% 6.2%; background: var(--sage); box-shadow: var(--shadow-lg); }
+.hero__photo { position: absolute; left: 7%; top: 11.6%; width: 86%; aspect-ratio: 980 / 1260; margin: 0; }
+.hero__arch { position: absolute; inset: 0; overflow: hidden; border-radius: 50% 50% 8% 8% / 38.9% 38.9% 6.2% 6.2%; background: var(--sage); box-shadow: 0 40px 70px -38px rgba(29,42,36,.6), 0 12px 28px -18px rgba(29,42,36,.35); }
 .hero__arch img { position: absolute; left: -3.06%; top: -2.38%; width: 106.12%; max-width: none; height: auto; transform: translate3d(calc(var(--mx) * -9px), calc(var(--my) * -6px), 0); transition: transform 500ms var(--ease-out); }
+/* las dostaje ciepło strony od góry i głębię zieleni przy ziemi */
+.hero__arch::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, rgba(246,195,166,.3), transparent 42%), linear-gradient(0deg, rgba(31,66,56,.5), transparent 36%); box-shadow: inset 0 0 0 1px rgba(255,253,249,.28); }
+/* smycz z rozwijanej oferty obwodzi łuk: uchwyt po lewej, karabińczyk po prawej */
+.hero__leash { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hero__leash path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+/* grubość w jednostkach rysunku: przy skalowaniu linii „nieskalowanej” przeglądarki różnie liczą kreskę animacji */
+.hero__leash-line { stroke: var(--accent-bright); stroke-width: 7; }
+.hero__leash-hook path { stroke: var(--ink); stroke-width: 2.6; vector-effect: non-scaling-stroke; }
+.hero__leash-hook .hero__leash-gate { stroke: var(--accent-bright); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__leash-line { stroke-dasharray: 1; animation: leashDraw 1500ms var(--ease-in-out) 200ms backwards; }
+  .hero__leash-hook { animation: fadeOnly 300ms ease 1500ms backwards; }
+}
+@keyframes leashDraw { from { stroke-dashoffset: 1; } }
 .hero__photo::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: -5.6%; height: 7%; z-index: 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(20,32,27,.42), transparent); }
 .hero__julka { position: absolute; z-index: 1; left: 13.16%; top: -13.49%; width: 73.47%; max-width: none; height: auto; transform: translate3d(calc(var(--mx) * 7px), calc(var(--my) * 3px), 0); transition: transform 500ms var(--ease-out); }
 @media (min-width: 861px) { .hero .hero__art { position: sticky; top: 108px; } }
-.hero__logo { position: absolute; right: -1%; top: 3%; z-index: 2; width: 31%; height: auto; border-radius: 50%; box-shadow: 0 0 0 9px var(--cream), var(--shadow-lg); transform: rotate(5deg); }
-.hero__blob {
-  position: absolute; inset: 20% 1% 0 -1%;
-  background: var(--sage);
-  border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%;
-  animation: blob 14s ease-in-out infinite;
-}
-.hero__blob::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: .35;
-  background-image: radial-gradient(var(--cream) 1.6px, transparent 1.8px);
-  background-size: 22px 22px;
-}
+.hero__logo { position: absolute; right: 3%; top: 8.6%; z-index: 2; width: 27%; height: auto; border-radius: 50%; box-shadow: 0 0 0 7px var(--paper), var(--shadow-lg); transform: rotate(5deg); }
 @keyframes blob {
   0%, 100% { border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%; }
   50% { border-radius: 56% 44% 52% 48% / 44% 56% 46% 54%; }
@@ -376,9 +383,20 @@ html:not(.js) .leash { display: none; }
 .sticker--b { bottom: 18%; right: -6%; animation-delay: -2s; }
 .sticker--c { bottom: 2%; left: 4%; animation-delay: -4s; }
 .hero .sticker { z-index: 4; }
-.hero .sticker--a { top: 17%; left: -10%; }
-.hero .sticker--b { bottom: auto; top: 44%; right: -8%; }
-.hero .sticker--c { bottom: 21%; left: -9%; }
+.hero .sticker--a { top: 29%; left: -9%; transform: none; }
+.hero .sticker--b { bottom: auto; top: 46%; right: max(-9%, min(-26px, (1200px - 100vw) * .42)); }
+.hero .sticker--c { bottom: 35%; left: -5%; }
+/* mniejsze zdjęcie = mniejsze etykiety, żeby nie wchodziły na Julkę i psy */
+@media (min-width: 861px) and (max-width: 1120px), (min-width: 861px) and (max-height: 740px) {
+  .hero .sticker { padding: 8px 13px; font-size: .8125rem; gap: 7px; }
+  .hero .sticker svg { width: 16px; height: 16px; }
+  .hero .sticker--a, .hero .sticker--c { left: max(-13%, -44px); }
+}
+@media (min-width: 1121px) and (max-height: 740px) {
+  .hero .sticker--a { left: -19%; }
+  .hero .sticker--b { right: max(-18%, min(-26px, (1200px - 100vw) * .42)); }
+  .hero .sticker--c { left: -16%; }
+}
 @keyframes fadeOnly { from { opacity: 0; } }
 @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 /* ---------- Marquee ---------- */
@@ -1130,6 +1148,8 @@ html:not(.js) .leash { display: none; }
 }
 @media (min-width: 700px) and (max-width: 860px) {
   .hero__grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 24px; align-items: start; }
+  .hero__leash-line { stroke-width: 11; }
+  .hero__leash-hook path { stroke-width: 2; }
   .hero__art { order: 0; max-width: none; justify-self: end; margin-top: clamp(96px, 16vw, 132px); }
 }
 
@@ -1139,7 +1159,7 @@ html:not(.js) .leash { display: none; }
   .hero, .phero { padding-top: 94px; }
   .hero__title { font-size: clamp(2.625rem, min(6vw, 11vh), 5rem); margin-bottom: 20px; }
   .hero__lead { margin-bottom: 24px; }
-  .hero__art { max-width: 70vh; }
+  .hero__art { max-width: 61vh; }
   .phero__title { font-size: clamp(2.375rem, min(5.2vw, 10vh), 4.25rem); }
   .phero__art { max-width: 58vh; }
 }
@@ -1148,7 +1168,10 @@ html:not(.js) .leash { display: none; }
 @media (max-width: 699px) {
   .hero { padding-top: 90px; }
   .hero__grid { gap: 10px; }
-  .hero__art { max-width: clamp(176px, 32svh, 262px); }
+  .hero__art { max-width: clamp(150px, 27.8svh, 236px); }
+  .hero { background: var(--cream); }
+  .hero__leash-line { stroke-width: 14; }
+  .hero__leash-hook path { stroke-width: 1.8; }
   .hero__copy { display: flex; flex-direction: column; }
   .hero__lead { display: contents; }
   .hero__lead strong { font-size: 1.125rem; line-height: 1.45; margin-bottom: 14px; }

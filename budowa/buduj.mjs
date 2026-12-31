@@ -108,7 +108,7 @@ const obraz = (plik, alt, { sizes, eager = false, w = 800, h = 1000, klasa = "" 
 const JULKA = "Julia Przewoźna stoi w lesie, przed nią siedzą dwa psy i patrzą na nią z uwagą";
 /* Pierwszy ekran: Julka i psy wycięte z tego samego zdjęcia, żeby „wychodziły” ponad łuk. */
 const WYCIETA = [360, 540, 720].map((n) => `/assets/zdjecia/julka-wycieta-${n}.webp ${n}w`).join(", ");
-const WYCIETA_ROZMIAR = rozmiary("(max-width: 860px) 180px, 300px");
+const WYCIETA_ROZMIAR = rozmiary("(max-width: 860px) 180px, 330px");
 const laptop = (opis) => `<div class="laptop"${opis ? ` role="img" aria-label="${esc(opis)}"` : ' aria-hidden="true"'}>
         <div class="laptop__screen">${PIES.replace('viewBox="0 0 400 420"', 'viewBox="62 52 256 192"')}<img src="/assets/logo-112.webp" width="112" height="112" alt=""></div>
         <div class="laptop__keys"></div>
@@ -470,9 +470,9 @@ strona({
       </ul>
     </div>
     <div class="hero__art" data-glebia>
-      <div class="hero__blob" aria-hidden="true"></div>
       <figure class="hero__photo"${przejscie("julka")}>
-        <div class="hero__arch"><img src="/assets/zdjecia/las-520.webp" srcset="/assets/zdjecia/las-520.webp 520w, /assets/zdjecia/las-1040.webp 1040w" sizes="${rozmiary("(max-width: 860px) 250px, 420px")}" width="1040" height="1320" alt="" fetchpriority="high"></div>
+        <div class="hero__arch"><img src="/assets/zdjecia/las-520.webp" srcset="/assets/zdjecia/las-520.webp 520w, /assets/zdjecia/las-1040.webp 1040w" sizes="${rozmiary("(max-width: 860px) 250px, 470px")}" width="1040" height="1320" alt="" fetchpriority="high"></div>
+        <svg class="hero__leash" viewBox="0 0 980 1260" aria-hidden="true"><path class="hero__leash-line" pathLength="1" d="M-36 930C-92 1006 -104 1148 -60 1152C-16 1156 -20 1030 -36 930V490A526 526 0 0 1 1016 490V926"/><g class="hero__leash-hook"><path d="M1001 926h30v17h-30zM1016 943v17"/><path d="M1038 988C1036 971 1028 960 1016 960C998 960 990 978 990 1000V1046C990 1066 1001 1079 1016 1079C1031 1079 1043 1066 1043 1046"/><path class="hero__leash-gate" d="M1043 1046L1031 990"/></g></svg>
         <img class="hero__julka" src="/assets/zdjecia/julka-wycieta-540.webp" srcset="${WYCIETA}" sizes="${WYCIETA_ROZMIAR}" width="720" height="1530" alt="${esc(JULKA)}" fetchpriority="high">
       </figure>
       <img class="hero__logo" src="/assets/logo-360.webp" srcset="/assets/logo-360.webp 360w, /assets/logo-720.webp 720w" sizes="(max-width: 860px) 100px, 172px" width="360" height="360" alt="Logo PSYjaciółka Julka: szkolenie i terapia behawioralna psów">
