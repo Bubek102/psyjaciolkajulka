@@ -310,7 +310,7 @@ ${zPsem ? '  <link rel="stylesheet" href="/pies.css">\n' : ""}${dane.length ? ` 
 ${typografia(gora(aktywna))}
 <main id="tresc">
 ${typografia(tresc)}
-${fab ? `<a class="fab" href="${ZAPISY.konsultacja}" ${zewn} aria-label="Umów się na konsultację w kalendarzu online">${ik("cal")}<span>Umów się</span></a>\n` : ""}</main>
+${fab ? `<a class="fab is-hidden" href="${ZAPISY.konsultacja}" ${zewn} aria-label="Umów się na konsultację w kalendarzu online">${ik("cal")}<span>Umów się</span></a>\n` : ""}</main>
 ${typografia(stopka())}
 ${IKONY}
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
@@ -445,7 +445,7 @@ strona({
         Rozwiązuję problemy na linii
         <span class="hero__pair"><span class="chip chip--dog">pies</span><svg class="hero__link" viewBox="0 0 80 20" aria-hidden="true"><path d="M2 10 C 20 -2, 60 22, 78 10"/></svg><i class="sr">–</i><span class="chip chip--human">człowiek</span></span>
       </h1>
-      <p class="hero__lead"><strong>Spokojny pies, szczęśliwy opiekun.</strong> Pomagam psom i ich opiekunom zrozumieć się nawzajem: bez krzyku, bez przemocy, za to z cierpliwością i konkretnym planem.</p>
+      <p class="hero__lead"><strong>Spokojny pies, szczęśliwy opiekun.</strong> <span>Pomagam psom i ich opiekunom zrozumieć się nawzajem: bez krzyku, bez przemocy, za to z cierpliwością i konkretnym planem.</span></p>
       <div class="drop drop--hero" data-drop>
         <div class="hero__actions">
           <a class="btn btn--accent btn--big drop__btn" href="/oferta" data-drop-btn="hero-oferta">Oferta i cennik ${ik("dol")}</a>

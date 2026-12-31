@@ -365,12 +365,16 @@
     var seen = hideWhenVisible.map(function () { return true; });
     var update = function () { el.classList.toggle(cls, seen.some(Boolean) === on); };
     hideWhenVisible.forEach(function (target, i) {
-      new IntersectionObserver(function (e) { seen[i] = e[0].isIntersecting; update(); }).observe(target);
+      // przycisk liczy się jako widoczny dopiero, gdy widać go prawie całego; sekcje od pierwszego piksela
+      var part = target.classList.contains("btn") ? .85 : 0;
+      new IntersectionObserver(function (e) {
+        e = e[e.length - 1]; seen[i] = part ? e.intersectionRatio >= part : e.isIntersecting; update();
+      }, { threshold: part }).observe(target);
     });
   };
   var fab = $(".fab"), bar = $(".bar"), contact = $("#kontakt"), foot = $(".footer");
-  if (hasIO && fab) watch(fab, [$(".hero__actions, .phero"), contact, foot].filter(Boolean), "is-hidden", true);
-  if (hasIO && bar) watch(bar, [$(".phero__actions"), $("#cena .booking__go"), contact, foot].filter(Boolean), "is-visible", false);
+  if (hasIO && fab) watch(fab, [$(".hero, .phero"), contact, foot].filter(Boolean), "is-hidden", true);
+  if (hasIO && bar) watch(bar, [$(".phero__actions .btn"), $("#cena .booking__go"), contact, foot].filter(Boolean), "is-visible", false);
 
   /* ---------- Pomiar zapisów ----------
      Tylko gdy ktoś zgodził się na statystyki (wtedy zgoda.js wczytuje Google Analytics). */
