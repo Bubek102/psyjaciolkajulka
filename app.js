@@ -74,9 +74,13 @@
 
   /* Lista z pierwszego ekranu otwiera się pod przyciskiem: dosuwamy stronę tak, żeby było ją widać,
      ale przycisk nigdy nie chowa się pod górnym paskiem. Liczymy docelową wysokość listy, nie czekając na animację. */
+  function floor() { // dolna granica widocznej części strony: okienko zgody zasłania to, co pod nim
+    var z = $("#zgoda");
+    return z && !z.hidden ? z.getBoundingClientRect().top : window.innerHeight;
+  }
   function bringIntoView(d) {
     var bottom = d.panel.getBoundingClientRect().top + $(".drop__inner", d.panel).scrollHeight;
-    var missing = bottom - window.innerHeight + 24;
+    var missing = bottom - floor() + 24;
     var room = d.btn.getBoundingClientRect().top - nav.offsetHeight - 20;
     var by = Math.min(missing, room);
     if (by > 0) window.scrollBy({ top: by, behavior: reduceMotion ? "auto" : "smooth" });
@@ -333,7 +337,7 @@
       out.appendChild(a);
       out.classList.add("is-ready");
       var above = out.firstChild.getBoundingClientRect().top - nav.offsetHeight - 30;
-      var below = a.getBoundingClientRect().bottom + 40 - window.innerHeight;
+      var below = a.getBoundingClientRect().bottom + 40 - floor();
       var by = above < 0 ? above : Math.max(0, Math.min(below, above));
       if (touched && by) window.scrollBy({ top: by, behavior: reduceMotion ? "auto" : "smooth" });
     });
