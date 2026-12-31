@@ -728,7 +728,7 @@ for (const u of USLUGI) {
       okruszki(["Strona główna", "/"], ["Oferta i cennik", "/oferta"], [u.nazwa, adresUslugi(u)]),
       pytaniaDane(u.pytania),
     ],
-    tresc: `<section class="phero phero--usluga">
+    tresc: `<section class="phero">
   <div class="hero__trail" aria-hidden="true"></div>
   <div class="wrap phero__grid">
     <div class="phero__copy">
@@ -736,12 +736,12 @@ for (const u of USLUGI) {
       <h1 class="phero__title">${esc(u.nazwa)}</h1>
       <p class="phero__kind">${esc(u.rodzaj)}</p>
       <p class="lead-in">${esc(u.lead)}</p>
-      <p>${esc(u.opis[0])}</p>
       <p class="phero__price"><b>${esc(u.ceny[0].kwota)}</b> <span>${esc(u.ceny[0].nazwa)}</span>${u.ceny.length > 1 ? ' <a class="link" href="#cena">Wszystkie ceny</a>' : ""}</p>
       <div class="phero__actions">
         <a class="btn btn--accent btn--big" ${zapis(u)}>${ik("cal")} ${esc(u.cta)}</a>
         <a class="btn btn--ghost btn--big" href="${KONTAKT.telefonLink}">${ik("phone")} ${KONTAKT.telefon}</a>
       </div>
+      <p class="phero__more">${esc(u.opis[0])}</p>
     </div>
     <figure class="photo ${u.zdjecie.rysunek ? "" : "photo--arch "}phero__art">
       <div class="phero__photo"${przejscie(u.id)}>${zdjecieUslugi(u, { sizes: "(max-width: 860px) 300px, 390px", eager: true })}</div>
