@@ -1251,7 +1251,9 @@ html:not(.js) .leash { display: none; }
   .faq__list details p { padding-right: 0; }
   .marquee { margin: -6px -10px 0; }
   .zgoda__btns { flex: 1; }
-  .zgoda__btns .btn { flex: 1; padding-inline: 12px; font-size: 1rem; }
+  .zgoda__btns .btn { flex: 1; min-height: 46px; padding: 8px 12px; font-size: .9375rem; }
+  .zgoda { padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); }
+  .zgoda__inner { gap: 10px; }
   .footer__bottom .jak-link { margin-left: 14px; }
 }
 

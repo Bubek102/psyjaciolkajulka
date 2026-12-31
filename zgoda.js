@@ -48,10 +48,10 @@
   pudlo.hidden = true;
   pudlo.innerHTML =
     '<div class="wrap zgoda__inner">' +
-      "<p>Chcę liczyć odwiedziny strony narzędziem Google Analytics. Włączę je tylko, jeśli się zgodzisz: wtedy przeglądarka zapisze pliki cookies Google. " +
-      '<a href="/polityka-prywatnosci#cookies">Więcej w polityce prywatności</a>.</p>' +
+      "<p>Czy mogę liczyć odwiedziny strony w&nbsp;Google Analytics? Jeśli się zgodzisz, przeglądarka zapisze pliki cookies Google. " +
+      '<a href="/polityka-prywatnosci#cookies">Polityka prywatności</a></p>' +
       '<div class="zgoda__btns">' +
-        '<button type="button" class="btn btn--accent" data-zgoda="tak">Zgadzam się</button>' +
+        '<button type="button" class="btn btn--ghost" data-zgoda="tak">Zgadzam się</button>' +
         '<button type="button" class="btn btn--ghost" data-zgoda="nie">Nie zgadzam się</button>' +
       "</div>" +
     "</div>";
@@ -69,6 +69,20 @@
     if (wczytane) location.reload();
   });
 
+  // Pytamy dopiero, gdy pierwszy ekran zejdzie z widoku: na telefonie okienko zasłaniałoby nagłówek i przycisk zapisu.
+  // Do tego czasu nic się nie wczytuje, więc czekanie niczego nie mierzy bez zgody.
+  function zapytaj() {
+    var start = document.querySelector(".hero, .phero");
+    var sprawdz = function () {
+      var minal = start ? start.getBoundingClientRect().bottom < window.innerHeight * .35 : window.scrollY > window.innerHeight * .5;
+      if (!minal) return;
+      window.removeEventListener("scroll", sprawdz);
+      if (!czytaj()) pudlo.hidden = false;
+    };
+    window.addEventListener("scroll", sprawdz, { passive: true });
+    requestAnimationFrame(sprawdz);
+  }
+
   Array.prototype.forEach.call(document.querySelectorAll("[data-zgoda-otworz]"), function (b) {
     b.addEventListener("click", function () {
       pudlo.hidden = false;
@@ -83,6 +97,6 @@
   } else {
     // Bez zgody nie zostaje żaden plik cookie Google, także po wycofaniu zgody.
     usunCiasteczka();
-    if (stan !== "nie" && naProdukcji) pudlo.hidden = false;
+    if (stan !== "nie" && naProdukcji) zapytaj();
   }
 })();
