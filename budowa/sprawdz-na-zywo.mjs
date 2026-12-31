@@ -55,7 +55,7 @@ if (zywa) {
     if (r.status !== 200) return;
     for (const [k, t] of Object.entries(await r.json())) wynik(Array.isArray(t), `kalendarz ${k}`, t === null ? "Cal.com nie odpowiedział" : t.length ? `najbliższy ${t[0]}` : "brak terminów, przycisk pyta o termin");
   });
-  for (const p of ["/budowa/dane.mjs", "/budowa/buduj.mjs", "/README.md", "/_dla-julki/"]) await proba(p, async () => { const r = await pobierz(p); wynik(r.status === 404, `${p} ukryty`, r.status === 404 ? "" : `kod ${r.status}`); });
+  for (const p of ["/budowa/dane.mjs", "/budowa/buduj.mjs", "/README.md", "/_dla-julki"]) await proba(p, async () => { const r = await pobierz(p); wynik(r.status === 404, `${p} ukryty`, r.status === 404 ? "" : `kod ${r.status}`); });
 }
 
 console.log(`${BAZA}: ${strony.length} stron, ${zasoby.size} plików, sprawdzeń ${ile}, błędów ${zle}`);

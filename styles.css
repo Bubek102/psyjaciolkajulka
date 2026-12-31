@@ -830,12 +830,14 @@ html:not(.js) .leash { display: none; }
 
 /* wiek szczeniaka */
 .age { margin-top: clamp(32px, 4vw, 52px); }
-.age__card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px clamp(28px, 5vw, 64px); align-items: center; padding: clamp(24px, 3.4vw, 38px) clamp(22px, 4vw, 48px); border-radius: var(--radius); background: var(--butter) url("/assets/paw-pattern.svg") right -30px center / 120px repeat-y; }
+.age__card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px clamp(28px, 5vw, 64px); align-items: start; padding: clamp(24px, 3.4vw, 38px) clamp(22px, 4vw, 48px); border-radius: var(--radius); background: var(--butter) url("/assets/paw-pattern.svg") right -12px top / 120px no-repeat round; }
 .age__card .h3 { margin: 0 0 10px; }
 .age__card p { margin: 0; }
 .age__card label { display: block; margin-bottom: 8px; font-weight: 700; }
 .age__card input { width: 100%; max-width: 280px; min-height: 52px; padding: 8px 16px; border: 1.5px solid var(--ink); border-radius: 14px; background: var(--paper); font: inherit; font-weight: 600; color: var(--ink); accent-color: var(--accent); }
-.age__card .age__out { min-height: 3.2em; margin-top: 12px; line-height: 1.6; }
+.age__card .age__out { max-width: 23rem; min-height: 3.2em; margin-top: 12px; line-height: 1.6; }
+/* bez daty nie ma wyniku, więc nie ma też pustego miejsca na wynik */
+.age__card .age__out:empty { min-height: 0; margin-top: 0; }
 .age__out b { font-family: var(--font-display); font-size: 1.1875rem; }
 
 /* ---------- Treść usługi ---------- */
@@ -899,7 +901,7 @@ html:not(.js) .leash { display: none; }
 .path h3 { font-family: var(--font-display); font-size: 1.3125rem; margin-bottom: 6px; }
 .path p { margin: 0; color: var(--ink-soft); }
 .voice { position: relative; padding: clamp(48px, 6vw, 84px) 0; background: #fbe3d3; }
-.voice::after { content: ""; position: absolute; inset: 0 0 0 auto; width: max(0px, calc(50vw - 380px)); background: url("/assets/paw-pattern.svg") right center / 150px repeat; }
+.voice::after { content: ""; position: absolute; inset: 0 0 0 auto; width: max(0px, calc(50vw - 380px)); background: url("/assets/paw-pattern.svg") left top / 150px repeat round; }
 .voice .quote { max-width: 900px; }
 .voice .quote--big figcaption { color: var(--accent-hover); }
 .voice__source { margin: 10px 0 0; font-size: .9375rem; color: var(--ink-soft); }
@@ -983,7 +985,7 @@ html:not(.js) .leash { display: none; }
 }
 .contact__card::before {
   content: ""; position: absolute; inset: 0; opacity: .35; mix-blend-mode: multiply;
-  background: url("/assets/paw-pattern.svg") center / 140px repeat;
+  background: url("/assets/paw-pattern.svg") center / 140px round;
 }
 .contact__card > * { position: relative; }
 .contact__card .h2 em { color: var(--ink); }
