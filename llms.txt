@@ -102,7 +102,6 @@ Spacery socjalizacyjno-komunikacyjne w każdą niedzielę. Niedzielny spacer w g
 | | Konsultacja behawioralna | Konsultacja online |
 |---|---|---|
 | Wybierz, jeśli | mieszkacie w Warszawie lub okolicy i chcesz, żebym zobaczyła psa tam, gdzie żyje | mieszkasz dalej albo wolisz rozmowę zdalną |
-| Cena | 350 zł za pierwszą, 250 zł za kolejną, pakiet 4 za 900 zł | 200 zł |
 | Czas | ok. 2 godzin | ok. 1,5 godziny |
 | Na czym pracujemy | wywiad i obserwacja psa w domu | wywiad i nagrania, które przygotujesz przed spotkaniem |
 | Po spotkaniu | pisemne podsumowanie i zalecenia w ciągu 3 dni | zalecenia i plan dalszej pracy |
@@ -112,8 +111,7 @@ Spacery socjalizacyjno-komunikacyjne w każdą niedzielę. Niedzielny spacer w g
 | | ALERT! Szczeniak na chacie! | Psie przedszkole |
 |---|---|---|
 | Wybierz, jeśli | chcesz programu tylko dla Was i startu we własnym domu | zależy Ci na nauce wśród innych szczeniąt |
-| Cena | 1080 zł, płatność w 2 ratach | 750 zł |
-| Spotkania | 6, czyli 180 zł za spotkanie | 8, czyli ok. 94 zł za spotkanie |
+| Spotkania | 6 | 8 |
 | Kto uczestniczy | tylko Wy | do 3 psów, dobranych pod wiek i temperament |
 | Gdzie | w domu, na spacerach i w mieście | stacjonarnie i w terenie, pierwsze spotkanie online |
 | Między spotkaniami | kontakt telefoniczny i nagrania instruktażowe | podsumowania zajęć i zadania domowe |
@@ -123,7 +121,6 @@ Spacery socjalizacyjno-komunikacyjne w każdą niedzielę. Niedzielny spacer w g
 | | Trening indywidualny | Posłuszeństwo podstawowe | Spacery grupowe |
 |---|---|---|---|
 | Wybierz, jeśli | chcesz planu ułożonego pod Was | chcesz uczyć psa skupienia wśród innych psów | Twój pies potrzebuje spokojnych psich znajomości |
-| Cena | 100 zł na start, potem 180 zł, pakiet 6 za 900 zł | 650 zł za cały kurs | 75 zł w pakiecie 4 za 300 zł, pojedynczo 90 zł |
 | Dla kogo | szczenięta, młode i dorosłe psy | psy od 5. miesiąca życia | psy, które wcześniej poznam na spotkaniu zapoznawczym, bez suk w trakcie cieczki |
 | Grupa | tylko Wy | 2–4 psy | 3–6 psów |
 | Czas | 60 minut, pierwsze spotkanie 30 minut | 7 spotkań po ok. 60 minut | ok. 1,5 godziny, w każdą niedzielę |
@@ -143,7 +140,7 @@ Spacery socjalizacyjno-komunikacyjne w każdą niedzielę. Niedzielny spacer w g
 
 **Dlaczego pierwsza konsultacja odbywa się w domu psa?** Bo tam najlepiej widać, jak pies naprawdę funkcjonuje na co dzień: układ przestrzeni, rutynę, relacje z domownikami i sytuacje, w których pojawia się napięcie. W gabinecie wielu z tych rzeczy po prostu nie zobaczę.
 
-**Ile kosztuje pierwsza konsultacja razem z dojazdem?** Pierwsza konsultacja kosztuje 350 zł i ma w cenie dojazd na terenie Warszawy. Poza Warszawą dojazd jest dodatkowo płatny: 2 zł za kilometr. Kolejna konsultacja to 250 zł za godzinę, a pakiet 4 konsultacji 900 zł.
+**Czy dojazd jest w cenie pierwszej konsultacji?** Tak, na terenie Warszawy. Poza Warszawą dojazd jest dodatkowo płatny: 2 zł za kilometr.
 
 **Jak przygotować się do konsultacji?** Zanotuj, kiedy pojawia się trudne zachowanie i jak często. Jeśli możesz, nagraj problematyczne sytuacje telefonem. To bardzo pomaga, szczególnie przy konsultacji online. Przyda się też informacja o zdrowiu psa i ostatnich wizytach u weterynarza.
 
@@ -151,7 +148,7 @@ Spacery socjalizacyjno-komunikacyjne w każdą niedzielę. Niedzielny spacer w g
 
 **Mój szczeniak skończył już 5 miesięcy. Co wybrać?** Kursy dla szczeniąt są dla psów, które w chwili zapisu nie skończyły 5. miesiąca życia. Ze starszym psem zapraszam na posłuszeństwo podstawowe albo trening indywidualny.
 
-**Mieszkam daleko od Warszawy. Czy mogę skorzystać z pomocy?** Tak. Konsultacja online przez Google Meet trwa ok. 1,5 godziny i kosztuje 200 zł. Możemy pracować razem, gdziekolwiek mieszkasz.
+**Mieszkam daleko od Warszawy. Czy mogę skorzystać z pomocy?** Tak. Konsultacja online przez Google Meet trwa ok. 1,5 godziny. Możemy pracować razem, gdziekolwiek mieszkasz.
 
 **Kiedy dostanę potwierdzenie terminu?** Po wybraniu terminu konsultacji lub treningu odpisuję w ciągu 24 godzin, a po zapisie na spacer grupowy w ciągu 48 godzin. Sprawdź też folder ze spamem.
 

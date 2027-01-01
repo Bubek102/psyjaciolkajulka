@@ -142,13 +142,11 @@ const naglowek = (nad, tytul, wstep = "", h = "h2") => `<div class="section__hea
     </div>`;
 
 const logoNapis = "<span><b>PSY</b>jaciółka <em>Julka</em></span>";
-/* Przycisk „Umów się” (górny pasek, menu telefonu i pływający) otwiera główną stronę kalendarza Julki ze wszystkimi zajęciami.
-   Na stronach kursów i spacerów jest tam „Zapisz się” i prowadzi prosto do zapisu na te zajęcia. */
-const przyciskGory = (u) => (u?.cta.startsWith("Zapisz")
-  ? { t: "Zapisz się", dlugo: u.cta, opis: `Zapisz się: ${u.nazwa}`, link: zapis(u) }
-  : { t: "Umów się", dlugo: "Umów się", opis: "Umów się: wybierz zajęcia w kalendarzu", link: `href="${ZAPISY.kalendarz}" ${zewn}` });
-const gora = (aktywna, u, doKontaktu) => {
-  const g = przyciskGory(u);
+/* „Umów się” w górnym pasku i menu telefonu na każdej stronie otwiera główną stronę kalendarza Julki ze wszystkimi zajęciami.
+   Przycisk pływający robi to samo, a na stronach kursów i spacerów prowadzi prosto do zapisu na te zajęcia. */
+const UMOW = { t: "Umów się", opis: "Umów się: wybierz zajęcia w kalendarzu", link: `href="${ZAPISY.kalendarz}" ${zewn}` };
+const plywajacy = (u) => (u?.cta.startsWith("Zapisz") ? { t: "Zapisz się", opis: `Zapisz się: ${u.nazwa}`, link: zapis(u) } : UMOW);
+const gora = (aktywna, doKontaktu) => {
   const l = (href, t, id) => `<a href="${href}"${aktywna === id ? ' aria-current="page"' : ""}>${t}</a>`;
   return `<a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="nav">
@@ -168,7 +166,7 @@ const gora = (aktywna, u, doKontaktu) => {
       ${l("/regulamin", "Regulamin", "regulamin")}
       ${l(doKontaktu, "Kontakt", "kontakt")}
     </nav>
-    <a class="btn btn--accent btn--small nav__cta" ${g.link} aria-label="${esc(g.opis)}">${g.t}</a>
+    <a class="btn btn--accent btn--small nav__cta" ${UMOW.link} aria-label="${esc(UMOW.opis)}">${UMOW.t}</a>
     <button type="button" class="nav__burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </div>
   <div class="mobile-menu" id="mobile-menu" hidden>
@@ -181,7 +179,7 @@ const gora = (aktywna, u, doKontaktu) => {
     <a href="/psia-wiedza">Psia wiedza</a>
     <a href="/regulamin">Regulamin</a>
     <a href="${doKontaktu}">Kontakt</a>
-    <a class="btn btn--accent btn--big" ${g.link}>${ik("cal")} ${esc(g.dlugo)}</a>
+    <a class="btn btn--accent btn--big" ${UMOW.link}>${ik("cal")} ${UMOW.t}</a>
     <a class="btn btn--ghost btn--big" href="${KONTAKT.telefonLink}">${ik("phone")} ${KONTAKT.telefon}</a>
   </div>
 </header>`;
@@ -314,10 +312,10 @@ ${noindex ? '  <meta name="robots" content="noindex, follow">\n' : `  <meta name
 ${preload ? `  ${preload}\n` : ""}  <link rel="stylesheet" href="/styles.css">
 ${zPsem ? '  <link rel="stylesheet" href="/pies.css">\n' : ""}${dane.length ? `  <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": dane })}</script>\n` : ""}</head>
 <body${klasa ? ` class="${klasa}"` : ""}>
-${typografia(gora(aktywna, doZapisu, tresc.includes('id="kontakt"') ? "#kontakt" : "/#kontakt"))}
+${typografia(gora(aktywna, tresc.includes('id="kontakt"') ? "#kontakt" : "/#kontakt"))}
 <main id="tresc">
 ${typografia(tresc)}
-${fab ? `<a class="fab is-hidden" ${przyciskGory(doZapisu).link} aria-label="${esc(przyciskGory(doZapisu).opis)}">${ik("cal")}<span>${przyciskGory(doZapisu).t}</span></a>\n` : ""}</main>
+${fab ? `<a class="fab is-hidden" ${plywajacy(doZapisu).link} aria-label="${esc(plywajacy(doZapisu).opis)}">${ik("cal")}<span>${plywajacy(doZapisu).t}</span></a>\n` : ""}</main>
 ${typografia(stopka())}
 ${IKONY}
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
@@ -441,11 +439,12 @@ const KARTY = [
   { kadr: "78%", zdj: usluga("posluszenstwo-podstawowe").zdjecie, t: "Chcecie się uczyć i spacerować", o: "Przywołanie, luźna smycz, skupienie i dobre psie relacje. Sam na sam albo w małej grupie." },
 ];
 /* Wiersze cen na kartach strony głównej. Układ i zapis cen ustaliła Julka (01.2027), na /oferta i stronach usług jest pełny cennik. */
+const uwaga = (u) => (u.uwaga ? `<p class="alert">${ik("uwaga")}<span>${esc(u.uwaga)}</span></p>` : "");
 const wierszKarty = (href, szczek, nazwa, { cena, za = "", pod = [] }) => `<li><a href="${href}" data-bark="${esc(szczek)}"><span>${esc(nazwa)}</span><b>${esc(cena)}${za ? ` <small>${esc(za)}</small>` : ""}</b></a>${pod.map((t) => `<p>${esc(t)}</p>`).join("")}</li>`;
 const wierszeKarty = (u) => wierszKarty(adresUslugi(u), u.szczek, u.nazwa, u.naGlownej || { cena: u.cenaMenu })
   + (u.id === "konsultacja-behawioralna" ? wierszKarty(`${adresUslugi(u)}#cena`, u.szczek, "Kolejna konsultacja", { cena: u.ceny[1].kwota }) : "");
 // w doborze cena stoi sama, więc spacery zostają przy „od 75 zł” (75 zł jest tylko w pakiecie)
-const cenaNaGlownej = (u) => (u.naGlownej && !u.cenaMenu.startsWith("od ") ? `${u.naGlownej.cena} ${u.naGlownej.za}` : u.cenaMenu);
+const cenaNaGlownej = (u) => u.naGlownej?.krotko || u.cenaMenu;
 const ILE_CEN_NA_GLOWNEJ = { "konsultacja-behawioralna": 2, "spacery-grupowe": 2 };
 const UJECIA = [["trening-indywidualny", "Trening indywidualny"], ["psie-przedszkole", "Psie przedszkole"]];
 
@@ -523,6 +522,7 @@ strona({
         <ul class="card__list">${g.uslugi.map(usluga).map(wierszeKarty).join("")}</ul>
       </article>`).join("\n      ")}
     </div>
+    ${USLUGI.filter((u) => u.polecam).map((u) => `<div class="cards__note reveal"><p><b>${esc(u.nazwa)}: ${esc(u.polecam.tytul[0].toLowerCase() + u.polecam.tytul.slice(1))}</b> ${esc(u.polecam.tekst)}</p>${uwaga(u)}</div>`).join("")}
     <div class="offer__all reveal">
       <figure class="quote quote--mini">
         <blockquote><p>„${esc(OPINIE[OPINIE_GLOWNA.przyCenach].tekst)}”</p></blockquote>
@@ -656,7 +656,6 @@ ${MIEJSCA.map((m) => m.punkty.map(([x, y]) => `  <g class="pin pin--${m.id}" tra
         </ul>
       </div>
     </section>`;
-const uwaga = (u) => (u.uwaga ? `<p class="alert">${ik("uwaga")}<span>${esc(u.uwaga)}</span></p>` : "");
 const IKONA_GRUPY = { zachowanie: "heart", szczeniak: "sprout", nauka: "paw" };
 
 strona({
