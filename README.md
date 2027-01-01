@@ -13,7 +13,8 @@ Cena zmieniona w `dane.mjs` trafia naraz na stronę główną, do cennika, na po
 
 - rozwijana oferta jest bez cen, a strona usługi ma jeden cennik w sekcji „Cena i zapisy” (bez kwot w opisach i pytaniach),
 - karta na stronie głównej może pokazywać cenę inaczej niż cennik: pole `naGlownej` (szczeniak: 180 zł za spotkanie, spacery: 75 zł w pakiecie),
-- „Umów się” w górnym pasku otwiera główną stronę kalendarza (`ZAPISY.kalendarz`).
+- porównania i pytania na `/oferta` też są bez cen, bo cennik stoi na tej samej stronie,
+- „Umów się” w górnym pasku i menu telefonu na każdej stronie otwiera główną stronę kalendarza (`ZAPISY.kalendarz`).
 
 **Nie poprawiaj ręcznie plików `*.html`** (poza `budowa/polityka.html` i `budowa/regulamin.html`): następne zbudowanie je nadpisze.
 

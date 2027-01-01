@@ -40,25 +40,23 @@ export const GRUPY = [
 ];
 
 /* Porównania pod grupami na /oferta. Kolejność kolumn = kolejność usług w „uslugi”. */
+/* Porównania na /oferta są bez cen, bo cennik stoi tuż nad nimi (prośba Julki o niepowtarzanie cen). */
 export const POROWNANIA = {
   zachowanie: { tytul: "W domu czy online?", uslugi: ["konsultacja-behawioralna", "konsultacja-online"], wiersze: [
     ["Wybierz, jeśli", "mieszkacie w Warszawie lub okolicy i chcesz, żebym zobaczyła psa tam, gdzie żyje", "mieszkasz dalej albo wolisz rozmowę zdalną"],
-    ["Cena", "350 zł za pierwszą, 250 zł za kolejną, pakiet 4 za 900 zł", "200 zł"],
     ["Czas", "ok. 2 godzin", "ok. 1,5 godziny"],
     ["Na czym pracujemy", "wywiad i obserwacja psa w domu", "wywiad i nagrania, które przygotujesz przed spotkaniem"],
     ["Po spotkaniu", "pisemne podsumowanie i zalecenia w ciągu 3 dni", "zalecenia i plan dalszej pracy"],
   ] },
   szczeniak: { tytul: "Kurs indywidualny czy przedszkole?", uslugi: ["szczeniak-na-chacie", "psie-przedszkole"], wiersze: [
     ["Wybierz, jeśli", "chcesz programu tylko dla Was i startu we własnym domu", "zależy Ci na nauce wśród innych szczeniąt"],
-    ["Cena", "1080 zł, płatność w 2 ratach", "750 zł"],
-    ["Spotkania", "6, czyli 180 zł za spotkanie", "8, czyli ok. 94 zł za spotkanie"],
+    ["Spotkania", "6", "8"],
     ["Kto uczestniczy", "tylko Wy", "do 3 psów, dobranych pod wiek i temperament"],
     ["Gdzie", "w domu, na spacerach i w mieście", "stacjonarnie i w terenie, pierwsze spotkanie online"],
     ["Między spotkaniami", "kontakt telefoniczny i nagrania instruktażowe", "podsumowania zajęć i zadania domowe"],
   ] },
   nauka: { tytul: "Trening, kurs czy spacery?", uslugi: ["trening-indywidualny", "posluszenstwo-podstawowe", "spacery-grupowe"], wiersze: [
     ["Wybierz, jeśli", "chcesz planu ułożonego pod Was", "chcesz uczyć psa skupienia wśród innych psów", "Twój pies potrzebuje spokojnych psich znajomości"],
-    ["Cena", "100 zł na start, potem 180 zł, pakiet 6 za 900 zł", "650 zł za cały kurs", "75 zł w pakiecie 4 za 300 zł, pojedynczo 90 zł"],
     ["Dla kogo", "szczenięta, młode i dorosłe psy", "psy od 5. miesiąca życia", "psy, które wcześniej poznam na spotkaniu zapoznawczym, bez suk w trakcie cieczki"],
     ["Grupa", "tylko Wy", "2–4 psy", "3–6 psów"],
     ["Czas", "60 minut, pierwsze spotkanie 30 minut", "7 spotkań po ok. 60 minut", "ok. 1,5 godziny, w każdą niedzielę"],
@@ -78,7 +76,7 @@ export const MIEJSCA = [
 export const DLA_KOGO_KONSULTACJA = "Dla opiekunów, którzy chcą lepiej zrozumieć swojego psa, jego potrzeby i zachowania, także te trudne, jak lęk, reaktywność, agresja czy problemy z zostawaniem samemu, oraz dla tych, którzy po prostu chcą lepiej poznać i świadomie wspierać swojego psa.";
 
 /* Strony usług mają jeden cennik, w sekcji „Cena i zapisy” (prośba Julki). Dlatego w pytaniach i opisach usług nie podajemy kwot.
-   cenaMenu: krótka cena na listach. naGlownej: inny zapis ceny na karcie strony głównej.
+   cenaMenu: krótka cena na listach. naGlownej: inny zapis ceny na karcie strony głównej (krotko: w doborze zajęć na tej stronie).
    dopisek: druga linijka ceny. uwaga: ważna informacja widoczna na /oferta i na stronie usługi. */
 export const USLUGI = [
   {
@@ -178,7 +176,7 @@ export const USLUGI = [
     rodzaj: "Kurs indywidualny dla szczeniąt do 5. miesiąca",
     skrot: "Sześć indywidualnych spotkań w domu i na spacerach, program tylko dla Was.",
     cenaMenu: "1080 zł",
-    naGlownej: { cena: "180 zł", za: "za spotkanie", pod: ["Cały kurs – 1080 zł"] },
+    naGlownej: { cena: "180 zł", za: "za spotkanie", krotko: "180 zł za spotkanie", pod: ["Cały kurs – 1080 zł"] },
     ikona: "sprout",
     naklejki: [["heart", "program tylko dla Was"], ["phone", "kontakt telefoniczny"]],
     szczek: "Jestem malutki!",
@@ -359,7 +357,7 @@ export const USLUGI = [
     nazwa: "Spacery grupowe",
     rodzaj: "Spacery socjalizacyjno-komunikacyjne w każdą niedzielę",
     skrot: "Niedzielny spacer w grupie 3–6 psów. Uczymy się spokoju i czytania psich sygnałów.",
-    cenaMenu: "od 75 zł",
+    cenaMenu: "75 zł w pakiecie",
     naGlownej: { cena: "75 zł", za: "za spacer", pod: ["W pakiecie 4 spotkań za 300 zł, do wykorzystania w ciągu 3 miesięcy.", "Cena pojedynczego spaceru poza pakietem – 90 zł."] },
     uwaga: "Suki w trakcie cieczki nie mogą uczestniczyć w spacerach grupowych.",
     polecam: { tytul: "Dlaczego polecam pakiet?", tekst: "Regularność w tego typu zajęciach ma ogromne znaczenie. Dzięki stałemu składowi psiaki mogą rozwijać swoje relacje, lepiej się poznawać i coraz sprawniej komunikować, zamiast co tydzień spotykać zupełnie nowe psy. Zależy mi na zachowaniu harmonii i właśnie takiej formule spotkań." },
@@ -472,11 +470,11 @@ export const FAQ_GLOWNA = [
 
 export const FAQ = [
   { p: "Dlaczego pierwsza konsultacja odbywa się w domu psa?", o: "Bo tam najlepiej widać, jak pies naprawdę funkcjonuje na co dzień: układ przestrzeni, rutynę, relacje z domownikami i sytuacje, w których pojawia się napięcie. W gabinecie wielu z tych rzeczy po prostu nie zobaczę." },
-  { p: "Ile kosztuje pierwsza konsultacja razem z dojazdem?", o: "Pierwsza konsultacja kosztuje 350 zł i ma w cenie dojazd na terenie Warszawy. Poza Warszawą dojazd jest dodatkowo płatny: 2 zł za kilometr. Kolejna konsultacja to 250 zł za godzinę, a pakiet 4 konsultacji 900 zł." },
+  { p: "Czy dojazd jest w cenie pierwszej konsultacji?", o: "Tak, na terenie Warszawy. Poza Warszawą dojazd jest dodatkowo płatny: 2 zł za kilometr." },
   { p: "Jak przygotować się do konsultacji?", o: "Zanotuj, kiedy pojawia się trudne zachowanie i jak często. Jeśli możesz, nagraj problematyczne sytuacje telefonem. To bardzo pomaga, szczególnie przy konsultacji online. Przyda się też informacja o zdrowiu psa i ostatnich wizytach u weterynarza." },
   { p: "Mój pies reaguje agresją albo lękiem. Od czego zacząć?", o: "Od konsultacji behawioralnej. Trening, kursy i spacery grupowe służą nauce współpracy i nie są miejscem na pracę z silną agresją czy lękiem. Kiedy poznamy przyczynę, wspólnie wybierzemy dalszą formę pracy." },
   { p: "Mój szczeniak skończył już 5 miesięcy. Co wybrać?", o: "Kursy dla szczeniąt są dla psów, które w chwili zapisu nie skończyły 5. miesiąca życia. Ze starszym psem zapraszam na posłuszeństwo podstawowe albo trening indywidualny." },
-  { p: "Mieszkam daleko od Warszawy. Czy mogę skorzystać z pomocy?", o: "Tak. Konsultacja online przez Google Meet trwa ok. 1,5 godziny i kosztuje 200 zł. Możemy pracować razem, gdziekolwiek mieszkasz." },
+  { p: "Mieszkam daleko od Warszawy. Czy mogę skorzystać z pomocy?", o: "Tak. Konsultacja online przez Google Meet trwa ok. 1,5 godziny. Możemy pracować razem, gdziekolwiek mieszkasz." },
   { p: "Kiedy dostanę potwierdzenie terminu?", o: "Po wybraniu terminu konsultacji lub treningu odpisuję w ciągu 24 godzin, a po zapisie na spacer grupowy w ciągu 48 godzin. Sprawdź też folder ze spamem." },
 ];
 
