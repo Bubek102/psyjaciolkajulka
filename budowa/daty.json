@@ -1,47 +1,47 @@
 {
  "/": {
-  "odcisk": "46592e514b02",
-  "data": "2026-12-31"
+  "odcisk": "151f2121d414",
+  "data": "2027-01-01"
  },
  "/oferta": {
-  "odcisk": "8ebb38d9d711",
-  "data": "2026-12-31"
+  "odcisk": "250055ec28a2",
+  "data": "2027-01-01"
  },
  "/oferta/konsultacja-behawioralna": {
-  "odcisk": "f987b5e76255",
-  "data": "2026-12-31"
+  "odcisk": "bf57f828235a",
+  "data": "2027-01-01"
  },
  "/oferta/konsultacja-online": {
-  "odcisk": "532f07db3cb4",
-  "data": "2026-12-31"
+  "odcisk": "4235d7c7e64c",
+  "data": "2027-01-01"
  },
  "/oferta/szczeniak-na-chacie": {
-  "odcisk": "4c1136041304",
-  "data": "2026-12-31"
+  "odcisk": "3fdf12009ca9",
+  "data": "2027-01-01"
  },
  "/oferta/psie-przedszkole": {
-  "odcisk": "e0a5ea52c027",
-  "data": "2026-12-31"
+  "odcisk": "a562adf62664",
+  "data": "2027-01-01"
  },
  "/oferta/trening-indywidualny": {
-  "odcisk": "b62e73d71e2d",
-  "data": "2026-12-31"
+  "odcisk": "95966de0dfbe",
+  "data": "2027-01-01"
  },
  "/oferta/posluszenstwo-podstawowe": {
-  "odcisk": "4f074e024f79",
-  "data": "2026-12-31"
+  "odcisk": "6e0f0876278f",
+  "data": "2027-01-01"
  },
  "/oferta/spacery-grupowe": {
-  "odcisk": "316d70b98057",
-  "data": "2026-12-31"
+  "odcisk": "d3cc00153873",
+  "data": "2027-01-01"
  },
  "/o-mnie": {
   "odcisk": "873472ba5d51",
   "data": "2026-12-31"
  },
  "/opinie": {
-  "odcisk": "16c34ff6e1aa",
-  "data": "2026-12-31"
+  "odcisk": "749ac62a4567",
+  "data": "2027-01-01"
  },
  "/psia-wiedza": {
   "odcisk": "8693459311e1",
@@ -56,7 +56,11 @@
   "data": "2026-12-30"
  },
  "dane oferty": {
-  "odcisk": "36c23ed1e104",
-  "data": "2026-12-30"
+  "odcisk": "8227e57d9d5a",
+  "data": "2027-01-01"
+ },
+ "/regulamin": {
+  "odcisk": "fb7128c73cba",
+  "data": "2027-01-01"
  }
 }
