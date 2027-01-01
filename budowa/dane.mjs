@@ -23,6 +23,7 @@ export const HASLA = ["spokojny pies, szczęśliwy opiekun", "bez krzyku", "bez 
 
 /* Linki do zapisów. Nowy formularz Google = podmiana jednej linijki tutaj. */
 export const ZAPISY = {
+  kalendarz: "https://cal.com/psyjaciolka-julka?redirect=false", // wszystkie zajęcia: przycisk „Umów się” w górnym pasku
   konsultacja: "https://cal.com/psyjaciolka-julka/konsultacja-behawioralna",
   online: "https://cal.com/psyjaciolka-julka/konsultacjaonline",
   trening: "https://cal.com/psyjaciolka-julka/trening-indywidualny",
@@ -57,8 +58,8 @@ export const POROWNANIA = {
   ] },
   nauka: { tytul: "Trening, kurs czy spacery?", uslugi: ["trening-indywidualny", "posluszenstwo-podstawowe", "spacery-grupowe"], wiersze: [
     ["Wybierz, jeśli", "chcesz planu ułożonego pod Was", "chcesz uczyć psa skupienia wśród innych psów", "Twój pies potrzebuje spokojnych psich znajomości"],
-    ["Cena", "100 zł na start, potem 180 zł, pakiet 6 za 900 zł", "650 zł za cały kurs", "90 zł, pakiet 4 za 300 zł"],
-    ["Dla kogo", "szczenięta, młode i dorosłe psy", "psy od 5. miesiąca życia", "psy, które wcześniej poznam na spotkaniu zapoznawczym"],
+    ["Cena", "100 zł na start, potem 180 zł, pakiet 6 za 900 zł", "650 zł za cały kurs", "75 zł w pakiecie 4 za 300 zł, pojedynczo 90 zł"],
+    ["Dla kogo", "szczenięta, młode i dorosłe psy", "psy od 5. miesiąca życia", "psy, które wcześniej poznam na spotkaniu zapoznawczym, bez suk w trakcie cieczki"],
     ["Grupa", "tylko Wy", "2–4 psy", "3–6 psów"],
     ["Czas", "60 minut, pierwsze spotkanie 30 minut", "7 spotkań po ok. 60 minut", "ok. 1,5 godziny, w każdą niedzielę"],
     ["Gdzie", "park na Mokotowie albo u Was w domu", "park na Mokotowie, przy złej pogodzie sala", "Wał Zawadowski"],
@@ -73,6 +74,12 @@ export const MIEJSCA = [
   { id: "online", ikona: "video", punkty: [], t: "Online", o: "[Konsultacje przez Google Meet](/oferta/konsultacja-online), gdziekolwiek mieszkasz." },
 ];
 
+/* Tekst od Julki (01.2027): „Dla kogo” na stronie konsultacji i opis pierwszej karty na stronie głównej. */
+export const DLA_KOGO_KONSULTACJA = "Dla opiekunów, którzy chcą lepiej zrozumieć swojego psa, jego potrzeby i zachowania, także te trudne, jak lęk, reaktywność, agresja czy problemy z zostawaniem samemu, oraz dla tych, którzy po prostu chcą lepiej poznać i świadomie wspierać swojego psa.";
+
+/* Strony usług mają jeden cennik, w sekcji „Cena i zapisy” (prośba Julki). Dlatego w pytaniach i opisach usług nie podajemy kwot.
+   cenaMenu: krótka cena na listach. naGlownej: inny zapis ceny na karcie strony głównej.
+   dopisek: druga linijka ceny. uwaga: ważna informacja widoczna na /oferta i na stronie usługi. */
 export const USLUGI = [
   {
     id: "konsultacja-behawioralna",
@@ -85,15 +92,14 @@ export const USLUGI = [
     szczek: "Pogadamy?",
     seoTytul: "Behawiorystka psów Warszawa: konsultacja w domu, 350 zł",
     wSkrocie: [
-      ["Dla kogo", "psy z lękiem, agresją, niszczeniem i innymi trudnymi zachowaniami"],
+      ["Dla kogo", DLA_KOGO_KONSULTACJA],
       ["Gdzie", "w Waszym domu, Warszawa i okolice"],
       ["Ile trwa", "ok. 2 godzin"],
       ["Co dostajesz", "plan pracy i pisemne podsumowanie w ciągu 3 dni"],
     ],
     pytania: [
-      { p: "Ile kosztuje konsultacja behawioralna psa w Warszawie?", o: "U mnie pierwsza konsultacja kosztuje 350 zł. W cenie jest dojazd na terenie Warszawy, spotkanie trwające ok. 2 godzin oraz pisemne podsumowanie i zalecenia w ciągu 3 dni. Kolejna konsultacja to 250 zł za godzinę, a pakiet 4 konsultacji 900 zł." },
       { p: "Ile konsultacji będzie potrzebował mój pies?", o: "To zależy od problemu, postępów i tempa pracy psa. Najczęściej po około dwóch tygodniach rekomenduję kolejne spotkanie. W pakiecie widujemy się zazwyczaj co tydzień lub co dwa tygodnie." },
-      { p: "Czy przyjeżdżasz poza Warszawę?", o: "Tak. Dojazd poza Warszawą jest dodatkowo płatny: 2 zł za kilometr. Jeśli mieszkasz daleko, wybierz [konsultację online](/oferta/konsultacja-online)." },
+      { p: "Czy przyjeżdżasz poza Warszawę?", o: "Tak. Dojazd poza Warszawą jest dodatkowo płatny, a stawkę za kilometr znajdziesz przy cenach. Jeśli mieszkasz daleko, wybierz [konsultację online](/oferta/konsultacja-online)." },
     ],
     opisSeo: "Konsultacja behawioralna psa w Twoim domu w Warszawie: ok. 2 godzin, plan pracy i pisemne podsumowanie. Pierwsza wizyta 350 zł z dojazdem, pakiet 4 spotkań 900 zł.",
     lead: "Współpracę zawsze zaczynam od konsultacji w domu, gdzie mieszka psiak.",
@@ -140,7 +146,6 @@ export const USLUGI = [
       ["Co dostajesz", "analizę nagrań, zalecenia i plan dalszej pracy"],
     ],
     pytania: [
-      { p: "Ile kosztuje konsultacja online z behawiorystką?", o: "200 zł za ok. 1,5 godziny rozmowy przez Google Meet. W cenie jest wcześniejsza analiza nagrań, indywidualne zalecenia i plan dalszej pracy." },
       { p: "Czy konsultacja online z behawiorystką ma sens?", o: "Tak. Sprawdza się przy problemach behawioralnych, w codziennym wychowaniu psa i przed pojawieniem się szczeniaka w domu. Pracujemy na nagraniach, dlatego potrzebne jest zaangażowanie z Waszej strony." },
       { p: "Jakie nagrania przygotować?", o: "Konkretne sytuacje lub zachowania psa, o których chcesz porozmawiać. Do tego poproszę o dokładny opis problemu w formularzu zgłoszeniowym. Nagrania analizuję przed spotkaniem." },
       { p: "Jak dostanę link do spotkania?", o: "Wysyłam go mailem. Rozmawiamy przez Google Meet." },
@@ -173,6 +178,7 @@ export const USLUGI = [
     rodzaj: "Kurs indywidualny dla szczeniąt do 5. miesiąca",
     skrot: "Sześć indywidualnych spotkań w domu i na spacerach, program tylko dla Was.",
     cenaMenu: "1080 zł",
+    naGlownej: { cena: "180 zł", za: "za spotkanie", pod: ["Cały kurs – 1080 zł"] },
     ikona: "sprout",
     naklejki: [["heart", "program tylko dla Was"], ["phone", "kontakt telefoniczny"]],
     szczek: "Jestem malutki!",
@@ -185,8 +191,8 @@ export const USLUGI = [
     ],
     pytania: [
       { p: "Czym kurs indywidualny różni się od psiego przedszkola?", o: "Kurs indywidualny to 6 spotkań tylko dla Was: zaczynamy w Twoim domu, a program dopasowuję do Waszego tempa. [Psie przedszkole](/oferta/psie-przedszkole) to 8 spotkań w grupie do 3 psów, z nauką wśród innych szczeniąt." },
-      { p: "Czy mogę zapłacić w ratach?", o: "Tak. Cały kurs kosztuje 1080 zł i możesz zapłacić w 2 ratach." },
-      { p: "Czy mogę umówić tylko jedno spotkanie?", o: "Tak. Pierwsza konsultacja domowa (2 godziny) kosztuje 300 zł, a każde kolejne spotkanie (1 godzina) 180 zł. Największą wartość daje jednak regularna, zaplanowana współpraca." },
+      { p: "Czy mogę zapłacić w ratach?", o: "Tak, płatność za cały kurs możesz rozłożyć na 2 raty." },
+      { p: "Czy mogę umówić tylko jedno spotkanie?", o: "Tak. Możesz umówić samą pierwszą konsultację domową (2 godziny) albo pojedyncze spotkania (1 godzina). Największą wartość daje jednak regularna, zaplanowana współpraca." },
       { p: "Gdzie odbywa się kurs dla szczeniaka?", o: "W Warszawie. Zaczynamy od dwugodzinnej konsultacji w Twoim domu, a kolejne spotkania planujemy według Waszych potrzeb: w domu, na spacerach i w mieście." },
     ],
     opisSeo: "Indywidualny kurs dla szczeniaka w Warszawie: 6 spotkań, start od dwugodzinnej konsultacji w domu, materiały i kontakt telefoniczny. 1080 zł, płatność w 2 ratach.",
@@ -234,7 +240,6 @@ export const USLUGI = [
       ["Co dostajesz", "podsumowania zajęć, zadania domowe i dyplom"],
     ],
     pytania: [
-      { p: "Ile kosztuje psie przedszkole w Warszawie?", o: "U mnie cały kurs kosztuje 750 zł. To 8 spotkań w grupie do 3 psów, czyli ok. 94 zł za spotkanie. W cenie są podsumowania zajęć, zadania domowe i dyplom." },
       { p: "Kiedy startuje nowa grupa psiego przedszkola?", o: "Nowe grupy tworzę raz w miesiącu. Trwa nabór, więc wystarczy, że wypełnisz formularz zapisu." },
       { p: "Ile psów jest w grupie?", o: "Maksymalnie 3. Grupę dobieram pod wiek i temperament psów." },
       { p: "Do jakiego wieku można zapisać szczeniaka?", o: "Szczeniak w chwili zapisu nie może mieć skończonego 5. miesiąca życia. Dla starszych psów mam [posłuszeństwo podstawowe](/oferta/posluszenstwo-podstawowe)." },
@@ -280,7 +285,6 @@ export const USLUGI = [
       ["Co dostajesz", "plan dopasowany do Was i ćwiczenia do samodzielnej pracy"],
     ],
     pytania: [
-      { p: "Ile kosztuje indywidualny trening psa?", o: "Spotkanie zapoznawcze (30 minut) kosztuje 100 zł, pojedynczy trening (60 minut) 180 zł, a pakiet 6 treningów 900 zł, czyli 150 zł za trening." },
       { p: "Gdzie w Warszawie odbywają się treningi?", o: "W parku na Mokotowie, więc pies od razu ćwiczy wśród bodźców i rozproszeń. Możliwe są też treningi u Was w domu." },
       { p: "Czy dorosły pies może się jeszcze nauczyć?", o: "Tak, na naukę nigdy nie jest za późno. Zajęcia są dla szczeniąt, młodych psów i dorosłych." },
       { p: "Jak często się spotykać?", o: "Najlepiej 1–2 razy w tygodniu, bo kluczowa jest systematyczność. Po zajęciach dostajesz ćwiczenia do samodzielnej pracy." },
@@ -326,7 +330,6 @@ export const USLUGI = [
       ["Co dostajesz", "podsumowania zajęć, zadania domowe i dyplom"],
     ],
     pytania: [
-      { p: "Ile kosztuje kurs posłuszeństwa dla psa w Warszawie?", o: "U mnie cały kurs kosztuje 650 zł. To 7 spotkań po ok. 60 minut w grupie 2–4 psów, z podsumowaniami zajęć, zadaniami domowymi i dyplomem." },
       { p: "Od jakiego wieku można zacząć kurs posłuszeństwa?", o: "Od 5. miesiąca życia. Dla młodszych psów mam [psie przedszkole](/oferta/psie-przedszkole) i [kurs indywidualny dla szczeniąt](/oferta/szczeniak-na-chacie)." },
       { p: "Gdzie odbywają się zajęcia i co, jeśli pada?", o: "Głównie w terenie, w parku na warszawskim Mokotowie, a przy złej pogodzie w sali. Spotkanie wprowadzające jest online." },
       { p: "Mój pies reaguje agresją na inne psy. Czy to kurs dla niego?", o: "Przy agresji lub lęku zacznij od [konsultacji behawioralnej](/oferta/konsultacja-behawioralna). Kiedy poznamy przyczynę, wspólnie wybierzemy dalszą formę pracy." },
@@ -356,7 +359,10 @@ export const USLUGI = [
     nazwa: "Spacery grupowe",
     rodzaj: "Spacery socjalizacyjno-komunikacyjne w każdą niedzielę",
     skrot: "Niedzielny spacer w grupie 3–6 psów. Uczymy się spokoju i czytania psich sygnałów.",
-    cenaMenu: "90 zł",
+    cenaMenu: "od 75 zł",
+    naGlownej: { cena: "75 zł", za: "za spacer", pod: ["W pakiecie 4 spotkań za 300 zł, do wykorzystania w ciągu 3 miesięcy.", "Cena pojedynczego spaceru poza pakietem – 90 zł."] },
+    uwaga: "Suki w trakcie cieczki nie mogą uczestniczyć w spacerach grupowych.",
+    polecam: { tytul: "Dlaczego polecam pakiet?", tekst: "Regularność w tego typu zajęciach ma ogromne znaczenie. Dzięki stałemu składowi psiaki mogą rozwijać swoje relacje, lepiej się poznawać i coraz sprawniej komunikować, zamiast co tydzień spotykać zupełnie nowe psy. Zależy mi na zachowaniu harmonii i właśnie takiej formule spotkań." },
     ikona: "slonce",
     naklejki: [["slonce", "w każdą niedzielę"], ["grupa", "3–6 psów"]],
     szczek: "Idziemy?!",
@@ -369,11 +375,12 @@ export const USLUGI = [
     ],
     pytania: [
       { p: "Mój pies boi się innych psów. Czy może dołączyć?", o: "Spacery są właśnie dla psów niepewnych, wycofanych lub nerwowo reagujących. Najpierw spotykamy się zapoznawczo i oceniamy, czy grupa będzie dla niego dobra. Przy silnym lęku lub agresji zacznij od [konsultacji behawioralnej](/oferta/konsultacja-behawioralna)." },
-      { p: "Gdzie i kiedy są spacery socjalizacyjne w Warszawie?", o: "W każdą niedzielę na Wale Zawadowskim, ok. 1,5 godziny. Jeden spacer kosztuje 90 zł za psa, a pakiet 4 spacerów 300 zł." },
+      { p: "Gdzie i kiedy są spacery socjalizacyjne w Warszawie?", o: "W każdą niedzielę na Wale Zawadowskim, ok. 1,5 godziny." },
+      { p: "Czy suka w cieczce może przyjść na spacer grupowy?", o: "Nie. Suki w trakcie cieczki nie mogą uczestniczyć w spacerach grupowych." },
       { p: "Czy psy biegają luzem?", o: "Psy są głównie na smyczach i nie ma przypadkowych kontaktów. Kontrolowane interakcje odbywają się w dobranych parach." },
       { p: "Dlaczego bez smaczków?", o: "Bo na spacerach skupiamy się na naturalnej psiej komunikacji. Zabierz smycz min. 5 m (bez flexi), wodę dla psa i wygodne obuwie." },
     ],
-    opisSeo: "Spacery socjalizacyjne dla psów w Warszawie, w każdą niedzielę na Wale Zawadowskim: grupa 3–6 psów, ok. 1,5 godziny. 90 zł za psa, pakiet 4 spacerów 300 zł.",
+    opisSeo: "Spacery socjalizacyjne dla psów w Warszawie, w każdą niedzielę na Wale Zawadowskim: grupa 3–6 psów, ok. 1,5 godziny. 75 zł za spacer w pakiecie 4, pojedynczo 90 zł.",
     lead: "Bo dobre psie relacje zaczynają się od zrozumienia.",
     opis: [
       "Nie każdy pies musi być duszą towarzystwa, ale każdy może uczyć się spokojnego funkcjonowania wśród innych psów. Spacery są dla psów niepewnych, wycofanych lub nerwowo reagujących na inne psy, a także dla tych, którym brakuje dobrych psich znajomości.",
@@ -381,8 +388,8 @@ export const USLUGI = [
     ],
     zdjecie: { plik: "spacery", alt: "Grupa psów i opiekunów na rozległej łące podczas spaceru, na pierwszym planie czarny pies na pomarańczowej smyczy" },
     ceny: [
-      { kwota: "90 zł", nazwa: "Jeden spacer za psa, ok. 1,5 godziny" },
-      { kwota: "300 zł", nazwa: "Pakiet 4 spacerów", opis: "Ważny 2 miesiące." },
+      { kwota: "75 zł", nazwa: "Spacer w pakiecie 4 spotkań", dopisek: "Pakiet 4 spacerów: 300 zł, do wykorzystania w ciągu 3 miesięcy.", dane: { name: "Pakiet 4 spacerów", price: "300" } },
+      { kwota: "90 zł", nazwa: "Cena pojedynczego spaceru poza pakietem", dopisek: "Za psa, ok. 1,5 godziny." },
     ],
     fakty: [{ t: "6 miejsc", o: "w każdą niedzielę" }],
     cta: "Zapisz się na spacer",
@@ -457,7 +464,7 @@ export const CERTYFIKATY = [
 /* Pytania na stronie głównej (ogólne) i na /oferta (zapisy, ceny). Pytania o konkretną usługę są przy usłudze. */
 export const FAQ_GLOWNA = [
   { p: "Behawiorystka czy trenerka: od czego zacząć?", o: "Jeśli pies się boi, reaguje agresją, niszczy albo nie potrafi zostać sam, zacznij od konsultacji behawioralnej: szukamy przyczyny i układamy plan. Jeśli chcesz nauczyć go przywołania, luźnej smyczy czy skupienia, wybierz trening indywidualny albo kurs grupowy." },
-  { p: "Ile kosztuje pomoc behawiorystki psów w Warszawie?", o: "Pierwsza konsultacja w domu kosztuje 350 zł, z dojazdem na terenie Warszawy. Konsultacja online to 200 zł. Trening indywidualny zaczyna się od 100 zł, psie przedszkole kosztuje 750 zł, a spacer grupowy 90 zł. Wszystkie ceny znajdziesz w [ofercie](/oferta)." },
+  { p: "Ile kosztuje pomoc behawiorystki psów w Warszawie?", o: "Pierwsza konsultacja w domu kosztuje 350 zł, z dojazdem na terenie Warszawy. Konsultacja online to 200 zł. Trening indywidualny zaczyna się od 100 zł, psie przedszkole kosztuje 750 zł, a spacer grupowy 75 zł w pakiecie 4 spotkań. Wszystkie ceny znajdziesz w [ofercie](/oferta)." },
   { p: "Gdzie odbywają się zajęcia?", o: "Konsultacje behawioralne w Waszym domu, w Warszawie i okolicach. Treningi i kurs posłuszeństwa w parku na Mokotowie, a spacery grupowe na Wale Zawadowskim. Z każdego miejsca możesz umówić konsultację online." },
   { p: "Jakimi metodami pracujesz?", o: "Stawiam na edukację i pozytywną interakcję. Nie używam siły ani straszenia. Pracuję przyczynowo, biorąc pod uwagę emocje psa, jego potrzeby, otoczenie i relacje w domu." },
   { p: "Kiedy zacząć pracę ze szczeniakiem?", o: "Od pierwszych wspólnych tygodni, bo to kluczowy etap rozwoju psa. Jeszcze przed jego przyjazdem możesz umówić konsultację online, a potem wybrać kurs indywidualny albo psie przedszkole. Oba są dla szczeniąt, które nie skończyły 5. miesiąca życia." },

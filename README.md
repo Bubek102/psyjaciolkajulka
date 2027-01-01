@@ -9,9 +9,13 @@ Statyczne HTML, CSS i JavaScript, bez frameworka. Vercel niczego nie buduje: pub
 2. Uruchom `node budowa/buduj.mjs` (wystarczy Node 18 lub nowszy, bez instalowania czegokolwiek).
 3. Zapisz w gicie `dane.mjs` razem z wygenerowanymi plikami HTML i wypchnij.
 
-Cena zmieniona w `dane.mjs` trafia naraz do menu „Oferta”, strony głównej, cennika, podstrony usługi, paska na telefonie i danych dla Google.
+Cena zmieniona w `dane.mjs` trafia naraz na stronę główną, do cennika, na podstronę usługi i do danych dla Google. Zasady od Julki (01.2027):
 
-**Nie poprawiaj ręcznie plików `*.html`** (poza `budowa/polityka.html`): następne zbudowanie je nadpisze.
+- rozwijana oferta jest bez cen, a strona usługi ma jeden cennik w sekcji „Cena i zapisy” (bez kwot w opisach i pytaniach),
+- karta na stronie głównej może pokazywać cenę inaczej niż cennik: pole `naGlownej` (szczeniak: 180 zł za spotkanie, spacery: 75 zł w pakiecie),
+- „Umów się” w górnym pasku otwiera główną stronę kalendarza (`ZAPISY.kalendarz`).
+
+**Nie poprawiaj ręcznie plików `*.html`** (poza `budowa/polityka.html` i `budowa/regulamin.html`): następne zbudowanie je nadpisze.
 
 ## Strony
 
@@ -24,6 +28,7 @@ Cena zmieniona w `dane.mjs` trafia naraz do menu „Oferta”, strony głównej,
 | `/opinie` | 14 pełnych rekomendacji z Facebooka (`OPINIE_PELNE` w `dane.mjs`) |
 | `/psia-wiedza` | sygnały stresu, lista poradników i porady z TikToka |
 | `/psia-wiedza/…` | 5 poradników z `budowa/poradniki.mjs`. Z polem `szkic: true` są ukryte przed Google i podpisane jako szkic; po akceptacji Julki usuń to pole i zbuduj stronę |
+| `/regulamin` | treść w `budowa/regulamin.html`, przepisana z pliku PDF Julki, do którego prowadzi jej kalendarz. Zmiana w jednym miejscu wymaga zmiany w drugim |
 | `/polityka-prywatnosci` | treść w `budowa/polityka.html` |
 
 `/cennik` i `/uslugi` przekierowują na `/oferta`.

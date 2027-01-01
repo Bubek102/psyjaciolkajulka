@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  ADRES, KONTAKT, LICZBY, HASLA, ZAPISY, GRUPY, USLUGI, POROWNANIA, MIEJSCA, OPINIE, OPINIE_PELNE, OPINIE_GLOWNA, CERTYFIKATY, FAQ_GLOWNA, FAQ, SYGNALY, PORADY, DOBOR,
+  ADRES, KONTAKT, LICZBY, HASLA, ZAPISY, GRUPY, USLUGI, DLA_KOGO_KONSULTACJA, POROWNANIA, MIEJSCA, OPINIE, OPINIE_PELNE, OPINIE_GLOWNA, CERTYFIKATY, FAQ_GLOWNA, FAQ, SYGNALY, PORADY, DOBOR,
 } from "./dane.mjs";
 import { PORADNIKI } from "./poradniki.mjs";
 
@@ -14,6 +14,7 @@ const PIES = readFileSync(join(TU, "pies.svg"), "utf8").trim().replace('role="im
 const MAPA = readFileSync(join(TU, "mapa.svg"), "utf8").trim();
 const API = readFileSync(join(CEL, "api/terminy.mjs"), "utf8");
 const POLITYKA = readFileSync(join(TU, "polityka.html"), "utf8").trim();
+const REGULAMIN = readFileSync(join(TU, "regulamin.html"), "utf8").trim();
 const usluga = (id) => {
   const u = USLUGI.find((x) => x.id === id);
   if (!u) throw new Error(`Nie ma usługi „${id}” w dane.mjs`);
@@ -35,6 +36,7 @@ const nbsp = (s) => {
     .replace(/(\d\.)\s+(miesi)/g, "$1\u00a0$2")
     .replace(/(\d{3}) (\d{3}) (\d{3})/g, "$1\u00a0$2\u00a0$3")
     .replace(/(\d)-(?=\p{L})/gu, "$1-\u2060")
+    .replace(/\b([eE])-(?=mail)/g, "$1-\u2060")
     .replace(/([\d\p{L}]\.?)–(?=[\d\p{L}])/gu, "$1\u2060–\u2060")
     .replace(/\b(ok|min|np)\.\s+/g, "$1.\u00a0")
     .replace(/(\S)\s+([–×])\s/g, "$1\u00a0$2 ");
@@ -67,6 +69,7 @@ const SYMBOLE = {
   dol: `<path ${rysik(2.6)} d="M6 9.5l6 6 6-6"/>`,
   check: `<path ${rysik(2.6)} d="M4.5 12.5l4.5 4.5L19.5 7"/>`,
   nie: `<path ${rysik(2.6)} d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>`,
+  uwaga: `<g ${kreska}><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></g>`,
   cal: `<g ${kreska}><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><circle cx="12" cy="15.5" r="1.5" fill="currentColor"/></g>`,
   heart: `<path ${kreska} d="M12 20s-7.5-4.6-9-9.4C1.9 7 4.2 4 7.4 4c2 0 3.5 1.1 4.6 2.7C13.1 5.1 14.6 4 16.6 4c3.2 0 5.5 3 4.4 6.6C19.5 15.4 12 20 12 20z"/>`,
   home: `<g ${kreska}><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></g>`,
@@ -89,12 +92,13 @@ ${Object.entries(SYMBOLE).map(([id, d]) => `  <symbol id="i-${id}" viewBox="0 0 
 /* Smycz: linka z karabińczykiem, która dopina się do wskazanej usługi (ruch w app.js). */
 const SMYCZ = `<span class="leash" aria-hidden="true"><span class="leash__line"></span><svg class="leash__hook" viewBox="0 0 38 24" width="38" height="24"><path class="leash__bend" d="M2 0v4a8 8 0 0 0 8 8h4"/><path class="leash__metal" d="M13 8.5h3.5v7H13zM16.5 12h3a6 6 0 0 1 6-5.5h4a5.5 5.5 0 0 1 0 11h-5"/></svg></span>`;
 
-const listaUslug = (koniec = '<a class="menu-list__all" href="/oferta">Cała oferta i cennik na jednej stronie</a>') => `<div class="menu-list" data-leash>
+/* Rozwijana oferta jest bez cen (prośba Julki). Ceny ma tylko skrót cennika na /oferta. */
+const listaUslug = ({ ceny = false, koniec = '<a class="menu-list__all" href="/oferta">Cała oferta i cennik na jednej stronie</a>' } = {}) => `<div class="menu-list" data-leash>
       ${SMYCZ}
       ${GRUPY.map((g) => `<div class="menu-list__group">
         <p class="menu-list__title">${esc(g.nazwa)}</p>
         <ul>${g.uslugi.map(usluga).map((u) => `
-          <li><a href="${adresUslugi(u)}" data-bark="${esc(u.szczek)}"><span>${esc(u.nazwa)}</span><span class="menu-list__price">${esc(u.cenaMenu)}</span></a></li>`).join("")}
+          <li><a href="${adresUslugi(u)}" data-bark="${esc(u.szczek)}"><span>${esc(u.nazwa)}</span>${ceny ? `<span class="menu-list__price">${esc(u.cenaMenu)}</span>` : ""}</a></li>`).join("")}
         </ul>
       </div>`).join("\n      ")}
       ${koniec}
@@ -140,9 +144,13 @@ const naglowek = (nad, tytul, wstep = "", h = "h2") => `<div class="section__hea
     </div>`;
 
 const logoNapis = "<span><b>PSY</b>jaciółka <em>Julka</em></span>";
-// Przyciski w górnym pasku, w menu telefonu i pływający prowadzą do zapisu na oglądaną usługę, a poza stronami usług na konsultację
-const krotko = (u) => (u.cta.startsWith("Zapisz") ? "Zapisz się" : "Umów się");
+/* Przycisk „Umów się” (górny pasek, menu telefonu i pływający) otwiera główną stronę kalendarza Julki ze wszystkimi zajęciami.
+   Na stronach kursów i spacerów jest tam „Zapisz się” i prowadzi prosto do zapisu na te zajęcia. */
+const przyciskGory = (u) => (u?.cta.startsWith("Zapisz")
+  ? { t: "Zapisz się", dlugo: u.cta, opis: `Zapisz się: ${u.nazwa}`, link: zapis(u) }
+  : { t: "Umów się", dlugo: "Umów się", opis: "Umów się: wybierz zajęcia w kalendarzu", link: `href="${ZAPISY.kalendarz}" ${zewn}` });
 const gora = (aktywna, u, doKontaktu) => {
+  const g = przyciskGory(u);
   const l = (href, t, id) => `<a href="${href}"${aktywna === id ? ' aria-current="page"' : ""}>${t}</a>`;
   return `<a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="nav">
@@ -159,9 +167,10 @@ const gora = (aktywna, u, doKontaktu) => {
       ${l("/o-mnie", "O mnie", "o-mnie")}
       ${l("/opinie", "Opinie", "opinie")}
       ${l("/psia-wiedza", "Psia wiedza", "psia-wiedza")}
+      ${l("/regulamin", "Regulamin", "regulamin")}
       ${l(doKontaktu, "Kontakt", "kontakt")}
     </nav>
-    <a class="btn btn--accent btn--small nav__cta" ${zapis(u)} aria-label="${krotko(u)}: ${esc(u.nazwa)}">${krotko(u)}</a>
+    <a class="btn btn--accent btn--small nav__cta" ${g.link} aria-label="${esc(g.opis)}">${g.t}</a>
     <button type="button" class="nav__burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </div>
   <div class="mobile-menu" id="mobile-menu" hidden>
@@ -172,8 +181,9 @@ const gora = (aktywna, u, doKontaktu) => {
     <a href="/o-mnie">O mnie</a>
     <a href="/opinie">Opinie</a>
     <a href="/psia-wiedza">Psia wiedza</a>
+    <a href="/regulamin">Regulamin</a>
     <a href="${doKontaktu}">Kontakt</a>
-    <a class="btn btn--accent btn--big" ${zapis(u)}>${ik("cal")} ${esc(u.cta)}</a>
+    <a class="btn btn--accent btn--big" ${g.link}>${ik("cal")} ${esc(g.dlugo)}</a>
     <a class="btn btn--ghost btn--big" href="${KONTAKT.telefonLink}">${ik("phone")} ${KONTAKT.telefon}</a>
   </div>
 </header>`;
@@ -203,7 +213,7 @@ const stopka = () => `<footer class="footer">
   <div class="wrap">
     <div class="footer__bottom">
       <p>© PSYjaciółka Julka</p>
-      <p><a href="/polityka-prywatnosci">Polityka prywatności</a> <button type="button" class="jak-link" data-zgoda-otworz>Ustawienia cookies</button></p>
+      <p><a href="/regulamin">Regulamin</a> <a href="/polityka-prywatnosci">Polityka prywatności</a> <button type="button" class="jak-link" data-zgoda-otworz>Ustawienia cookies</button></p>
     </div>
   </div>
 </footer>`;
@@ -228,7 +238,7 @@ const FIRMA = {
   email: KONTAKT.email,
   image: `${ADRES}/assets/og-julka.jpg`,
   logo: `${ADRES}/assets/ikona-512.png`,
-  priceRange: "90–1080 zł",
+  priceRange: "75–1080 zł",
   currenciesAccepted: "PLN",
   knowsLanguage: "pl",
   address: { "@type": "PostalAddress", addressLocality: "Warszawa", addressCountry: "PL" },
@@ -241,9 +251,9 @@ const skrot = (o, pola) => Object.fromEntries(["@type", "@id", "name", "url", ..
 const FIRMA_SKROT = skrot(FIRMA, ["telephone", "image", "priceRange", "address", "areaServed", "founder"]);
 const OSOBA_SKROT = skrot(OSOBA, ["jobTitle", "image", "worksFor"]);
 const oferty = (u) => u.ceny.map((c) => ({
-  "@type": "Offer", name: c.nazwa, ...(c.opis ? { description: c.opis } : {}), price: c.kwota.replace(/\D/g, ""), priceCurrency: "PLN", url: ADRES + adresUslugi(u),
+  "@type": "Offer", name: c.dane?.name ?? c.nazwa, ...(c.opis || c.dopisek ? { description: c.opis || c.dopisek } : {}), price: c.dane?.price ?? c.kwota.replace(/\D/g, ""), priceCurrency: "PLN", url: ADRES + adresUslugi(u),
 }));
-/* Strona główna pokazuje po jednej cenie na usługę, a /oferta wszystkie. Dane mówią dokładnie to samo co ekran. */
+/* Strona główna pokazuje tylko część cen, a /oferta wszystkie. Dane mówią dokładnie to samo co ekran. */
 const katalog = (ceny) => ({
   "@type": "OfferCatalog", name: "Oferta i cennik",
   itemListElement: USLUGI.map((u) => ({ "@type": "OfferCatalog", name: u.nazwa, url: ADRES + adresUslugi(u), itemListElement: ceny(u) })),
@@ -270,7 +280,7 @@ const dataZmiany = (url, tekst) => {
 };
 
 const strony = [];
-function strona({ url, plik, tytul, opis, aktywna, tresc, dane = [], skrypty = [], klasa = "", noindex = false, preload = "", fab = true, og = "/assets/og-julka.jpg", ogAlt = "Julka z dwoma psami w lesie i napis: Spokojny pies, szczęśliwy opiekun", zdjecia = [], typ = "website", doZapisu = usluga("konsultacja-behawioralna") }) {
+function strona({ url, plik, tytul, opis, aktywna, tresc, dane = [], skrypty = [], klasa = "", noindex = false, preload = "", fab = true, og = "/assets/og-julka.jpg", ogAlt = "Julka z dwoma psami w lesie i napis: Spokojny pies, szczęśliwy opiekun", zdjecia = [], typ = "website", doZapisu }) {
   const kanon = ADRES + url;
   const zmiana = dataZmiany(url, tytul + opis + tresc);
   dane.filter((d) => d["@type"] === "Article").forEach((d) => { d.dateModified ??= zmiana; });
@@ -312,7 +322,7 @@ ${zPsem ? '  <link rel="stylesheet" href="/pies.css">\n' : ""}${dane.length ? ` 
 ${typografia(gora(aktywna, doZapisu, tresc.includes('id="kontakt"') ? "#kontakt" : "/#kontakt"))}
 <main id="tresc">
 ${typografia(tresc)}
-${fab ? `<a class="fab is-hidden" ${zapis(doZapisu)} aria-label="Umów się: ${esc(doZapisu.nazwa)}">${ik("cal")}<span>Umów się</span></a>\n` : ""}</main>
+${fab ? `<a class="fab is-hidden" ${przyciskGory(doZapisu).link} aria-label="${esc(przyciskGory(doZapisu).opis)}">${ik("cal")}<span>${przyciskGory(doZapisu).t}</span></a>\n` : ""}</main>
 ${typografia(stopka())}
 ${IKONY}
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
@@ -362,7 +372,7 @@ const pytania = (lista, tytul = "Zanim się <em>umówisz</em>") => `<section cla
   </div>
 </section>`;
 
-const dobor = (h = "h3") => `<div class="matcher reveal" id="dobierz">
+const dobor = (h = "h3", cena = (u) => u.cenaMenu) => `<div class="matcher reveal" id="dobierz">
       <div class="matcher__intro">
         <${h}>Nie wiesz, od czego zacząć?</${h}>
         <p>Odpowiedz na dwa pytania, a podpowiem, którą formę wybrać.</p>
@@ -380,7 +390,7 @@ const dobor = (h = "h3") => `<div class="matcher reveal" id="dobierz">
       <div class="matcher__result" aria-live="polite">
         <p class="matcher__placeholder">${ik("paw")}Zaznacz obie odpowiedzi, a tutaj pojawi się moja propozycja.</p>
       </div>
-      <script type="application/json" id="dobor-dane">${JSON.stringify(Object.fromEntries(Object.entries(DOBOR.wynik).map(([k, [id, dl]]) => { const u = usluga(id); return [k, { nazwa: u.nazwa, cena: nbsp(u.cenaMenu), url: adresUslugi(u), opis: nbsp(dl) }]; })))}</script>
+      <script type="application/json" id="dobor-dane">${JSON.stringify(Object.fromEntries(Object.entries(DOBOR.wynik).map(([k, [id, dl]]) => { const u = usluga(id); return [k, { nazwa: u.nazwa, cena: nbsp(cena(u)), url: adresUslugi(u), opis: nbsp(dl) }]; })))}</script>
     </div>`;
 
 const sygnaly = () => `<div class="signals reveal" data-signals>
@@ -431,10 +441,17 @@ const tys = (n) => `${n.replace(".", ",")} tys.`;
 
 /* ---------- Strona główna ---------- */
 const KARTY = [
-  { kadr: "88%", zdj: usluga("spacery-grupowe").zdjecie, t: "Coś Cię martwi w zachowaniu psa", o: "Lęk, agresja, niszczenie, trudne spacery. Najpierw szukamy przyczyny, potem układamy plan. Współpracę zawsze zaczynam od konsultacji." },
+  { kadr: "60%", zdj: usluga("konsultacja-behawioralna").zdjecie, t: "Coś Cię martwi w zachowaniu psa", o: DLA_KOGO_KONSULTACJA },
   { kadr: "18%", zdj: usluga("szczeniak-na-chacie").zdjecie, t: "Masz w domu szczeniaka", o: "Pies nie rodzi się z instrukcją obsługi, a Ty nie musisz wiedzieć wszystkiego od pierwszego dnia. Od tego masz mnie!" },
   { kadr: "78%", zdj: usluga("posluszenstwo-podstawowe").zdjecie, t: "Chcecie się uczyć i spacerować", o: "Przywołanie, luźna smycz, skupienie i dobre psie relacje. Sam na sam albo w małej grupie." },
 ];
+/* Wiersze cen na kartach strony głównej. Układ i zapis cen ustaliła Julka (01.2027), na /oferta i stronach usług jest pełny cennik. */
+const wierszKarty = (href, szczek, nazwa, { cena, za = "", pod = [] }) => `<li><a href="${href}" data-bark="${esc(szczek)}"><span>${esc(nazwa)}</span><b>${esc(cena)}${za ? ` <small>${esc(za)}</small>` : ""}</b></a>${pod.map((t) => `<p>${esc(t)}</p>`).join("")}</li>`;
+const wierszeKarty = (u) => wierszKarty(adresUslugi(u), u.szczek, u.nazwa, u.naGlownej || { cena: u.cenaMenu })
+  + (u.id === "konsultacja-behawioralna" ? wierszKarty(`${adresUslugi(u)}#cena`, u.szczek, "Kolejna konsultacja", { cena: u.ceny[1].kwota }) : "");
+// w doborze cena stoi sama, więc spacery zostają przy „od 75 zł” (75 zł jest tylko w pakiecie)
+const cenaNaGlownej = (u) => (u.naGlownej && !u.cenaMenu.startsWith("od ") ? `${u.naGlownej.cena} ${u.naGlownej.za}` : u.cenaMenu);
+const ILE_CEN_NA_GLOWNEJ = { "konsultacja-behawioralna": 2, "spacery-grupowe": 2 };
 const UJECIA = [["trening-indywidualny", "Trening indywidualny"], ["psie-przedszkole", "Psie przedszkole"]];
 
 strona({
@@ -443,9 +460,9 @@ strona({
   opis: "Spokojny pies, szczęśliwy opiekun. Konsultacje behawioralne w domu i online, treningi, psie przedszkole i spacery grupowe w Warszawie. Zobacz ofertę i cennik.",
   skrypty: ["/pies.js"],
   preload: `<link rel="preload" as="image" href="/assets/zdjecia/julka-wycieta-540.webp" imagesrcset="${WYCIETA}" imagesizes="${WYCIETA_ROZMIAR}" fetchpriority="high">`,
-  zdjecia: ["julka-z-psami", "konsultacja", "szczeniak", "posluszenstwo", "spacery", "trening", "przedszkole"],
+  zdjecia: ["julka-z-psami", "julka-portret", "konsultacja", "szczeniak", "posluszenstwo", "spacery", "trening", "przedszkole"],
   dane: [
-    { ...FIRMA, hasOfferCatalog: katalog((u) => oferty(u).slice(0, 1)) },
+    { ...FIRMA, hasOfferCatalog: katalog((u) => oferty(u).slice(0, ILE_CEN_NA_GLOWNEJ[u.id] || 1)) },
     OSOBA,
     { "@type": "WebSite", "@id": `${ADRES}/#strona`, url: `${ADRES}/`, name: "PSYjaciółka Julka", alternateName: ["Psyjaciółka Julka", "psyjaciolkajulka.pl"], inLanguage: "pl", publisher: { "@id": `${ADRES}/#firma` } },
     pytaniaDane(FAQ_GLOWNA),
@@ -505,11 +522,10 @@ strona({
     </div>
     <div class="cards">
       ${GRUPY.map((g, i) => `<article class="card${i === 0 ? " card--featured" : ""} reveal">
-        ${i === 0 ? '<span class="card__badge">Od tego zaczynamy</span>' : ""}
         <div class="card__photo" style="--kadr:${KARTY[i].kadr}">${obraz(KARTY[i].zdj.plik, KARTY[i].zdj.alt, { sizes: "(max-width: 860px) 92vw, 350px" })}</div>
         <h3>${esc(KARTY[i].t)}</h3>
         <p>${esc(KARTY[i].o)}</p>
-        <ul class="card__list">${g.uslugi.map(usluga).map((u) => `<li><a href="${adresUslugi(u)}" data-bark="${esc(u.szczek)}"><span>${esc(u.nazwa)}</span><b>${esc(u.cenaMenu)}</b></a></li>`).join("")}</ul>
+        <ul class="card__list">${g.uslugi.map(usluga).map(wierszeKarty).join("")}</ul>
       </article>`).join("\n      ")}
     </div>
     <div class="offer__all reveal">
@@ -519,14 +535,14 @@ strona({
       </figure>
       <a class="btn btn--ghost" href="/oferta">Cały cennik i porównanie zajęć</a>
     </div>
-    ${dobor()}
+    ${dobor("h3", cenaNaGlownej)}
   </div>
 </section>
 
 <section class="section about" id="o-mnie">
   <div class="wrap about__grid">
     <figure class="photo photo--arch reveal">
-      ${obraz("konsultacja", usluga("konsultacja-behawioralna").zdjecie.alt, { sizes: "(max-width: 860px) 380px, 460px" })}
+      ${obraz("julka-portret", "Julia Przewoźna w lesie, przy jej nogach siedzą dwa psy i patrzą na nią w górę", { sizes: "(max-width: 860px) 380px, 460px" })}
       ${PIECZATKA}
       <figcaption>Julka <span>@psyjaciolka.julka</span></figcaption>
     </figure>
@@ -619,7 +635,7 @@ ${kontakt()}`,
 });
 
 /* ---------- Oferta i cennik ---------- */
-const cennik = (u) => `<dl class="tariff">${u.ceny.map((c) => `<div><dt>${esc(c.nazwa)}</dt><dd>${esc(c.kwota)}</dd></div>`).join("")}</dl>`;
+const cennik = (u) => `<dl class="tariff">${u.ceny.map((c) => `<div><dt>${esc(c.nazwa)}${c.dopisek ? ` <small>${esc(c.dopisek)}</small>` : ""}</dt><dd>${esc(c.kwota)}</dd></div>`).join("")}</dl>`;
 /* Tabela na telefonie układa się w karty, dlatego role są wpisane wprost (CSS „display” kasuje je w przeglądarkach). */
 const tabela = (kolumny, wiersze, naglowki = kolumny.map(esc)) => `<table role="table">
           <thead role="rowgroup"><tr role="row"><td role="cell"></td>${naglowki.map((n) => `<th role="columnheader" scope="col">${n}</th>`).join("")}</tr></thead>
@@ -647,12 +663,13 @@ ${MIEJSCA.map((m) => m.punkty.map(([x, y]) => `  <g class="pin pin--${m.id}" tra
         </ul>
       </div>
     </section>`;
+const uwaga = (u) => (u.uwaga ? `<p class="alert">${ik("uwaga")}<span>${esc(u.uwaga)}</span></p>` : "");
 const IKONA_GRUPY = { zachowanie: "heart", szczeniak: "sprout", nauka: "paw" };
 
 strona({
   url: "/oferta", plik: "oferta/index.html", aktywna: "oferta",
   tytul: "Behawiorysta i szkolenie psów Warszawa: oferta i cennik",
-  opis: "Wszystkie usługi i ceny w jednym miejscu: konsultacja behawioralna 350 zł, online 200 zł, trening od 100 zł, psie przedszkole 750 zł, spacery grupowe 90 zł.",
+  opis: "Wszystkie usługi i ceny w jednym miejscu: konsultacja behawioralna 350 zł, online 200 zł, trening od 100 zł, psie przedszkole 750 zł, spacery grupowe od 75 zł.",
   og: "/assets/og/oferta.jpg", ogAlt: "Oferta i cennik: konsultacje, treningi, kursy dla szczeniąt i spacery grupowe",
   zdjecia: USLUGI.filter((u) => u.zdjecie.plik).map((u) => u.zdjecie.plik),
   dane: [{ ...FIRMA, hasOfferCatalog: katalog(oferty) }, OSOBA, okruszki(["Strona główna", "/"], ["Oferta i cennik", "/oferta"]),
@@ -667,7 +684,7 @@ strona({
       <ul class="jumps">
         ${GRUPY.map((g) => `<li><a href="#${g.id}">${esc(g.nazwa)}</a></li>`).join("")}<li><a href="#dobierz">Pomóż mi wybrać</a></li>
       </ul>
-      <nav class="glance" aria-label="Ceny w skrócie">${listaUslug('<a class="menu-list__all" href="#dobierz">Pomóż mi wybrać</a>')}</nav>
+      <nav class="glance" aria-label="Ceny w skrócie">${listaUslug({ ceny: true, koniec: '<a class="menu-list__all" href="#dobierz">Pomóż mi wybrać</a>' })}</nav>
     </div>
     <img class="phero__logo" src="/assets/logo-360.webp" srcset="/assets/logo-360.webp 360w, /assets/logo-720.webp 720w" sizes="230px" width="360" height="360" alt="Logo PSYjaciółka Julka: szkolenie i terapia behawioralna psów">
   </div>
@@ -686,7 +703,8 @@ strona({
         <div class="service__fees">
           ${cennik(u)}
           <div class="service__actions"><a class="btn btn--accent btn--small" ${zapis(u)} aria-label="${esc(`${u.cta}: ${u.nazwa}`)}">${esc(u.cta)}</a><a class="link" href="${adresUslugi(u)}" aria-label="Zobacz opis: ${esc(u.nazwa)}">Zobacz opis</a></div>
-        </div>
+        </div>${u.polecam ? `
+        <div class="service__more"><p><b>${esc(u.polecam.tytul)}</b> ${esc(u.polecam.tekst)}</p>${uwaga(u)}</div>` : ""}
       </article>`).join("\n      ")}
       ${porownanie(g.id)}
     </section>`).join("\n    ")}
@@ -736,15 +754,15 @@ const wiek = (u) => `<section class="age">
 `;
 
 const zKalendarzem = (u) => new URL(u.zapis).hostname === "cal.com";
-/* Małe karty usług: „Zobacz też” na podstronach i zakończenie „O mnie”. */
-const polecane = (ids) => `<div class="also">
+/* Małe karty usług: „Zobacz też” na podstronach (bez cen) i zakończenie „O mnie”. */
+const polecane = (ids, ceny = false) => `<div class="also">
       ${ids.map(usluga).map((v) => `<article class="service reveal">
         <div class="service__photo"${przejscie(v.id)}>${zdjecieUslugi(v, { sizes: "120px" })}</div>
         <div class="service__text">
           <h3 class="service__title"><a href="${adresUslugi(v)}">${esc(v.nazwa)}</a></h3>
           <p>${esc(v.skrot)}</p>
-          <p class="also__price">${esc(v.cenaMenu)}</p>
-        </div>
+${ceny ? `          <p class="also__price">${esc(v.cenaMenu)}</p>
+` : ""}        </div>
       </article>`).join("\n      ")}
     </div>`;
 
@@ -773,7 +791,7 @@ for (const u of USLUGI) {
       <h1 class="phero__title">${esc(u.nazwa)}</h1>
       <p class="phero__kind">${esc(u.rodzaj)}</p>
       <p class="lead-in">${esc(u.lead)}</p>
-      <p class="phero__price"><b>${esc(u.ceny[0].kwota)}</b> <span>${esc(u.ceny[0].nazwa)}</span>${u.ceny.length > 1 ? ' <a class="link" href="#cena">Wszystkie ceny</a>' : ""}</p>
+      <p class="phero__price"><a class="link" href="#cena">Zobacz cenę i zapisy</a></p>
       <div class="phero__actions">
         <a class="btn btn--accent btn--big" ${zapis(u)}>${ik("cal")} ${esc(u.cta)}</a>
         <a class="btn btn--ghost btn--big" href="${KONTAKT.telefonLink}">${ik("phone")} ${KONTAKT.telefon}</a>
@@ -789,7 +807,8 @@ for (const u of USLUGI) {
 
 <section class="brief" aria-label="W skrócie">
   <div class="wrap">
-    <dl>${u.wSkrocie.map(([t, o]) => `<div><dt>${esc(t)}</dt><dd>${esc(o)}</dd></div>`).join("")}</dl>
+    <dl${u.wSkrocie[0][1].length > 120 ? ' class="brief__dlugi"' : ""}>${u.wSkrocie.map(([t, o]) => `<div><dt>${esc(t)}</dt><dd>${esc(o)}</dd></div>`).join("")}</dl>
+    ${uwaga(u)}
     ${u.opis.slice(1).map((o) => `<p class="brief__more">${esc(o)}</p>`).join("\n    ")}
   </div>
 </section>
@@ -803,9 +822,10 @@ ${u.doPieciuMiesiecy ? wiek(u) : ""}
         ${u.ceny.map((c) => `<div class="fee">
           <div class="fee__top"><p class="fee__name">${esc(c.nazwa)}</p><p class="fee__price">${esc(c.kwota)}</p></div>
           ${c.wyroznij ? `<p class="fee__tag">${esc(c.wyroznij)}</p>` : ""}
-          ${c.opis ? `<p class="fee__note">${esc(c.opis)}</p>` : ""}
+          ${[c.dopisek, c.opis].filter(Boolean).map((t) => `<p class="fee__note">${esc(t)}</p>`).join("")}
           ${c.lista ? `<ul>${c.lista.map((x) => `<li>${ik("check")}<span>${esc(x)}</span></li>`).join("")}</ul>` : ""}
         </div>`).join("\n        ")}
+        ${u.polecam ? `<div class="fee fee--why"><p class="fee__name">${esc(u.polecam.tytul)}</p><p class="fee__note">${esc(u.polecam.tekst)}</p></div>` : ""}
         ${u.fakty ? `<div class="fee fee--facts">${u.fakty.map((f) => `<div><b>${esc(f.t)}</b><span>${esc(f.o)}</span></div>`).join("")}</div>` : ""}
         ${[u.cenaUwaga, u.poZapisie].filter(Boolean).map((t) => `<p class="fees__note">${esc(t)}</p>`).join("\n        ")}
       </div>
@@ -853,7 +873,7 @@ ${poradnikiUslugi(u).length ? `
 ${kontakt(u)}
 
 <div class="bar">
-  <b>${esc(u.cenaMenu)}</b>
+  <a class="link" href="#cena">Cena</a>
   <a class="btn btn--accent" ${zapis(u)}>${esc(u.cta)}</a>
 </div>`,
   });
@@ -943,7 +963,7 @@ strona({
   <div class="wrap">
     <h2 class="h2 reveal">Rozejrzyj się po mojej ofercie i zobacz, co możemy <em>zrobić razem</em></h2>
     <p class="section__lead reveal">Możemy zacząć od konsultacji u Was w domu albo online. Do zobaczenia!</p>
-    ${polecane(["konsultacja-behawioralna", "konsultacja-online"])}
+    ${polecane(["konsultacja-behawioralna", "konsultacja-online"], true)}
     <p class="section__more reveal"><a class="btn btn--ink" href="/oferta">Cała oferta i cennik</a></p>
   </div>
 </section>
@@ -1090,7 +1110,14 @@ ${kontakt(usluga(p.uslugi[0]))}`,
   });
 });
 
-/* ---------- Polityka prywatności i 404 ---------- */
+/* ---------- Regulamin, polityka prywatności i 404 ---------- */
+strona({
+  url: "/regulamin", plik: "regulamin.html", aktywna: "regulamin", fab: false,
+  tytul: "Regulamin zajęć i konsultacji | PSYjaciółka Julka",
+  opis: "Regulamin PSYjaciółki Julki: rezerwacje i płatności, odwoływanie i przekładanie spotkań, zajęcia grupowe, bezpieczeństwo psa, pogoda i nagrywanie zajęć.",
+  dane: [FIRMA_SKROT, okruszki(["Strona główna", "/"], ["Regulamin", "/regulamin"])],
+  tresc: `<div class="wrap legal">\n${REGULAMIN}\n</div>`,
+});
 strona({
   url: "/polityka-prywatnosci", plik: "polityka-prywatnosci.html", noindex: true, fab: false,
   tytul: "Polityka prywatności | PSYjaciółka Julka",
@@ -1140,7 +1167,7 @@ ${USLUGI.map((u) => `### [${u.nazwa}](${ADRES}${adresUslugi(u)})
 ${u.rodzaj}. ${u.skrot}
 
 ${u.wSkrocie.map(([t, o]) => `- ${t}: ${o}`).join("\n")}
-${u.ceny.map((c) => `- Cena: ${c.nazwa}, ${c.kwota}`).join("\n")}
+${u.ceny.map((c) => `- Cena: ${c.nazwa}, ${c.kwota}${c.dopisek ? `. ${c.dopisek}` : ""}`).join("\n")}${u.uwaga ? `\n- Uwaga: ${u.uwaga}` : ""}
 - Zapisy: ${u.zapis}`).join("\n\n")}
 
 ## Porównania
@@ -1164,6 +1191,7 @@ ${gotowePoradniki.map((p) => `- [${p.tytul}](${ADRES}${adresPoradnika(p)}): ${p.
 - [Oferta i cennik](${ADRES}/oferta): wszystkie usługi i ceny na jednej stronie
 - [O mnie](${ADRES}/o-mnie): droga zawodowa i certyfikaty
 - [Opinie](${ADRES}/opinie): ${ILE_OPINII} rekomendacji opiekunów psów z Facebooka
+- [Regulamin](${ADRES}/regulamin): rezerwacje, płatności, odwoływanie spotkań i zajęcia grupowe
 - [Psia wiedza](${ADRES}/psia-wiedza): sześć sygnałów stresu u psa i co wtedy zrobić
 `, "utf8");
 

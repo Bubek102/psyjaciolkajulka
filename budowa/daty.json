@@ -1,51 +1,51 @@
 {
  "/": {
-  "odcisk": "35489a1e2120",
-  "data": "2026-12-31"
+  "odcisk": "33f1255b6c83",
+  "data": "2027-01-01"
  },
  "/oferta": {
-  "odcisk": "8ebb38d9d711",
-  "data": "2026-12-31"
+  "odcisk": "250055ec28a2",
+  "data": "2027-01-01"
  },
  "/oferta/konsultacja-behawioralna": {
-  "odcisk": "b8ef43cb3739",
-  "data": "2026-12-31"
+  "odcisk": "057a90470d4e",
+  "data": "2027-01-01"
  },
  "/oferta/konsultacja-online": {
-  "odcisk": "59046e406a28",
-  "data": "2026-12-31"
+  "odcisk": "18f0d0f4466a",
+  "data": "2027-01-01"
  },
  "/oferta/szczeniak-na-chacie": {
-  "odcisk": "1b996e58dd1d",
-  "data": "2026-12-31"
+  "odcisk": "1491bd0e31eb",
+  "data": "2027-01-01"
  },
  "/oferta/psie-przedszkole": {
-  "odcisk": "06f8310ab6b1",
-  "data": "2026-12-31"
+  "odcisk": "beb9b0b86db8",
+  "data": "2027-01-01"
  },
  "/oferta/trening-indywidualny": {
-  "odcisk": "075ed122f2a6",
-  "data": "2026-12-31"
+  "odcisk": "e4a1de7c0f7d",
+  "data": "2027-01-01"
  },
  "/oferta/posluszenstwo-podstawowe": {
-  "odcisk": "027796ce6f2a",
-  "data": "2026-12-31"
+  "odcisk": "4e3cbccba8a5",
+  "data": "2027-01-01"
  },
  "/oferta/spacery-grupowe": {
-  "odcisk": "06cf472695ac",
-  "data": "2026-12-31"
+  "odcisk": "c8ae0aa953e4",
+  "data": "2027-01-01"
  },
  "/o-mnie": {
   "odcisk": "873472ba5d51",
   "data": "2026-12-31"
  },
  "/opinie": {
-  "odcisk": "16c34ff6e1aa",
-  "data": "2026-12-31"
+  "odcisk": "749ac62a4567",
+  "data": "2027-01-01"
  },
  "/psia-wiedza": {
   "odcisk": "9a18bb17c5c1",
-  "data": "2026-12-31"
+  "data": "2027-01-01"
  },
  "/polityka-prywatnosci": {
   "odcisk": "97a7ac910546",
@@ -56,27 +56,31 @@
   "data": "2026-12-30"
  },
  "/psia-wiedza/behawiorysta-czy-trener": {
-  "odcisk": "07874387628a",
-  "data": "2026-12-30"
+  "odcisk": "c8929af40e6f",
+  "data": "2027-01-01"
  },
  "/psia-wiedza/szczeniak-gryzie": {
-  "odcisk": "36d889f86da2",
-  "data": "2026-12-30"
+  "odcisk": "03fae1fdd31c",
+  "data": "2027-01-01"
  },
  "/psia-wiedza/pies-nie-zostaje-sam-w-domu": {
-  "odcisk": "81c8ea2e86b5",
-  "data": "2026-12-30"
+  "odcisk": "e01b8177104d",
+  "data": "2027-01-01"
  },
  "/psia-wiedza/pies-rzuca-sie-na-smyczy": {
-  "odcisk": "7394f82622c5",
-  "data": "2026-12-30"
+  "odcisk": "b79cd9794ee8",
+  "data": "2027-01-01"
  },
  "/psia-wiedza/drugi-pies-w-domu": {
-  "odcisk": "4a084f235584",
-  "data": "2026-12-30"
+  "odcisk": "d84aa2936286",
+  "data": "2027-01-01"
  },
  "dane oferty": {
-  "odcisk": "36c23ed1e104",
-  "data": "2026-12-30"
+  "odcisk": "8227e57d9d5a",
+  "data": "2027-01-01"
+ },
+ "/regulamin": {
+  "odcisk": "fb7128c73cba",
+  "data": "2027-01-01"
  }
 }
