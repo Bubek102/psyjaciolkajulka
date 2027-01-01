@@ -1003,7 +1003,7 @@ html:not(.js) .leash { display: none; }
 .footer li a { display: inline-block; padding: 5px 0; color: var(--cream); text-decoration: none; font-size: .9688rem; opacity: .88; overflow-wrap: anywhere; }
 .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 28px; margin-top: 44px; padding-top: 22px; border-top: 1px solid rgba(251,246,238,.16); font-size: .9375rem; }
 .footer__bottom a, .footer__bottom button { color: var(--cream); }
-.footer__bottom .jak-link { margin-left: 18px; }
+.footer__bottom p:last-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
 
 /* ---------- Podstrony: polityka prywatności, 404 ---------- */
 .legal { max-width: 820px; padding-top: 140px; padding-bottom: var(--section); }
@@ -1273,7 +1273,6 @@ html:not(.js) .leash { display: none; }
   .zgoda__btns .btn { flex: 1; min-height: 46px; padding: 8px 12px; font-size: .9375rem; }
   .zgoda { padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); }
   .zgoda__inner { gap: 10px; }
-  .footer__bottom .jak-link { margin-left: 14px; }
 }
 
 @media (max-width: 411px) {
