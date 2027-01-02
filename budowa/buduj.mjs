@@ -79,6 +79,7 @@ const SYMBOLE = {
   grupa: `<g ${kreska}><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.4-4 2.9-6 6.2-6s5.8 2 6.2 6"/><path d="M15.5 5a3.2 3.2 0 0 1 0 6M17.6 14.4c2.200.7 3.4 2.6 3.6 5.6"/></g>`,
   slonce: `<g ${kreska}><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3L7 7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></g>`,
   mail: `<g ${kreska}><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></g>`,
+  dymek: `<g ${kreska}><path d="M20.5 11.5c0 4-3.8 7-8.5 7-1 0-2-.1-2.9-.4L4.5 20l1.1-3.5c-1.3-1.3-2.1-3-2.1-5 0-4 3.8-7 8.5-7s8.5 3 8.5 7z"/><path d="M8.5 11.5v.1M12 11.5v.1M15.5 11.5v.1"/></g>`,
   ig: `<g ${kreska}><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></g>`,
   tiktok: `<path ${kreska} d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.4 4.6 5 5"/>`,
   fb: `<path ${kreska} d="M14 21v-8h3l.5-3.5H14V7.6c0-1 .4-1.6 1.7-1.6H18V3a20 20 0 0 0-2.8-.2C12.6 2.8 11 4.4 11 7.2v2.3H8V13h3v8"/>`,
@@ -435,7 +436,7 @@ const tys = (n) => `${n.replace(".", ",")} tys.`;
 /* ---------- Strona główna ---------- */
 const KARTY = [
   { kadr: "60%", zdj: usluga("konsultacja-behawioralna").zdjecie, t: "Coś Cię martwi w zachowaniu psa", o: DLA_KOGO_KONSULTACJA },
-  { kadr: "18%", zdj: usluga("szczeniak-na-chacie").zdjecie, t: "Masz w domu szczeniaka", o: "Pies nie rodzi się z instrukcją obsługi, a Ty nie musisz wiedzieć wszystkiego od pierwszego dnia. Od tego masz mnie!" },
+  { kadr: "18%", zdj: usluga("szczeniak-na-chacie").zdjecie, t: "Masz w domu szczeniaka", o: "Pies nie rodzi się z instrukcją obsługi, a Ty nie musisz wiedzieć wszystkiego od pierwszego dnia. Od tego masz mnie! W kursie indywidualnym szczeniak poznaje też mojego dorosłego psa i trenuje z innymi szczeniakami." },
   { kadr: "78%", zdj: usluga("posluszenstwo-podstawowe").zdjecie, t: "Chcecie się uczyć i spacerować", o: "Przywołanie, luźna smycz, skupienie i dobre psie relacje. Sam na sam albo w małej grupie." },
 ];
 /* Wiersze cen na kartach strony głównej. Układ i zapis cen ustaliła Julka (01.2027), na /oferta i stronach usług jest pełny cennik. */
@@ -696,7 +697,8 @@ strona({
           ${cennik(u)}
           <div class="service__actions"><a class="btn btn--accent btn--small" ${zapis(u)} aria-label="${esc(`${u.cta}: ${u.nazwa}`)}">${esc(u.cta)}</a><a class="link" href="${adresUslugi(u)}" aria-label="Zobacz opis: ${esc(u.nazwa)}">Zobacz opis</a></div>
         </div>${u.polecam ? `
-        <div class="service__more"><p><b>${esc(u.polecam.tytul)}</b> ${esc(u.polecam.tekst)}</p>${uwaga(u)}</div>` : ""}
+        <div class="service__more"><p><b>${esc(u.polecam.tytul)}</b> ${esc(u.polecam.tekst)}</p>${uwaga(u)}</div>` : ""}${u.wartosc ? `
+        <div class="service__more service__more--one"><p><b>${esc(u.wartosc.naOfercie.tytul)}</b> ${esc(u.wartosc.naOfercie.tekst)}</p></div>` : ""}
       </article>`).join("\n      ")}
       ${porownanie(g.id)}
     </section>`).join("\n    ")}
@@ -720,6 +722,26 @@ const blok = (b) => `<section class="blok reveal">
         ${b.po ? `<p>${esc(b.po)}</p>` : ""}
       </div>
     </section>`;
+
+/* Co łączy kurs: wszystkie części przypięte do jednej smyczy (uchwyt u góry, karabińczyk na dole). */
+const wartosc = (w) => `<section class="sum" aria-labelledby="wartosc">
+  <div class="wrap sum__grid">
+    <div class="sum__head reveal">
+      <h2 class="h2" id="wartosc">${esc(w.tytul[0])} <em>${esc(w.tytul[1])}</em></h2>
+      <p>${esc(w.wstep)}</p>
+    </div>
+    <div class="sum__leash reveal">
+      <svg class="sum__loop" viewBox="0 0 52 60" width="52" height="60" aria-hidden="true"><path d="M26 58C8 40 2 4 26 4S44 40 26 58"/></svg>
+      <ul>${w.elementy.map((e) => `
+        <li><span class="sum__icon">${ik(e.ikona)}</span><div><h3>${esc(e.t)}</h3><p>${esc(e.o)}</p></div></li>`).join("")}
+      </ul>
+      <svg class="sum__hook" viewBox="984 924 66 158" width="28" height="67" aria-hidden="true"><path d="M1001 926h30v17h-30zM1016 943v17"/><path d="M1038 988C1036 971 1028 960 1016 960C998 960 990 978 990 1000V1046C990 1066 1001 1079 1016 1079C1031 1079 1043 1066 1043 1046"/><path class="sum__gate" d="M1043 1046L1031 990"/></svg>
+    </div>
+    <div class="sum__dog" aria-hidden="true">${PIES}</div>
+    <p class="sum__point reveal">${esc(w.puenta)}</p>
+  </div>
+</section>
+`;
 
 /* Kursy dla szczeniąt mają granicę wieku, więc opiekun może od razu sprawdzić, ile zostało czasu. */
 const wiek = (u) => `<section class="age">
@@ -797,7 +819,7 @@ for (const u of USLUGI) {
   </div>
 </section>
 
-${u.doPieciuMiesiecy ? wiek(u) : ""}
+${u.wartosc ? wartosc(u.wartosc) : ""}${u.doPieciuMiesiecy ? wiek(u) : ""}
 <section class="booking" id="cena">
   <div class="wrap">
     <h2 class="h2">Cena <em>i zapisy</em></h2>
@@ -1071,7 +1093,9 @@ writeFileSync(join(CEL, "llms.txt"), `# PSYjaciółka Julka
 
 ${USLUGI.map((u) => `### [${u.nazwa}](${ADRES}${adresUslugi(u)})
 
-${u.rodzaj}. ${u.skrot}
+${u.rodzaj}. ${u.skrot}${u.wartosc ? `
+
+${u.wartosc.naOfercie.tytul} ${u.wartosc.naOfercie.tekst}` : ""}
 
 ${u.wSkrocie.map(([t, o]) => `- ${t}: ${o}`).join("\n")}
 ${u.ceny.map((c) => `- Cena: ${c.nazwa}, ${c.kwota}${c.dopisek ? `. ${c.dopisek}` : ""}`).join("\n")}${u.uwaga ? `\n- Uwaga: ${u.uwaga}` : ""}
