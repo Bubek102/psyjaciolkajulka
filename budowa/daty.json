@@ -4,8 +4,8 @@
   "data": "2027-01-01"
  },
  "/oferta": {
-  "odcisk": "ec4bc02f1f9f",
-  "data": "2027-01-01"
+  "odcisk": "e93096d1e3f5",
+  "data": "2027-01-02"
  },
  "/oferta/konsultacja-behawioralna": {
   "odcisk": "bf57f828235a",
@@ -20,16 +20,16 @@
   "data": "2027-01-01"
  },
  "/oferta/psie-przedszkole": {
-  "odcisk": "a562adf62664",
-  "data": "2027-01-01"
+  "odcisk": "ca2c0d6d8b70",
+  "data": "2027-01-02"
  },
  "/oferta/trening-indywidualny": {
   "odcisk": "95966de0dfbe",
   "data": "2027-01-01"
  },
  "/oferta/posluszenstwo-podstawowe": {
-  "odcisk": "6e0f0876278f",
-  "data": "2027-01-01"
+  "odcisk": "f45a40792c25",
+  "data": "2027-01-02"
  },
  "/oferta/spacery-grupowe": {
   "odcisk": "d3cc00153873",
@@ -56,11 +56,11 @@
   "data": "2026-12-30"
  },
  "dane oferty": {
-  "odcisk": "5a7747c701a3",
-  "data": "2027-01-01"
+  "odcisk": "bbd7aa4660d2",
+  "data": "2027-01-02"
  },
  "/regulamin": {
-  "odcisk": "fb7128c73cba",
-  "data": "2027-01-01"
+  "odcisk": "239bfc3895ad",
+  "data": "2027-01-02"
  }
 }

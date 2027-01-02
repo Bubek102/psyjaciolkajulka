@@ -21,7 +21,7 @@ export const LICZBY = { obserwujacy: "23.7", polubienia: "447" };
 /* Hasła na ruchomej taśmie pod pierwszym ekranem. */
 export const HASLA = ["spokojny pies, szczęśliwy opiekun", "bez krzyku", "bez przemocy", "najpierw przyczyna, potem zachowanie", "współpraca i wspólne działanie", "na naukę nigdy nie jest za późno", "dobre psie relacje"];
 
-/* Linki do zapisów. Nowy formularz Google = podmiana jednej linijki tutaj. */
+/* Linki do zapisów. Nowy formularz Google = podmiana jednej linijki tutaj. Formularze są te same co w opisie kalendarza Cal.com (decyzja Julki). */
 export const ZAPISY = {
   kalendarz: "https://cal.com/psyjaciolka-julka?redirect=false", // wszystkie zajęcia: przycisk „Umów się” w górnym pasku
   konsultacja: "https://cal.com/psyjaciolka-julka/konsultacja-behawioralna",
@@ -29,8 +29,8 @@ export const ZAPISY = {
   trening: "https://cal.com/psyjaciolka-julka/trening-indywidualny",
   spacery: "https://cal.com/psyjaciolka-julka/spacer-grupowy",
   szczeniak: "https://docs.google.com/forms/d/e/1FAIpQLScZYTMJJ898D4XxgCw-jSvk1OQfciHunhLZ0lHBnnqtyKtOCg/viewform",
-  przedszkole: "https://docs.google.com/forms/d/e/1FAIpQLSfMNF97fEY9Q6xoT6ulvoE-r3HvpmV8h_aDdx2mGllqrn-SZQ/viewform",
-  posluszenstwo: "https://docs.google.com/forms/d/e/1FAIpQLSe88q-rRmdLFG54eWW-KX4tpumghizO8mYO2Q4qDklrrGEQfg/viewform",
+  przedszkole: "https://docs.google.com/forms/d/e/1FAIpQLSc-FKfbvpGwcqH45tiXiaBsXIiVg-x1VH1UdzW_inwaJkibQA/viewform",
+  posluszenstwo: "https://docs.google.com/forms/d/e/1FAIpQLSf_EKgbvGizGIPbOfc-kN9DZbtcQn-GKuhY72RgmrsTkQof5g/viewform",
 };
 
 export const GRUPY = [
