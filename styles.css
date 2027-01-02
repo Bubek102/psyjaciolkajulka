@@ -757,6 +757,7 @@ html:not(.js) .leash { display: none; }
 .tariff dt small { display: block; font-size: .875rem; }
 /* spacery: dlaczego pakiet i informacja o cieczce na całą szerokość karty */
 .service__more { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px 34px; align-items: center; padding: 18px 0 4px 8px; border-top: 1px dashed var(--line); }
+.service__more--one { grid-template-columns: minmax(0, 1fr); }
 .service__more p { margin: 0; font-size: .9688rem; line-height: 1.55; color: var(--ink-soft); }
 .service__more b { color: var(--ink); }
 .cards__note { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px 34px; align-items: center; margin-top: 18px; padding: 22px 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
@@ -863,6 +864,34 @@ html:not(.js) .leash { display: none; }
 .hero__slot > * { animation: fadeOnly 300ms ease both; }
 
 /* wiek szczeniaka */
+/* kurs dla szczeniaka: wszystkie części przypięte do jednej smyczy */
+.sum { margin: clamp(40px, 5vw, 68px) clamp(0px, 1.5vw, 20px) 0; padding: clamp(44px, 5.6vw, 80px) 0; border-radius: var(--radius-lg); background: #e2ebd9; }
+.sum__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr auto; gap: clamp(24px, 3vw, 40px) clamp(36px, 6vw, 88px); }
+.sum__head p { max-width: 30rem; margin: 18px 0 0; font-size: 1.125rem; line-height: 1.6; color: #3d4d45; }
+.sum__point { align-self: end; max-width: 30rem; margin: 0; font-family: var(--font-display); font-variation-settings: "SOFT" 100; font-weight: 550; font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.35; color: var(--forest-deep); }
+.sum__leash { position: relative; grid-column: 2; grid-row: 1 / span 3; }
+/* piesek siada nad podsumowaniem, tylko tam, gdzie obok smyczy jest na niego miejsce */
+.sum__dog { align-self: end; justify-self: start; width: 200px; margin: 0 0 -14px -36px; }
+.sum__dog .dog { position: static; display: block; width: 100%; }
+.sum__loop, .sum__hook { display: block; fill: none; stroke: var(--accent-bright); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.sum__loop { margin: 0 0 -3px; }
+.sum__hook { margin: -2px 0 0 12px; stroke: var(--ink); overflow: visible; }
+.sum__hook .sum__gate { stroke: var(--accent-bright); }
+.sum__leash ul { position: relative; list-style: none; margin: 0; padding: 14px 0 20px; }
+.sum__leash ul::before { content: ""; position: absolute; left: 23.5px; top: 0; bottom: 0; width: 5px; background: var(--accent-bright); transform-origin: top; }
+.sum__leash li { position: relative; display: flex; gap: 20px; align-items: flex-start; }
+.sum__leash li + li { margin-top: 22px; }
+.sum__icon { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border: 3px solid var(--accent-bright); border-radius: 50%; background: var(--paper); color: var(--forest-deep); }
+.sum__icon svg { width: 24px; height: 24px; }
+.sum__leash h3 { margin: 2px 0 4px; font-family: var(--font-display); font-size: 1.3125rem; line-height: 1.25; }
+.sum__leash li p { margin: 0; line-height: 1.5; color: #3d4d45; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .sum__leash ul::before { transform: scaleY(0); transition: transform 1100ms var(--ease-in-out) 150ms; }
+  .js .sum__leash.is-in ul::before { transform: none; }
+  .js .sum__hook { opacity: 0; transition: opacity 250ms ease 1150ms; }
+  .js .sum__leash.is-in .sum__hook { opacity: 1; }
+}
+
 .age { margin-top: clamp(32px, 4vw, 52px); }
 .age__card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px clamp(28px, 5vw, 64px); align-items: start; padding: clamp(24px, 3.4vw, 38px) clamp(22px, 4vw, 48px); border-radius: var(--radius); background: var(--butter) url("/assets/paw-pattern.svg") right -12px top / 120px no-repeat round; }
 .age__card .h3 { margin: 0 0 10px; }
@@ -1199,7 +1228,11 @@ html:not(.js) .leash { display: none; }
   .faq__grid { grid-template-columns: minmax(0, 1fr); }
   .faq__grid > div:first-child { position: static; }
   .contact__card { grid-template-columns: minmax(0, 1fr); }
-  .booking__grid, .blok, .also, .places, .age__card { grid-template-columns: minmax(0, 1fr); }
+  .booking__grid, .blok, .also, .places, .age__card, .sum__grid { grid-template-columns: minmax(0, 1fr); }
+  .sum__grid { grid-template-rows: none; }
+  .sum__leash { grid-column: 1; grid-row: auto; }
+  .sum__dog { display: none; }
+  .sum__head p, .sum__point { max-width: 38rem; }
   .places__map { max-width: 420px; margin-inline: auto; width: 100%; }
   .diploma { position: static; max-width: 380px; margin: 0 auto; }
   .fab { display: inline-flex; }
@@ -1288,6 +1321,9 @@ html:not(.js) .leash { display: none; }
   .steps svg { width: 24px; height: 24px; }
   .step p { margin: 0; }
   .footer__grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 32px 20px; }
+  .sum__leash li { gap: 16px; }
+  .sum__leash li + li { margin-top: 16px; }
+  .sum__leash h3 { font-size: 1.1875rem; }
   .brief__more { font-size: 1.0625rem; text-align: left; }
   .brief { margin-top: -32px; }
   .brief dl, .brief .brief__dlugi { grid-template-columns: minmax(0, 1fr); }
@@ -1320,7 +1356,7 @@ html:not(.js) .leash { display: none; }
   .compare td::before { content: attr(data-k) ": "; font-weight: 700; }
   .shot { min-height: 190px; }
   .shot span { font-size: 1.0625rem; left: 12px; right: 12px; }
-  .reviews, .booking, .mission { margin-inline: 0; border-radius: 28px; }
+  .reviews, .booking, .mission, .sum { margin-inline: 0; border-radius: 28px; }
   .faq__list summary { font-size: 1.1875rem; }
   .faq__list details p { padding-right: 0; }
   .marquee { margin: -6px -10px 0; }
